@@ -7,10 +7,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "602de30021472dff19ab59e5f393965a890983e1",
+        "ref": "7789dea689c2ec5c75e6b45a92c82bb09963570b",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:6b0b9b871910ed46067c6fab821a44c714d92ac1d68899c4198f28aef5c37168"
+      "contentHash": "sha256:4229d2735f024afd6ea7cc50dcef9ece6e42cc5c6366eab0870ca09153f6137f"
     },
     {
       "slug": "humanizer",
