@@ -37,6 +37,26 @@ repositories:
 - `workspace` and other top-level keys may exist. Preserve every key, comment and entry you do not mean to change.
 - Order in `repositories` is the display order.
 
+## Local URL overrides
+
+`.hagicode/monospecs.local.yaml` is an optional, per-machine file that changes where repositories are cloned from, for example to a LAN mirror. It is git-ignored. Never add its fields to `.hagicode/monospecs.yaml`, and never copy an overridden URL into the committed file. Only `.hagicode/monospecs.yaml` is written.
+
+```yaml
+version: "1.0"
+urlPrefixRewrite:
+  from: "https://github.com/"
+  to: "http://192.168.50.148:30500/"
+repositories:
+  - path: "repos/hagicode-core"
+    url: "http://192.168.50.148:30500/newbe36524/pcode.git"
+```
+
+- Both keys are optional. `urlPrefixRewrite` needs a non-empty string `from` and a string `to`. Each `repositories` entry needs a non-empty `path`, which should match a committed repository `path`, and a non-empty `url`. Unknown keys are ignored.
+- Precedence for each repository: a matching per-path `url`; otherwise the committed `url` with the `from` prefix replaced by `to` when it starts with `from`; otherwise the committed `url`.
+- A missing file means no overrides. An unreadable or invalid file, an entry with an empty `path` or `url`, or a `path` that matches no repository gives a warning and has no effect. The committed URLs are used.
+- The management document shows the committed `url` as the editable value and the overridden URL separately as `effectiveUrl`. Saving writes only the committed `url`.
+- Edits take effect on the next clone run or forced reload of the MonoSpecs configuration.
+
 ## Rules
 
 - Stay inside the project root you were given. Write only `.hagicode/monospecs.yaml`.
