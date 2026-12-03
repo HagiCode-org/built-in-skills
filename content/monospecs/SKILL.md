@@ -1,6 +1,6 @@
 ---
 name: monospecs
-description: Use when the user wants to initialize, inspect, validate or change a project's MonoSpecs configuration, which is the `.hagicode/monospecs.yaml` file that lists the managed child repositories of a monorepo. Covers initializing the file, adding repositories from URLs, and reordering repositories by recent activity with `ui.collapseToMore`. Triggers on monospecs, monospec, 仓库清单, 添加仓库, 初始化 monospecs, 重排仓库, collapseToMore.
+description: Use when the user wants to initialize, inspect, validate or change a project's MonoSpecs configuration, which is the `.hagicode/monospecs.yaml` file that lists the managed child repositories of a monorepo. Covers initializing the file, adding repositories from URLs, reordering repositories by recent activity with `ui.collapseToMore`, and setting a repository's `metadata.workflow` label. Triggers on monospecs, monospec, 仓库清单, 添加仓库, 初始化 monospecs, 重排仓库, collapseToMore.
 ---
 
 # MonoSpecs
@@ -22,6 +22,7 @@ repositories:
     icon: "lucide:app-window"
     tags: [ frontend, react ]
     metadata:
+      workflow: "local-hub-source"
       github:
         public: false
         visibility: "private"
@@ -36,6 +37,7 @@ repositories:
 - Optional per repository: `code`, `icon`, `tags`, `metadata`, `ui`. Leave optional fields you did not set out of a new entry rather than inventing values.
 - `workspace` and other top-level keys may exist. Preserve every key, comment and entry you do not mean to change.
 - Order in `repositories` is the display order.
+- `metadata.workflow` is optional: a string naming how the user works with this repository's Git. Its meaning is in the `repo-workflow` skill.
 
 ## Local URL overrides
 
@@ -56,6 +58,10 @@ repositories:
 - A missing file means no overrides. An unreadable or invalid file, an entry with an empty `path` or `url`, or a `path` that matches no repository gives a warning and has no effect. The committed URLs are used.
 - The management document shows the committed `url` as the editable value and the overridden URL separately as `effectiveUrl`. Saving writes only the committed `url`.
 - Edits take effect on the next clone run or forced reload of the MonoSpecs configuration.
+
+## Workflow form
+
+`metadata.workflow` labels how the user commits to a repository and publishes it. Its meaning and the process for each form are in the built-in `repo-workflow` skill, which is also the one to use before any commit, push or branch. Setting or changing the label is an edit of `.hagicode/monospecs.yaml` and follows the rules below. Do it only when the user asked, and use a name from `repo-workflow`.
 
 ## Rules
 

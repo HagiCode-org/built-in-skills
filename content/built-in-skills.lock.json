@@ -41,7 +41,7 @@
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:d3ddd2ab98aeea66cb1888674bd7883dd035d0a867e7177b242585dd74ed6db0"
+      "contentHash": "sha256:fc06a2817757eb493a7c9d7615c972dbee1fe401a8522f9e8006697143146ecd"
     },
     {
       "slug": "ponytail",
@@ -108,6 +108,15 @@
         "path": "skills/ponytail-review"
       },
       "contentHash": "sha256:667d4fe15fb1f4f081845282dfe725a186390daeb461bc1090ee89d55b8b4e40"
+    },
+    {
+      "slug": "repo-workflow",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/repo-workflow"
+      },
+      "contentHash": "sha256:70378d88167e5c9c6fe4aa9bda41c151be5e8f3ccc0318bfc183f3d7302c2299"
     },
     {
       "slug": "systematic-debugging",
