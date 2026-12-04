@@ -19,7 +19,10 @@ bundle root belong to no skill and are not hashed.
 Front matter rule (checked on every ``SKILL.md``, separate from the hash): the first line is ``---``, a later
 line that is exactly ``---`` closes the block, and top-level ``name:`` and ``description:`` keys each have a
 non-empty value (inline, quoted, or a ``>`` or ``|`` block scalar followed by a non-blank indented line).
-It is a line-based check. ``invalid-front-matter`` names the slug and each missing or empty item.
+A value must also be valid YAML as a strict parser reads it (Pi drops the whole skill otherwise): an unquoted
+scalar must not contain ``: `` or `` #``, a quoted scalar must close and use legal escapes, a flow list or map must
+close, and a key must not repeat. It is a line-based check. ``invalid-front-matter`` names the slug and each
+missing, empty or invalid item.
 
 The release build (``repos/hagibuild/pybuild/built_in_skills.py``) implements the same rules and checks.
 ``tests/test_built_in_skills.py`` pins the hash rule to a literal value and runs one shared fixture of front
@@ -102,6 +105,91 @@ def _front_matter_value_ok(block: list[str], index: int, key: str) -> bool:
     return True
 
 
+_TOP_LEVEL_KEY_PATTERN = re.compile(r"^([A-Za-z0-9_][A-Za-z0-9_.-]*):(?:[ \t]+(.*))?$")
+# Characters that cannot start a plain YAML scalar (anchors, aliases, tags, directives, flow and block indicators).
+_PLAIN_FORBIDDEN_START = "&*!%@`,]}#"
+_PLAIN_INDICATOR_PREFIXES = ("- ", "? ", ": ")
+_PLAIN_COMMENT_PATTERN = re.compile(r"[ \t]#")
+_DOUBLE_QUOTE_ESCAPES = set("0abt\tnvfre \"/\\N_LPxuU")
+
+
+def _top_level_entries(block: list[str]) -> list[tuple[str, str, list[str]]]:
+    """Split the front matter lines into ``(key, inline value, continuation lines)`` per top-level key."""
+    entries: list[tuple[str, str, list[str]]] = []
+    for line in block:
+        stripped = line.rstrip()
+        if not stripped or stripped[0] in " \t":
+            if entries:
+                entries[-1][2].append(stripped)
+            continue
+        match = _TOP_LEVEL_KEY_PATTERN.match(stripped)
+        if match:
+            entries.append((match.group(1), (match.group(2) or "").strip(), []))
+    return entries
+
+
+def _quoted_scalar_problem(text: str) -> str | None:
+    """Check one quoted scalar (possibly spread over several lines) for a closing quote, escapes and trailing text."""
+    quote = text[0]
+    index = 1
+    while index < len(text):
+        char = text[index]
+        if quote == '"' and char == "\\":
+            if index + 1 >= len(text) or text[index + 1] not in _DOUBLE_QUOTE_ESCAPES:
+                return "has an invalid escape sequence"
+            index += 2
+            continue
+        if char == quote:
+            if quote == "'" and text[index + 1 : index + 2] == "'":
+                index += 2
+                continue
+            rest = text[index + 1 :].strip()
+            if rest and not rest.startswith("#"):
+                return f"has text after the closing {quote}"
+            return None
+        index += 1
+    return f"is missing its closing {quote}"
+
+
+def _plain_scalar_problem(text: str) -> str | None:
+    """Check one plain (unquoted) scalar: the cases a strict YAML parser rejects or silently truncates."""
+    if text[0] in _PLAIN_FORBIDDEN_START or text.startswith(_PLAIN_INDICATOR_PREFIXES):
+        return f'starts with "{text[0]}", which YAML reserves (quote the value)'
+    if ": " in text or text.endswith(":"):
+        return 'is unquoted and contains ": " (quote the whole value)'
+    if _PLAIN_COMMENT_PATTERN.search(text):
+        return 'is unquoted and contains " #", which starts a comment (quote the whole value)'
+    return None
+
+
+def _front_matter_syntax_problems(block: list[str]) -> list[str]:
+    """Strict-syntax problems of the top-level keys that a presence check cannot see.
+
+    Covers an unquoted scalar holding ``: `` or `` #`` (a strict parser rejects the first and truncates at the
+    second), a quoted scalar without its closing quote or with a bad escape, an unclosed flow list or map, and a
+    repeated key. Empty values are left to the presence check.
+    """
+    problems: list[str] = []
+    seen: set[str] = set()
+    for key, value, continuation in _top_level_entries(block):
+        if key in seen:
+            problems.append(f"duplicate {key} key")
+        seen.add(key)
+        if not value or value.startswith("#") or _BLOCK_SCALAR_PATTERN.match(value):
+            continue
+        joined = "\n".join([value, *continuation]).rstrip()
+        if value[0] in "\"'":
+            why = _quoted_scalar_problem(joined)
+        elif value[0] in "[{":
+            closing = "]" if value[0] == "[" else "}"
+            why = None if joined.endswith(closing) else f"is missing its closing {closing}"
+        else:
+            why = _plain_scalar_problem(" ".join(part.strip() for part in joined.split("\n")))
+        if why:
+            problems.append(f"invalid {key} value: {why}")
+    return problems
+
+
 def front_matter_problems(text: str) -> list[str]:
     """Return the missing or empty items of a ``SKILL.md`` text; an empty list means the front matter passes.
 
@@ -122,6 +210,7 @@ def front_matter_problems(text: str) -> list[str]:
             problems.append(f"missing {key}")
         elif not _front_matter_value_ok(block, index, key):
             problems.append(f"empty {key} value")
+    problems.extend(_front_matter_syntax_problems(block))
     return problems
 
 
