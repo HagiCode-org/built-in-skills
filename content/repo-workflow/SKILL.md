@@ -1,6 +1,6 @@
 ---
 name: repo-workflow
-description: Use before the first edit of a file in any repository of a MonoSpecs project (a repository listed in `.hagicode/monospecs.yaml`), and again before committing, pushing, creating a branch, opening a pull request or syncing a remote there, by Super Commit or by plain git. Reads the repository's workflow form (`metadata.workflow`) and gives the process for that form: where to push, what never to do, which forms allow no edit at all. Triggers on edit, modify, change code, start a task, commit, push, pull request, branch, git workflow, workflow form, 修改, 改代码, 开始任务, 提交, 提交代码, 提交并推送, 推送到远端, 提交前, 推送前, 工作流形态.
+description: "Use before the first edit of a file in any repository of a MonoSpecs project (a repository listed in `.hagicode/monospecs.yaml`), and again before committing, pushing, creating a branch, opening a pull request or syncing a remote there, by Super Commit or by plain git. Reads the repository's workflow form (`metadata.workflow`) and gives the process for that form: where to push, what never to do, which forms allow no edit at all. Triggers on edit, modify, change code, start a task, commit, push, pull request, branch, git workflow, workflow form, 修改, 改代码, 开始任务, 提交, 提交代码, 提交并推送, 推送到远端, 提交前, 推送前, 工作流形态."
 ---
 
 # Repo workflow
