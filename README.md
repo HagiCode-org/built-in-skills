@@ -85,7 +85,7 @@ Verify reports these kinds of problem:
 
 `visualise` is installed from HagiCode's own repository, `HagiCode-org/skills-visualise`, not from the upstream `bentossell/visualise`. Its folder holds that repository's `SKILL.md` and `references/` only. Its `README.md` and git metadata are not copied.
 
-Status: until the edits in `HagiCode-org/skills-visualise` are committed, the lock entry for `visualise` still names the upstream repository. Once they are committed, the entry names `HagiCode-org/skills-visualise` at a commit that holds the installed files.
+Status: the lock entry for `visualise` names `HagiCode-org/skills-visualise` at commit `6018846`, which is on that repository's `main` branch.
 
 To update `visualise`:
 
