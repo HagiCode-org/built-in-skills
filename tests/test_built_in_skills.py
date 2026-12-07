@@ -421,8 +421,8 @@ class RealContentTests(unittest.TestCase):
 
     def test_copied_skills_carry_a_license_file(self) -> None:
         # hagi and visualise are not edited here, so their license statement lives in THIRD-PARTY-NOTICES.md only.
-        # monospecs and repo-workflow are written for HagiCode and have no upstream, so they need no third-party license file.
-        without_file = {"hagi", "visualise", "monospecs", "repo-workflow"}
+        # monospecs, repo-workflow and create-private-repo-into-monospec are written for HagiCode and have no upstream, so they need no third-party license file.
+        without_file = {"hagi", "visualise", "monospecs", "repo-workflow", "create-private-repo-into-monospec"}
         lock = json.loads((REPO / "content" / "built-in-skills.lock.json").read_text(encoding="utf-8"))
         for entry in lock["skills"]:
             if entry["slug"] in without_file:
