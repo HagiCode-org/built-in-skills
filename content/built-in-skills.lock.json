@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "slug": "create-private-repo-into-monospec",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/create-private-repo-into-monospec"
+      },
+      "contentHash": "sha256:f42507fc41a7cebd4e5a8490256e8b95a596436860b5b96ce683ee2f9b2bf10e"
+    },
+    {
       "slug": "hagi",
       "version": "0.1.1",
       "source": {
@@ -36,12 +45,12 @@
     },
     {
       "slug": "monospecs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:fc06a2817757eb493a7c9d7615c972dbee1fe401a8522f9e8006697143146ecd"
+      "contentHash": "sha256:6461a04549bd3daa96f92d9aa64d6afef01d9e7fd3f176750c59286c98cc22db"
     },
     {
       "slug": "ponytail",
