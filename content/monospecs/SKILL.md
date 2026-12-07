@@ -41,6 +41,8 @@ repositories:
 
 ## Local URL overrides
 
+**Hard rule: every committed `url` in `.hagicode/monospecs.yaml` is the public GitHub URL (`https://github.com/<owner>/<repo>.git`). A NAS or other LAN address (`http://192.168.50.148:30500/...`) never goes into that file, not for one entry, not for a repository whose `metadata.workflow` is `local-hub-source`. To clone from the NAS, use `urlPrefixRewrite` in `.hagicode/monospecs.local.yaml`. When you add or edit an entry, write the GitHub URL; if only a NAS URL exists, convert it to the matching GitHub URL (check with `gh api repos/<owner>/<repo>`) and stop to ask if no GitHub repository exists. When you read an existing file, a LAN URL in it is a defect to report or fix, not a convention to copy.**
+
 `.hagicode/monospecs.local.yaml` is an optional, per-machine file that changes where repositories are cloned from, for example to a LAN mirror. It is git-ignored. Never add its fields to `.hagicode/monospecs.yaml`, and never copy an overridden URL into the committed file. Only `.hagicode/monospecs.yaml` is written.
 
 ```yaml
@@ -90,7 +92,7 @@ Add one or more repositories from the URLs the user gave.
 
 1. Read and validate the file and its `repositories` array.
 2. Extract every valid absolute URL from the request, in input order.
-3. For each URL infer the repository name, a relative `path` of `repos/<name>`, and a `displayName`. Use empty `tags`. If any value cannot be inferred reliably, stop and ask.
+3. If a URL is a NAS or LAN address, replace it with the GitHub URL of the same repository before writing (see the hard rule under Local URL overrides). For each URL infer the repository name, a relative `path` of `repos/<name>`, and a `displayName`. Use empty `tags`. If any value cannot be inferred reliably, stop and ask.
 4. Normalize paths. Reject duplicates (same `path` or same `url`), missing fields and invalid URLs without writing.
 5. Append the entries in URL input order, then validate the whole document again.
 6. Report the inferred values, the file written, the validation result and the final repository count.
