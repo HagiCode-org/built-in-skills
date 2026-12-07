@@ -21,7 +21,7 @@ tests/test_built_in_skills.py     tests for the tool
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
+Current skills: `create-private-repo-into-monospec`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
 
 ## Trimmed upstream copies
 
