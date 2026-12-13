@@ -52,6 +52,14 @@ SKILL_FILE_NAME = "SKILL.md"
 CLAUDE_PLUGIN_MANIFEST = ".claude-plugin/plugin.json"
 CLAUDE_PLUGIN_NAME = "hagi"
 BUNDLE_LEVEL_ENTRIES = (CLAUDE_PLUGIN_MANIFEST,)
+# Skill Kits: one folder per kit under ``content/.kits/``, holding only ``kit.json``. The folder is dot-prefixed,
+# so it is never read as a skill and needs no lock entry.
+KITS_DIR_NAME = ".kits"
+KIT_FILE_NAME = "kit.json"
+KIT_SCHEMA_VERSION = 1
+REQUIRED_KIT_ID = "essential"
+RESERVED_KIT_ID = "default"
+KIT_ID_MAX_LENGTH = 64
 
 KIND_MISSING_LOCK = "missing-lock-entry"
 KIND_ORPHAN_LOCK = "orphan-lock-entry"
@@ -60,8 +68,20 @@ KIND_MISSING_SKILL_MD = "missing-skill-md"
 KIND_LOCK_INVALID = "lock-invalid"
 KIND_BUNDLE_ENTRY_INVALID = "bundle-entry-invalid"
 KIND_INVALID_FRONT_MATTER = "invalid-front-matter"
+KIND_KIT_ENTRY_INVALID = "kit-entry-invalid"
+KIND_KIT_FILE_MISSING = "kit-file-missing"
+KIND_KIT_FILE_INVALID = "kit-file-invalid"
+KIND_KIT_FOLDER_NAME = "kit-folder-name-mismatch"
+KIND_KIT_ID_INVALID = "kit-id-invalid"
+KIND_KIT_ID_RESERVED = "kit-id-reserved"
+KIND_KIT_ID_DUPLICATE = "kit-id-duplicate"
+KIND_KIT_NAME_EMPTY = "kit-name-empty"
+KIND_KIT_MEMBER_DUPLICATE = "kit-member-duplicate"
+KIND_KIT_MEMBER_MISSING = "kit-member-missing-skill"
+KIND_KIT_REQUIRED_MISSING = "kit-required-missing"
 
 _SLUG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+_KIT_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _HASH_PATTERN = re.compile(r"^sha256:[0-9a-f]{64}$")
 _FRONT_MATTER_DELIMITER = "---"
 _BLOCK_SCALAR_PATTERN = re.compile(r"^[>|][0-9+-]*$")
@@ -292,12 +312,98 @@ def _bundle_entry_problems(root: Path, relative: str) -> list[str]:
     return []
 
 
+def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]) -> list[Finding]:
+    """Check one kit folder: its entries, ``kit.json`` and the kit's fields. ``seen_ids`` collects the valid ids."""
+    label = f"{KITS_DIR_NAME}/{folder.name}"
+    findings: list[Finding] = []
+    for entry in sorted(folder.iterdir(), key=lambda item: item.name):
+        if entry.name != KIT_FILE_NAME:
+            findings.append(Finding(label, KIND_KIT_ENTRY_INVALID, f"unexpected entry {entry.name}"))
+    kit_file = folder / KIT_FILE_NAME
+    if not kit_file.is_file():
+        findings.append(Finding(label, KIND_KIT_FILE_MISSING, f"no {KIT_FILE_NAME}"))
+        return findings
+    try:
+        data = json.loads(kit_file.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"{KIT_FILE_NAME} is not valid JSON: {exc}"))
+        return findings
+    if not isinstance(data, dict):
+        findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"{KIT_FILE_NAME} must be a JSON object"))
+        return findings
+    version = data.get("schemaVersion")
+    if type(version) is not int or version != KIT_SCHEMA_VERSION:
+        findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"unsupported schemaVersion {version!r}"))
+        return findings
+
+    kit_id = data.get("id")
+    shown = repr(kit_id)
+    if isinstance(kit_id, str) and kit_id != folder.name:
+        findings.append(Finding(label, KIND_KIT_FOLDER_NAME, f"folder {folder.name} differs from kit id {kit_id}"))
+    if not isinstance(kit_id, str) or not _KIT_ID_PATTERN.match(kit_id) or len(kit_id) > KIT_ID_MAX_LENGTH:
+        findings.append(Finding(label, KIND_KIT_ID_INVALID, f"kit id {shown} is not lowercase kebab-case of at most {KIT_ID_MAX_LENGTH} characters"))
+    elif kit_id == RESERVED_KIT_ID:
+        findings.append(Finding(label, KIND_KIT_ID_RESERVED, f"kit id {kit_id} is reserved for the Global Skill Kit"))
+    elif kit_id in seen_ids:
+        findings.append(Finding(label, KIND_KIT_ID_DUPLICATE, f"kit id {kit_id} is declared by more than one kit folder"))
+    else:
+        seen_ids.add(kit_id)
+
+    name = data.get("name")
+    if not isinstance(name, str) or not name.strip():
+        findings.append(Finding(label, KIND_KIT_NAME_EMPTY, f"kit id {shown} has an empty name"))
+
+    skills = data.get("skills")
+    if not isinstance(skills, list) or not all(isinstance(slug, str) for slug in skills):
+        findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: skills must be a list of skill slugs"))
+        return findings
+    listed: set[str] = set()
+    for slug in skills:
+        if slug in listed:
+            findings.append(Finding(label, KIND_KIT_MEMBER_DUPLICATE, f"kit id {shown}, skill slug {slug} is listed twice"))
+            continue
+        listed.add(slug)
+        if slug not in skill_slugs:
+            findings.append(Finding(label, KIND_KIT_MEMBER_MISSING, f"kit id {shown}, skill slug {slug} has no folder under content/"))
+    return findings
+
+
+def kit_findings(root: Path = CONTENT_DIR) -> list[Finding]:
+    """Return every problem of the Skill Kit folders under ``root/.kits``. Writes nothing.
+
+    A missing ``.kits`` folder is not a problem by itself; the required kit ``essential`` must still exist, so
+    a folder without kits is reported as a missing required kit.
+    """
+    kits_dir = root / KITS_DIR_NAME
+    findings: list[Finding] = []
+    folders: list[Path] = []
+    if kits_dir.is_dir():
+        for entry in sorted(kits_dir.iterdir(), key=lambda item: item.name):
+            if entry.is_dir():
+                folders.append(entry)
+            else:
+                findings.append(Finding(f"{KITS_DIR_NAME}/{entry.name}", KIND_KIT_ENTRY_INVALID, "is not a kit folder"))
+    elif kits_dir.exists():
+        findings.append(Finding(KITS_DIR_NAME, KIND_KIT_ENTRY_INVALID, "is not a folder"))
+
+    skill_slugs = set(_folder_slugs(root))
+    seen_ids: set[str] = set()
+    for folder in folders:
+        findings.extend(_kit_folder_findings(folder, skill_slugs, seen_ids))
+    if REQUIRED_KIT_ID not in {folder.name for folder in folders}:
+        findings.append(
+            Finding(f"{KITS_DIR_NAME}/{REQUIRED_KIT_ID}", KIND_KIT_REQUIRED_MISSING, f"required kit {REQUIRED_KIT_ID} has no folder")
+        )
+    return findings
+
+
 def verify(root: Path = CONTENT_DIR) -> list[Finding]:
-    """Return every mismatch between the skill folders under ``root`` and its lock file. Writes nothing."""
+    """Return every mismatch between the skill folders under ``root`` and its lock file, and every Skill Kit
+    folder problem. Writes nothing."""
     try:
         entries = _read_lock(root)
     except ValueError as exc:
-        return [Finding(LOCK_FILE_NAME, KIND_LOCK_INVALID, str(exc))]
+        return [Finding(LOCK_FILE_NAME, KIND_LOCK_INVALID, str(exc)), *kit_findings(root)]
 
     findings: list[Finding] = []
     locked: dict[str, dict] = {}
@@ -338,6 +444,7 @@ def verify(root: Path = CONTENT_DIR) -> list[Finding]:
     for relative in BUNDLE_LEVEL_ENTRIES:
         for problem in _bundle_entry_problems(root, relative):
             findings.append(Finding(relative, KIND_BUNDLE_ENTRY_INVALID, problem))
+    findings.extend(kit_findings(root))
     return findings
 
 

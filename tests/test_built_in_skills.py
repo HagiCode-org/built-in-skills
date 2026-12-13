@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -96,8 +97,18 @@ def write_bundle(root: Path, slug: str = "sample") -> Path:
     }
     write_lock(root, lock)
     write_manifest(root)
+    write_kit(root, "essential", "Essential", [slug])
     (root / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     return root
+
+
+def write_kit(root: Path, kit_id: str, name: str, skills: list) -> Path:
+    """Write ``.kits/<kit_id>/kit.json`` with the given fields and return the kit folder."""
+    folder = root / bis.KITS_DIR_NAME / kit_id
+    folder.mkdir(parents=True, exist_ok=True)
+    kit = {"schemaVersion": 1, "id": kit_id, "name": name, "skills": skills}
+    (folder / bis.KIT_FILE_NAME).write_text(json.dumps(kit, indent=2) + "\n", encoding="utf-8")
+    return folder
 
 
 def write_lock(root: Path, lock: object) -> None:
@@ -205,6 +216,148 @@ class VerifyTests(unittest.TestCase):
         (self.root / ".unlisted").mkdir()
         (self.root / ".unlisted" / "SKILL.md").write_text("not a skill\n", encoding="utf-8")
         self.assertEqual(bis.verify(self.root), [])
+
+
+def add_locked_skill(root: Path, slug: str) -> None:
+    """Add a second skill folder with its lock entry, so a kit can be tested against an unlisted skill."""
+    skill = root / slug
+    skill.mkdir(parents=True, exist_ok=True)
+    (skill / bis.SKILL_FILE_NAME).write_bytes(VALID_SKILL_MD)
+    lock = read_lock(root)
+    lock["skills"].append(
+        {
+            "slug": slug,
+            "version": "1.0.0",
+            "source": {"type": "local", "path": f"tests/{slug}"},
+            "contentHash": bis.content_hash(skill),
+        }
+    )
+    write_lock(root, lock)
+
+
+class SkillKitVerifyTests(unittest.TestCase):
+    """Skill Kit folder rules of ``verify``. The fixture holds one skill, ``sample``, and the required kit."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = write_bundle(Path(self._tmp.name) / "content")
+        self.essential = self.root / bis.KITS_DIR_NAME / "essential"
+
+    def kit_kinds(self) -> set[tuple[str, str]]:
+        return kinds(bis.kit_findings(self.root))
+
+    def write_kit_file(self, folder: Path, text: str) -> None:
+        (folder / bis.KIT_FILE_NAME).write_text(text, encoding="utf-8")
+
+    def test_consistent_kit_folders_pass(self) -> None:
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_essential_folder_is_required(self) -> None:
+        shutil.rmtree(self.essential)
+        self.assertIn((".kits/essential", bis.KIND_KIT_REQUIRED_MISSING), self.kit_kinds())
+
+    def test_missing_kits_folder_reports_the_required_kit(self) -> None:
+        shutil.rmtree(self.root / bis.KITS_DIR_NAME)
+        self.assertIn((".kits/essential", bis.KIND_KIT_REQUIRED_MISSING), self.kit_kinds())
+
+    def test_folder_name_must_equal_the_id(self) -> None:
+        folder = write_kit(self.root, "alpha", "Alpha", ["sample"])
+        self.write_kit_file(folder, json.dumps({"schemaVersion": 1, "id": "beta", "name": "Beta", "skills": ["sample"]}))
+        findings = [f for f in bis.kit_findings(self.root) if f.kind == bis.KIND_KIT_FOLDER_NAME]
+        self.assertEqual([f.slug for f in findings], [".kits/alpha"])
+        self.assertIn("alpha", findings[0].detail)
+        self.assertIn("beta", findings[0].detail)
+
+    def test_extra_entry_in_a_kit_folder_is_reported(self) -> None:
+        (self.essential / "notes.md").write_text("extra\n", encoding="utf-8")
+        self.assertIn((".kits/essential", bis.KIND_KIT_ENTRY_INVALID), self.kit_kinds())
+
+    def test_non_folder_entry_in_kits_is_reported(self) -> None:
+        (self.root / bis.KITS_DIR_NAME / "readme.md").write_text("not a kit\n", encoding="utf-8")
+        self.assertIn((".kits/readme.md", bis.KIND_KIT_ENTRY_INVALID), self.kit_kinds())
+
+    def test_missing_kit_file_is_reported(self) -> None:
+        (self.essential / bis.KIT_FILE_NAME).unlink()
+        self.assertIn((".kits/essential", bis.KIND_KIT_FILE_MISSING), self.kit_kinds())
+
+    def test_kit_file_that_is_not_json_is_reported(self) -> None:
+        self.write_kit_file(self.essential, "{")
+        self.assertIn((".kits/essential", bis.KIND_KIT_FILE_INVALID), self.kit_kinds())
+
+    def test_unsupported_schema_version_is_reported(self) -> None:
+        self.write_kit_file(self.essential, json.dumps({"schemaVersion": 2, "id": "essential", "name": "E", "skills": ["sample"]}))
+        self.assertIn((".kits/essential", bis.KIND_KIT_FILE_INVALID), self.kit_kinds())
+
+    def test_boolean_schema_version_is_not_version_one(self) -> None:
+        self.write_kit_file(self.essential, json.dumps({"schemaVersion": True, "id": "essential", "name": "E", "skills": ["sample"]}))
+        self.assertIn((".kits/essential", bis.KIND_KIT_FILE_INVALID), self.kit_kinds())
+
+    def test_invalid_id_is_reported(self) -> None:
+        write_kit(self.root, "Bad_Id", "Bad", ["sample"])
+        self.assertIn((".kits/Bad_Id", bis.KIND_KIT_ID_INVALID), self.kit_kinds())
+
+    def test_id_longer_than_64_characters_is_reported(self) -> None:
+        long_id = "a" * 65
+        write_kit(self.root, long_id, "Long", ["sample"])
+        self.assertIn((f".kits/{long_id}", bis.KIND_KIT_ID_INVALID), self.kit_kinds())
+
+    def test_reserved_id_default_is_reported(self) -> None:
+        write_kit(self.root, "default", "Default", ["sample"])
+        self.assertIn((".kits/default", bis.KIND_KIT_ID_RESERVED), self.kit_kinds())
+
+    def test_duplicate_id_is_reported(self) -> None:
+        write_kit(self.root, "beta", "Beta", ["sample"])
+        alpha = write_kit(self.root, "alpha", "Alpha", ["sample"])
+        self.write_kit_file(alpha, json.dumps({"schemaVersion": 1, "id": "beta", "name": "Alpha", "skills": ["sample"]}))
+        findings = [f for f in bis.kit_findings(self.root) if f.kind == bis.KIND_KIT_ID_DUPLICATE]
+        self.assertEqual(len(findings), 1)
+        self.assertIn("beta", findings[0].detail)
+
+    def test_empty_name_is_reported(self) -> None:
+        write_kit(self.root, "front-end", "   ", ["sample"])
+        self.assertIn((".kits/front-end", bis.KIND_KIT_NAME_EMPTY), self.kit_kinds())
+
+    def test_duplicate_member_slug_is_reported(self) -> None:
+        self.write_kit_file(self.essential, json.dumps({"schemaVersion": 1, "id": "essential", "name": "Essential", "skills": ["sample", "sample"]}))
+        findings = [f for f in bis.kit_findings(self.root) if f.kind == bis.KIND_KIT_MEMBER_DUPLICATE]
+        self.assertEqual(len(findings), 1)
+        self.assertIn("essential", findings[0].detail)
+        self.assertIn("sample", findings[0].detail)
+
+    def test_member_without_skill_folder_names_kit_and_slug(self) -> None:
+        self.write_kit_file(self.essential, json.dumps({"schemaVersion": 1, "id": "essential", "name": "Essential", "skills": ["sample", "ghost"]}))
+        findings = [f for f in bis.kit_findings(self.root) if f.kind == bis.KIND_KIT_MEMBER_MISSING]
+        self.assertEqual([f.slug for f in findings], [".kits/essential"])
+        self.assertIn("essential", findings[0].detail)
+        self.assertIn("ghost", findings[0].detail)
+
+    def test_skill_listed_by_no_kit_passes(self) -> None:
+        add_locked_skill(self.root, "extra")
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_skill_listed_by_two_kits_passes(self) -> None:
+        write_kit(self.root, "second", "Second", ["sample"])
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_second_kit_folder_passes_without_script_change(self) -> None:
+        write_kit(self.root, "front-end", "Front-end Kit", ["sample"])
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_broken_kit_folder_is_not_changed_by_verify(self) -> None:
+        write_kit(self.root, "default", "Default", ["ghost"])
+        before = snapshot(self.root)
+        bis.verify(self.root)
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_verify_command_names_the_kit_folder(self) -> None:
+        self.write_kit_file(self.essential, json.dumps({"schemaVersion": 1, "id": "essential", "name": "E", "skills": ["ghost"]}))
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            status = bis.main(["verify", "--content", str(self.root)])
+        self.assertEqual(status, 1)
+        self.assertIn(f".kits/essential: {bis.KIND_KIT_MEMBER_MISSING}", errors.getvalue())
+        self.assertIn("ghost", errors.getvalue())
 
 
 def write_pinned_folder(root: Path) -> Path:
@@ -402,6 +555,22 @@ class RealContentTests(unittest.TestCase):
         content = REPO / "content"
         self.assertTrue(content.is_dir(), f"missing {content}")
         self.assertEqual(bis.verify(content), [])
+
+    def test_essential_is_the_only_kit_and_lists_the_sixteen_skills(self) -> None:
+        content = REPO / "content"
+        kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
+        self.assertEqual(kit_folders, ["essential"])
+        kit = json.loads((content / bis.KITS_DIR_NAME / "essential" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(kit["id"], "essential")
+        self.assertEqual(kit["name"], "Essential")
+        self.assertEqual(len(kit["skills"]), 16)
+        self.assertEqual(sorted(kit["skills"]), sorted(bis._folder_slugs(content)))
+
+    def test_kits_folder_is_never_a_skill_or_a_lock_entry(self) -> None:
+        content = REPO / "content"
+        self.assertNotIn(bis.KITS_DIR_NAME, bis._folder_slugs(content))
+        locked = {entry["slug"] for entry in read_lock(content)["skills"]}
+        self.assertNotIn(bis.KITS_DIR_NAME, locked)
 
     def test_real_content_verify_command_exits_zero_and_writes_nothing(self) -> None:
         content = REPO / "content"
