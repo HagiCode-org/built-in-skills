@@ -112,3 +112,7 @@ Not yet done: the release build copies only skill folders, the lock file and the
 ## Working on this repository
 
 Do not edit a `contentHash` by hand; take the value from the `hash` command. See `AGENTS.md` for the notes for coding agents.
+
+## License
+
+The files HagiCode wrote in this repository (the script, the tests, the lock file, the plugin manifest and the documentation) are under the MIT License in [LICENSE](./LICENSE). Skill folders copied from other projects keep the license of their source; [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) lists each source, its license and its copyright holder.
