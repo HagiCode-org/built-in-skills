@@ -13,6 +13,7 @@ content/                          publishable content only
   <slug>/SKILL.md                 one folder per skill, named by its slug
   <slug>/...                      supporting files of that skill
   built-in-skills.lock.json       one lock entry per skill folder
+  .kits/<kit-id>/kit.json         one folder per Skill Kit (see "Skill Kits")
   .claude-plugin/plugin.json      Claude Code plugin manifest (bundle-level)
   .gitattributes                  "* -text", so bytes are hashed as stored
 scripts/built_in_skills.py        maintenance tool (standard library only)
@@ -22,6 +23,39 @@ tests/test_built_in_skills.py     tests for the tool
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
 Current skills: `create-private-repo-into-monospec`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
+
+## Skill Kits
+
+A Skill Kit is a named, read-only set of built-in skills that the server release publishes. Each kit is one folder under `content/.kits/`, named by the kit id, and the folder holds exactly one file, `kit.json`:
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "essential",
+  "name": "Essential",
+  "skills": ["create-private-repo-into-monospec", "hagi", "..."]
+}
+```
+
+- `schemaVersion`: `1`.
+- `id`: lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 64 characters. It must equal the folder name.
+- `name`: a non-empty display name.
+- `skills`: the ordered member slugs. Each slug must have a skill folder under `content/`.
+
+The kit folder is the kit's isolated area. A kit exists exactly when its folder does, so adding a kit means adding one folder with its `kit.json`. No script, build or server change is needed. The kit folder never holds skill files: skill folders stay flat under `content/`, so no skill is copied, moved or hashed again.
+
+Rules that `verify` enforces:
+
+- the required kit `essential` must exist;
+- the folder name equals the `id`, and the folder holds `kit.json` and nothing else;
+- `kit.json` is valid JSON with `schemaVersion` 1;
+- the `id` is valid and not the reserved id `default`, and no two kits share an id;
+- the `name` is not empty;
+- each member slug is listed once and has a skill folder under `content/`.
+
+A skill may be in no kit or in several. The id `default` is reserved for the Global Skill Kit, which holds every built-in skill and is not a folder here. The Essential kit currently lists all 16 built-in skills.
+
+Kit folders are not skills: they are dot-prefixed, so they have no lock entry and no content hash.
 
 ## Trimmed upstream copies
 
@@ -80,6 +114,19 @@ Verify reports these kinds of problem:
 | `invalid-front-matter` | A `SKILL.md` lacks a front matter block, has it unclosed, or lacks or leaves empty its `name` or `description` |
 | `lock-invalid` | The lock file is missing, not JSON, has the wrong schema, or an entry is malformed or duplicated |
 | `bundle-entry-invalid` | `.claude-plugin/plugin.json` is missing or does not name the `hagi` plugin with `"skills": "./"` |
+| `kit-entry-invalid` | `.kits/` holds a file, or a kit folder holds an entry other than `kit.json` |
+| `kit-file-missing` | A kit folder has no `kit.json` |
+| `kit-file-invalid` | A `kit.json` is not valid JSON, has an unsupported `schemaVersion`, or its `skills` is not a list of slugs |
+| `kit-folder-name-mismatch` | A kit folder's name differs from the kit `id` |
+| `kit-id-invalid` | A kit id is not lowercase kebab-case or is longer than 64 characters |
+| `kit-id-reserved` | A kit uses the reserved id `default` |
+| `kit-id-duplicate` | Two kit folders declare the same id |
+| `kit-name-empty` | A kit name is empty |
+| `kit-member-duplicate` | A kit lists the same slug twice |
+| `kit-member-missing-skill` | A kit lists a slug that has no skill folder under `content/` |
+| `kit-required-missing` | The required kit `essential` has no folder |
+
+Kit findings name the kit folder (for example `.kits/essential`), and the message names the kit id and the slug.
 
 ## The `visualise` skill
 

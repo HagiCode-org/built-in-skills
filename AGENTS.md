@@ -6,7 +6,8 @@ Notes for coding agents working in `repos/built-in-skills`.
 
 - Skill content: `content/<slug>/`. Each skill folder is named by its slug and holds a `SKILL.md`.
 - Lock entries: `content/built-in-skills.lock.json`. One entry per skill folder, with `slug`, `version`, `source`, `contentHash`.
-- Bundle-level files: `content/.claude-plugin/plugin.json` and `content/.gitattributes`. Do not add other dot entries under `content/`; the release build ignores them.
+- Bundle-level files: `content/.claude-plugin/plugin.json` and `content/.gitattributes`. Do not add other dot entries under `content/`; the release build ignores them, except the `content/.kits/` folder described below.
+- Skill Kits: one folder per kit, `content/.kits/<kit-id>/`, holding only `kit.json` (`schemaVersion` 1, `id`, `name`, ordered `skills` slugs). The folder name equals the `id`. To add a kit, add one kit folder; no script or build change is needed. Skill folders stay flat under `content/`, and a skill may be in no kit or in several. The id `default` is reserved. The required kit `essential` must exist. Rules and the finding kinds are in `README.md`, section "Skill Kits".
 - Maintenance tool: `scripts/built_in_skills.py`. Tests: `tests/test_built_in_skills.py`.
 
 Nothing outside `content/` is publishable. Do not put scripts, tests or docs inside `content/`.
@@ -24,7 +25,7 @@ Standard library only. No third-party package and no Build Tools checkout is nee
 
 ## Rules
 
-- Lock hashes come from `hash <slug>`, not by hand. Run `verify` after any change under `content/`.
+- Lock hashes come from `hash <slug>`, not by hand. Run `verify` after any change under `content/`, including any change to a kit folder. `verify` must pass before a change is ready.
 - A byte change of any kind is drift, including CRLF. Do not normalise line endings in skill files.
 - Do not change the hash rule, the lock format or the lock schema path. The schema lives in `repos/hagibuild/schemas/` and is shipped in release packages. The rule is also implemented in `repos/hagibuild/pybuild/built_in_skills.py`; the two must agree, and `tests/test_built_in_skills.py` pins a fixture hash to keep them in step.
 - `hagi` is copied from `repos/cli/skills/hagi/` (`HagiCode-org/cli`, path `skills/hagi`). Do not edit `content/hagi/` here; edit `repos/cli/skills/hagi/` and commit. The CLI git hooks (`post-commit`, `post-merge`, `post-rewrite`) run `python3 scripts/built_in_skills.py sync-hagi --cli ../cli`, which recopies the folder and updates its lock entry from the committed ref (run it by hand when the hook did not fire). Do not commit its result unless the user asks.
