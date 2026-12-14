@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "python",
+  "name": "Python",
+  "skills": [
+    "py-idioms",
+    "py-error-handling",
+    "py-concurrency",
+    "py-testing",
+    "py-packaging",
+    "py-performance"
+  ]
+}

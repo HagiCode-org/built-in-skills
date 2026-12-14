@@ -2,6 +2,168 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "slug": "accessibility-wcag",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/accessibility-wcag"
+      },
+      "contentHash": "sha256:eea0d489e42edb6fc30a174d5ae6a0ce3f595d263cc8c5ac84e0127409d8f59b"
+    },
+    {
+      "slug": "apple-hig",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/apple-hig"
+      },
+      "contentHash": "sha256:a0c35163ee5424582bdbc4d496f34ee4236e2767b7241a785ec106c3491f9471"
+    },
+    {
+      "slug": "aspnet-core",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/aspnet-core"
+      },
+      "contentHash": "sha256:cd4088d03b9e1177e37f8fc265fcf7d1571148dea0f88b7492251ae53f928965"
+    },
+    {
+      "slug": "bepinex-plugin",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/bepinex-plugin"
+      },
+      "contentHash": "sha256:8389238567684f90004624db538d2992be02b01370224e502feb4441ef10930d"
+    },
+    {
+      "slug": "brainstorming",
+      "version": "522986d",
+      "source": {
+        "type": "github",
+        "repository": "obra/superpowers",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/brainstorming"
+      },
+      "contentHash": "sha256:4e45dbe178d15e5eaf943bafa21764a85b6fc2376b1b78973a5a939197fd6519"
+    },
+    {
+      "slug": "brand-guidelines",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/brand-guidelines"
+      },
+      "contentHash": "sha256:13262fb4dd242d8680e9618d95b76ea126b354e2b9039765ec206867a0de895b"
+    },
+    {
+      "slug": "cargo-workspaces",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cargo-workspaces"
+      },
+      "contentHash": "sha256:54f1f1ebc2123a7ff354f80de89d2a7b94fe05aab24890d52be0c27df2e90006"
+    },
+    {
+      "slug": "charts-dataviz",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/charts-dataviz"
+      },
+      "contentHash": "sha256:9ad49c21afefcb61b57b10bcc283b36259c34446eb302a3655dfa89201d248b5"
+    },
+    {
+      "slug": "chinese-writing-style",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/chinese-writing-style"
+      },
+      "contentHash": "sha256:7714ba60735b135ba24f7ecabefc7771d5de8fd5249129bf588bcbf9128e66a6"
+    },
+    {
+      "slug": "competitor-profiling",
+      "version": "2.1.9",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/competitor-profiling"
+      },
+      "contentHash": "sha256:37c868cc3a273d2d18ba1a8dd1032b789b2afd9aa829b641a6c99f9030119402"
+    },
+    {
+      "slug": "competitors",
+      "version": "2.3.3",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/competitors"
+      },
+      "contentHash": "sha256:73fdebe6d20fb43039df7bfc2937627d5b68c13ac92e22db25dab8419d6b578c"
+    },
+    {
+      "slug": "component-system",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/component-system"
+      },
+      "contentHash": "sha256:0791feeb0a4f60ed03d13263c10b3a078ba582c992b606a979bf4b272d0eb6b7"
+    },
+    {
+      "slug": "content-strategy",
+      "version": "2.1.9",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/content-strategy"
+      },
+      "contentHash": "sha256:8c0903ce7315b76b2b0a8ea7c8a2438fcd62b7834906b9600a077c8c0262b671"
+    },
+    {
+      "slug": "convert-to-cpm",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-nuget/skills/convert-to-cpm"
+      },
+      "contentHash": "sha256:dc14e88ccd5a406601380adbf925bb49b11cc192654d59e1addee657a88cadc5"
+    },
+    {
+      "slug": "copy-editing",
+      "version": "2.2.4",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/copy-editing"
+      },
+      "contentHash": "sha256:6605a925b78efcb33f739e11a7d7243f7123ea105c380115896e3f8a620a53fb"
+    },
+    {
+      "slug": "copywriting",
+      "version": "2.4.1",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/copywriting"
+      },
+      "contentHash": "sha256:ca7ae5c0177b74f043737ae31a51e7b4bcbbf3434a60170839bfa3aa4c8485f0"
+    },
+    {
       "slug": "create-private-repo-into-monospec",
       "version": "0.1.0",
       "source": {
@@ -9,6 +171,189 @@
         "path": "content/create-private-repo-into-monospec"
       },
       "contentHash": "sha256:f42507fc41a7cebd4e5a8490256e8b95a596436860b5b96ce683ee2f9b2bf10e"
+    },
+    {
+      "slug": "cro",
+      "version": "2.2.1",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/cro"
+      },
+      "contentHash": "sha256:04ee66e6337d6915f565ffaaf6a0168a4280267397b31829062e94d9cc25f8ec"
+    },
+    {
+      "slug": "csharp-godot",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/csharp-godot"
+      },
+      "contentHash": "sha256:cb2026a6be6c7b5335c255ad8c91767cc27bcf6595d2f05ddc9c379d8d9502e0"
+    },
+    {
+      "slug": "csharp-scripts",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-advanced/skills/csharp-scripts"
+      },
+      "contentHash": "sha256:1facb1a28b3eab282f83fc659c8bb52bffd1bd5073b9e295b95cc7bfac8732d8"
+    },
+    {
+      "slug": "csharp-signals",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/csharp-signals"
+      },
+      "contentHash": "sha256:e5e3545555631c1e1d910fb0e92a38f0fbb1a261df03b51284935cf2be9d35bd"
+    },
+    {
+      "slug": "csv-data-cleaning",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/csv-data-cleaning"
+      },
+      "contentHash": "sha256:aecf1516cba043d9a6b4d7f016ba94f386c70a3ffcb5e74bdcc9df4534aa782f"
+    },
+    {
+      "slug": "data-analysis-pandas",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/data-analysis-pandas"
+      },
+      "contentHash": "sha256:b75d9d7339d479a9faf1af0fdba3bceb676934c4e50d3e896e812f5550b3689a"
+    },
+    {
+      "slug": "deep-research",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/deep-research"
+      },
+      "contentHash": "sha256:be471690f5d07352cfec15ee04cf61f93b2a1eee11cb8a6d69d6419fd72228c0"
+    },
+    {
+      "slug": "dependency-audit",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dependency-audit"
+      },
+      "contentHash": "sha256:89420577ddf34d7c6c5a53cde2bc7fddf88e011fa575803cabe7b0645b88980b"
+    },
+    {
+      "slug": "design-md-authoring",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/design-md-authoring"
+      },
+      "contentHash": "sha256:0198862c9d6093e60982c7f51b5d319e9b1d98ff74aacc4e326a45f8e3631842"
+    },
+    {
+      "slug": "doc-translation",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/doc-translation"
+      },
+      "contentHash": "sha256:dd3e26f14c6d0572a72fbc0f602b307105283b447a9c15ec9b0b3682c11f79ba"
+    },
+    {
+      "slug": "docker",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/docker"
+      },
+      "contentHash": "sha256:c60ee99a26bbd1aa716e6a24e5d4c0c587aaeda3382cdfdbb5ff8a053e6d5a5b"
+    },
+    {
+      "slug": "docx",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/docx"
+      },
+      "contentHash": "sha256:8598ade0731afccdce9f6d54115b9cf8010522aa54204895b00473ae502b41ce"
+    },
+    {
+      "slug": "dotnet-async-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dotnet-async-concurrency"
+      },
+      "contentHash": "sha256:931139c576ebd7627ebb155c675ba23d450c95289b1ebfce5b6977d40b0af022"
+    },
+    {
+      "slug": "dotnet-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dotnet-idioms"
+      },
+      "contentHash": "sha256:b5527ecb0ac0668697e80c35ed04e4f28e3e8d3c46f0072934f4d62096818fe8"
+    },
+    {
+      "slug": "dotnet-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dotnet-testing"
+      },
+      "contentHash": "sha256:d668bc7a468b6ca41617dfc292b6146d619c7402283d25207bb886e1ed5aee66"
+    },
+    {
+      "slug": "dotnet-webapi",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi"
+      },
+      "contentHash": "sha256:3e20660def08051bb2dc054bf7fd0f57f76f8ef62213c1b65a577b479fd6eee2"
+    },
+    {
+      "slug": "e2e-playwright",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/e2e-playwright"
+      },
+      "contentHash": "sha256:89aca59c1dd8ae4e2022147b31946dcb05b1a619a2f0165dd38a8429841d1874"
+    },
+    {
+      "slug": "ef-core",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ef-core"
+      },
+      "contentHash": "sha256:dfe393d9883e0080b69bc092eceb224fdac0a5f5bdc9b03907d0b639d3fdd80e"
+    },
+    {
+      "slug": "emil-design-eng",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repository": "emilkowalski/skills",
+        "ref": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+        "path": "skills/emil-design-eng"
+      },
+      "contentHash": "sha256:33abfdbd1dfd43f42ad8634c4e1847a8dc8725bb9b822ae29d945c51250224ac"
     },
     {
       "slug": "epic-infographics",
@@ -22,6 +367,196 @@
       "contentHash": "sha256:2dc203a9f89af8054cd5e2c8ed376906e1665503a771de7d34ac447db3589f91"
     },
     {
+      "slug": "expo-workflow",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/expo-workflow"
+      },
+      "contentHash": "sha256:f48ff9dd983c7e346e08a47a2a09cf00d5f694fa89a130644f1d0f3d725e518d"
+    },
+    {
+      "slug": "export-pipeline",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/export-pipeline"
+      },
+      "contentHash": "sha256:c71600ea6a5d8be65e28b1718fad7d710264bb7c1db553977d925f5852407023"
+    },
+    {
+      "slug": "fact-check",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/fact-check"
+      },
+      "contentHash": "sha256:fcf8e62c14ed6841a52a64ef07b0a8a80896039733c17b99fa6be672455af77f"
+    },
+    {
+      "slug": "fluent-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/fluent-design"
+      },
+      "contentHash": "sha256:eae133461063f10d57a454f562ff70c8bf0f7ad20f5d9c2c5e33ea2b5f0b0f87"
+    },
+    {
+      "slug": "formula-recipes",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/formula-recipes"
+      },
+      "contentHash": "sha256:b838207972b225b12a0a2ca26c263a8a26f87174ca43d0e2e6ba49515551eb9f"
+    },
+    {
+      "slug": "frontend-design",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/frontend-design"
+      },
+      "contentHash": "sha256:9d150d072ee9e93620fb5968d695475eebd32bbfa6d5d9cfd5dd0de74670fbda"
+    },
+    {
+      "slug": "game-design-document",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/game-design-document"
+      },
+      "contentHash": "sha256:a164ff482c1ad6e2ab5be9ec6e6bc4b93c276819bfcbc635deb150cfd3f12e08"
+    },
+    {
+      "slug": "game-ui-ux",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/game-ui-ux"
+      },
+      "contentHash": "sha256:df72c45978c6ec3f3809ca286e6d7d3f1d47c24d37ffa2b3962168e510ccab35"
+    },
+    {
+      "slug": "gameplay-loops-and-balance",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/gameplay-loops-and-balance"
+      },
+      "contentHash": "sha256:0b35d3fab875ba14b18e1278f8f143a953cafc28be2d7dd0e4de80a505e3f29d"
+    },
+    {
+      "slug": "gdscript-patterns",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/gdscript-patterns"
+      },
+      "contentHash": "sha256:93afedb5452a8e1e3ca29c719bb0e86396e70f31fc33fa5854eba0153581658a"
+    },
+    {
+      "slug": "github-actions",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/github-actions"
+      },
+      "contentHash": "sha256:50ea2d9ae3b5d5949cfc4bf6e56cbc701f627becae20baedf127cd412ab58c18"
+    },
+    {
+      "slug": "github-release-flow",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/github-release-flow"
+      },
+      "contentHash": "sha256:a3e580c10763dea37622d9411fec03a121b29849c96a0adae16f6eacd17568e7"
+    },
+    {
+      "slug": "go-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-concurrency"
+      },
+      "contentHash": "sha256:1554d0afc3554997b83aaf283b842abed64aaa6db8c9a42ddb337e346ab9d481"
+    },
+    {
+      "slug": "go-error-handling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-error-handling"
+      },
+      "contentHash": "sha256:69a27d01e4cb4e64ba242af91d27ae49f0b30af92760df4470e41c1b7188442b"
+    },
+    {
+      "slug": "go-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-idioms"
+      },
+      "contentHash": "sha256:e20072b3f341c29fb03c5f1931a9adda936cfea7dc2d8db6049d14a2808f6f1c"
+    },
+    {
+      "slug": "go-modules-packaging",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-modules-packaging"
+      },
+      "contentHash": "sha256:46e0f06a714f062fbb1708b60afa84935f62ea03b2f70c6d04e23a7f212e3238"
+    },
+    {
+      "slug": "go-performance",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-performance"
+      },
+      "contentHash": "sha256:347ce3ab57265cb127a6d35eecca138b58eb928de98f02e34e0a3e9ebb0337aa"
+    },
+    {
+      "slug": "go-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/go-testing"
+      },
+      "contentHash": "sha256:f7efbb356eef68a0097e0474f62615d266444d1c23cdb8c2a8aed929b4636d18"
+    },
+    {
+      "slug": "godot-testing",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/godot-testing"
+      },
+      "contentHash": "sha256:6f315a0cfcf5fb8b973fa5e0f0d5fd25be1f055eb0020a74476477c0826d7549"
+    },
+    {
+      "slug": "godot-ui",
+      "version": "27fb5b2",
+      "source": {
+        "type": "github",
+        "repository": "jame581/GodotPrompter",
+        "ref": "27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee",
+        "path": "skills/godot-ui"
+      },
+      "contentHash": "sha256:2408cee1930f16279f242508e8cf28dbbccf441b503aaf79e750eea0aa2580a3"
+    },
+    {
       "slug": "hagi",
       "version": "0.1.1",
       "source": {
@@ -31,6 +566,24 @@
         "path": "skills/hagi"
       },
       "contentHash": "sha256:7afe659d763df41280982295c875b4001d30ed3fac15a019f319c1bf1afa4b1b"
+    },
+    {
+      "slug": "hagi18n",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/hagi18n"
+      },
+      "contentHash": "sha256:62222c0567565633ef60abd0e87c09481d36b43fcbb24e9bcac6978ac1e3392d"
+    },
+    {
+      "slug": "harmony-patching",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/harmony-patching"
+      },
+      "contentHash": "sha256:eca7114b6c74424258a1f726fe6a36780e0434d07304b0e71416f22352b5c8a7"
     },
     {
       "slug": "humanizer",
@@ -44,6 +597,15 @@
       "contentHash": "sha256:c6600bbe639bf5274065bc2e3aad585dac27cf824941ba390db0fc377a2d8d4d"
     },
     {
+      "slug": "i18n-review",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/i18n-review"
+      },
+      "contentHash": "sha256:fdfc717a68a484357066fde4cd0e58a4e78a70d8fc5a267aace1fe577bd9312a"
+    },
+    {
       "slug": "impeccable",
       "version": "4.13.0",
       "source": {
@@ -55,6 +617,178 @@
       "contentHash": "sha256:3a71c275ce25783b87d5e1a6f3731cc5f5b76cf76d23e1b1412c4587e93d4c24"
     },
     {
+      "slug": "internal-comms",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/internal-comms"
+      },
+      "contentHash": "sha256:1397795c48814e094bf47cc5361bb758c645a48c959ed89186ed8d2d2a7ca63c"
+    },
+    {
+      "slug": "launch",
+      "version": "2.3.0",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/launch"
+      },
+      "contentHash": "sha256:45b8bd40041de79716755316a8b3719615ee5e217ec234eb23e3d5732208f82c"
+    },
+    {
+      "slug": "level-and-progression-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/level-and-progression-design"
+      },
+      "contentHash": "sha256:2f4302fdb8eff8fa3ba760d91b7db3f78fe95140f27911fd3dcac95cf0f67463"
+    },
+    {
+      "slug": "locus-unity-bridge",
+      "version": "711abaf",
+      "source": {
+        "type": "github",
+        "repository": "Misaka-Mikoto-Tech/agent-skills",
+        "ref": "711abaf61e1b8d770d355e05b75e9641afa7b25e",
+        "path": "skills/locus-unity-bridge"
+      },
+      "contentHash": "sha256:d6299d2a1d0d9a2dfcca9e2ea7eaac87a0c0fe6841d7499dddc387634c12968d"
+    },
+    {
+      "slug": "lua-embedding",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/lua-embedding"
+      },
+      "contentHash": "sha256:bed4590ec3520dd80931014a7d4ef6b042650cd3dd1699166ef12cfdeaca20db"
+    },
+    {
+      "slug": "lua-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/lua-idioms"
+      },
+      "contentHash": "sha256:b36b519f6ea355537b6524a0d0238974f5a2d5c7dcbbf0e7ec3f207c44375af5"
+    },
+    {
+      "slug": "lua-sandboxing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/lua-sandboxing"
+      },
+      "contentHash": "sha256:3e89e976b5b40064843f8626eb15e6cb38d232b2871a5d608bc63a75eb389e56"
+    },
+    {
+      "slug": "lua-testing-busted",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/lua-testing-busted"
+      },
+      "contentHash": "sha256:49058d25912a2ea425ea7a9f49e8e6b8d868936bd8d982d5bd58ff75d554004d"
+    },
+    {
+      "slug": "luajit-ffi-performance",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/luajit-ffi-performance"
+      },
+      "contentHash": "sha256:d892816775362ba155063d6f3584f54d46ab25ce0a3e3ee47d96bf30cb780505"
+    },
+    {
+      "slug": "markdown-to-docx",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/markdown-to-docx"
+      },
+      "contentHash": "sha256:5f8cd732a09610fee8508857be2d9410ac27e91c611e4db72b7319bb4b70ee3b"
+    },
+    {
+      "slug": "material-design",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/material-design"
+      },
+      "contentHash": "sha256:dd774e9705f162e89a8ee5f6989a8df74ab1be7469e8fdff5cebd87f9edfda93"
+    },
+    {
+      "slug": "mcp-builder",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/mcp-builder"
+      },
+      "contentHash": "sha256:86d17929a5647d9ee3cf2b5ba7973f057453a9b27df9fc6275ba70230e8543d8"
+    },
+    {
+      "slug": "migrate-xunit-to-mstest",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest"
+      },
+      "contentHash": "sha256:2c26a7303bc65695a57dcedf8a80a15969d2ec06a662bac67746240f917ffcdf"
+    },
+    {
+      "slug": "mobile-ux-review",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/mobile-ux-review"
+      },
+      "contentHash": "sha256:ea4fe774bf72accd67dcd969463316c120b3cde129c3e4c42c84b43e086fee20"
+    },
+    {
+      "slug": "mod-compat-and-dependencies",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/mod-compat-and-dependencies"
+      },
+      "contentHash": "sha256:517b244ec2f200c297f91ca1833f33e5af2ef78361c78a8d3b552991095be8ed"
+    },
+    {
+      "slug": "mod-debug-hooks",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/mod-debug-hooks"
+      },
+      "contentHash": "sha256:fcf3cb2d726f9c1f08376e082e65e4c960d839bbfc042af61ba5448ae30429d6"
+    },
+    {
+      "slug": "mod-packaging-and-release",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/mod-packaging-and-release"
+      },
+      "contentHash": "sha256:b11b19a632e252c67baae319fa560ef2f34c6a6e11f7c01b139243d34a564b42"
+    },
+    {
+      "slug": "mod-research-prior-art",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/mod-research-prior-art"
+      },
+      "contentHash": "sha256:2452373495f466140f442ae97c90b023f97dcaf3793a2ee2821815d06f2c3702"
+    },
+    {
       "slug": "monospecs",
       "version": "0.1.1",
       "source": {
@@ -62,6 +796,82 @@
         "path": "content/monospecs"
       },
       "contentHash": "sha256:6461a04549bd3daa96f92d9aa64d6afef01d9e7fd3f176750c59286c98cc22db"
+    },
+    {
+      "slug": "node-tooling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/node-tooling"
+      },
+      "contentHash": "sha256:6737c8382cc7e6b13934954858bcf57eb42b79616a12466c5bb95276d2a76673"
+    },
+    {
+      "slug": "npm-publishing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/npm-publishing"
+      },
+      "contentHash": "sha256:110d60674350c245b0a11beb5673042860150d3e1574359980f391df01131b3a"
+    },
+    {
+      "slug": "nuget-publish",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/nuget-publish"
+      },
+      "contentHash": "sha256:3a60f154c78b10437d7c06ff07b105e4dbbddcc181f08d941f2d269af991bf2e"
+    },
+    {
+      "slug": "nuget-trusted-publishing",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing"
+      },
+      "contentHash": "sha256:3120ba461e436082399e7464e55f642bed9868412c192e1b789f543224449c17"
+    },
+    {
+      "slug": "optimizing-ef-core-queries",
+      "version": "bac6636",
+      "source": {
+        "type": "github",
+        "repository": "dotnet/skills",
+        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries"
+      },
+      "contentHash": "sha256:f28ad2bbe53ee27ff6843b60f531a82c3668a7632fc639d1452be2fd0e2b28e7"
+    },
+    {
+      "slug": "orleans",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/orleans"
+      },
+      "contentHash": "sha256:6b1de8396475cfd33596dccc36993bb9c2b054d4252c9fbc97d62b21df6ed603"
+    },
+    {
+      "slug": "pdf",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/pdf"
+      },
+      "contentHash": "sha256:af23fd40eb15bf7af73426b4fc2d45c364c0298cc74b2f56cdf3034dbbe6edd5"
+    },
+    {
+      "slug": "playtest-feedback",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/playtest-feedback"
+      },
+      "contentHash": "sha256:444aa01949a99c9f71046075ae655597d8f3f31929e5806012d738446bcbd279"
     },
     {
       "slug": "ponytail",
@@ -130,6 +940,116 @@
       "contentHash": "sha256:667d4fe15fb1f4f081845282dfe725a186390daeb461bc1090ee89d55b8b4e40"
     },
     {
+      "slug": "powershell-safe-invocation",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/powershell-safe-invocation"
+      },
+      "contentHash": "sha256:c973b968a4da2051737945d2265356f3c95f5f817a82c93536981187f6d7f532"
+    },
+    {
+      "slug": "pptx",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/pptx"
+      },
+      "contentHash": "sha256:2b2bfe56399f9de030216a22f7933d5ae365777c0d550343b8215458cf42ab3e"
+    },
+    {
+      "slug": "prd-writing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/prd-writing"
+      },
+      "contentHash": "sha256:4fa86356c53ca3fc192fcac98c729ba5866b9d80596dbedfae6578511ad3abdd"
+    },
+    {
+      "slug": "product-marketing",
+      "version": "2.4.0",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/product-marketing"
+      },
+      "contentHash": "sha256:e738952b930fbb35d9fefc816db70d06853ba09cf5614f380f90085bb450f25d"
+    },
+    {
+      "slug": "prompt-engineering",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/prompt-engineering"
+      },
+      "contentHash": "sha256:8c19db71425c7bac2a57f999382d77de2c49c14f9051aa35c90c0b5870a52eb4"
+    },
+    {
+      "slug": "py-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-concurrency"
+      },
+      "contentHash": "sha256:e1dd4879c2fca8e0fd659bab138381929873a517297719c60dd79e4465ecf471"
+    },
+    {
+      "slug": "py-error-handling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-error-handling"
+      },
+      "contentHash": "sha256:9889d546718da040ffaf9adde91f1fca191c95f1b66e363c462dfe5e072badc3"
+    },
+    {
+      "slug": "py-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-idioms"
+      },
+      "contentHash": "sha256:238c3ce5a09564cfba4a4e9e2a8a9b7c501e29e758fd65200aab036bf3e753ac"
+    },
+    {
+      "slug": "py-packaging",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-packaging"
+      },
+      "contentHash": "sha256:ad87b1f37e43819327cb55666004ff7df2326223da55033264be4b378acbd3e1"
+    },
+    {
+      "slug": "py-performance",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-performance"
+      },
+      "contentHash": "sha256:1a7eb642d28d09ea1bed70860bba7433ee5b12e00ee4446819d7bb7459485a94"
+    },
+    {
+      "slug": "py-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/py-testing"
+      },
+      "contentHash": "sha256:191e4cd033cae3a5b9d93d0bb9567e51d398ee31635b130e9f1e87fd40fbb499"
+    },
+    {
+      "slug": "release-notes",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/release-notes"
+      },
+      "contentHash": "sha256:b8879ad86db983a03c804dfa0cb28227b42d0453c75687a5771d1f6a8e391083"
+    },
+    {
       "slug": "repo-workflow",
       "version": "0.1.1",
       "source": {
@@ -137,6 +1057,167 @@
         "path": "content/repo-workflow"
       },
       "contentHash": "sha256:da102e87a370c95c921de717222dc2f751d7ebfbc9aff397c2cf4c462d9d82db"
+    },
+    {
+      "slug": "requesting-code-review",
+      "version": "522986d",
+      "source": {
+        "type": "github",
+        "repository": "obra/superpowers",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/requesting-code-review"
+      },
+      "contentHash": "sha256:c85b29b0eb93dc419893428bb59469316d9bd5e756b12d2c418c8fa696216082"
+    },
+    {
+      "slug": "roadmap-prioritization",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/roadmap-prioritization"
+      },
+      "contentHash": "sha256:3cb1973ceb341de4a6a25e0052e96ec8fec0f2ab54b7eb7e948b9abb0dece1ce"
+    },
+    {
+      "slug": "roblox-luau",
+      "version": "88cd631",
+      "source": {
+        "type": "github",
+        "repository": "gamedev-skills/awesome-gamedev-agent-skills",
+        "ref": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+        "path": "skills/other-engines/roblox-luau"
+      },
+      "contentHash": "sha256:d24a100d012549c935911d78f2c189347853d8a85890c07826d4498c019bb73a"
+    },
+    {
+      "slug": "rust-async-tokio",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/rust-async-tokio"
+      },
+      "contentHash": "sha256:b779cce1079b21bacb86d0258ffa64d317667db051e947e0b7183e7c2485e7ef"
+    },
+    {
+      "slug": "rust-clippy-unsafe-ffi",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/rust-clippy-unsafe-ffi"
+      },
+      "contentHash": "sha256:03b41df7748509c1eafd414f8fea85f97a6a4f90c8fde783d19d26864a7e5127"
+    },
+    {
+      "slug": "rust-error-handling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/rust-error-handling"
+      },
+      "contentHash": "sha256:7f50c1a7259a56805197ff9dca3fbd4eb56274864e1bcd80fab6e71379f1ed9b"
+    },
+    {
+      "slug": "rust-ownership-lifetimes",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/rust-ownership-lifetimes"
+      },
+      "contentHash": "sha256:7d323fbff28228365efe3ef1dfb6ef5d218a6f0f082fac44a4920635620b1320"
+    },
+    {
+      "slug": "rust-testing-benchmarks",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/rust-testing-benchmarks"
+      },
+      "contentHash": "sha256:af31b47bc4499d9f8406a8fc1e9f8ded6424c2a26e2dc9af072418df1d3847c7"
+    },
+    {
+      "slug": "secrets-hygiene",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/secrets-hygiene"
+      },
+      "contentHash": "sha256:92d0511268d311301e80a852bec736ae07410f6c72828d61758a85be13232ecd"
+    },
+    {
+      "slug": "security-review",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/security-review"
+      },
+      "contentHash": "sha256:c4267800d9adfbfa68ca75232bc94a16e185f857bfa942fdbf7888b54846e9bb"
+    },
+    {
+      "slug": "seo-audit",
+      "version": "2.3.1",
+      "source": {
+        "type": "github",
+        "repository": "coreyhaines31/marketingskills",
+        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "path": "skills/seo-audit"
+      },
+      "contentHash": "sha256:ab4945f1ed7edd492f247c9234f5fa2e11f3e5d864d36236a98fb294b348f5f8"
+    },
+    {
+      "slug": "shell-scripting",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/shell-scripting"
+      },
+      "contentHash": "sha256:031a9be8b77a9849509e15b8cfa078f5329acb118a448713e1c9895e35aab3d6"
+    },
+    {
+      "slug": "skill-creator",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/skill-creator"
+      },
+      "contentHash": "sha256:3df479d53c15d5c66ea5ad62561206449c9434b7bc46a3c32b01904c0e84486d"
+    },
+    {
+      "slug": "slide-storytelling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/slide-storytelling"
+      },
+      "contentHash": "sha256:11576b5640b1242a29061bdf50359d9a014cfddaed71b844a3beac56af56b35b"
+    },
+    {
+      "slug": "source-citation",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/source-citation"
+      },
+      "contentHash": "sha256:6caa73026635d849769b36452f6a08126aedcabb32e34940a9281aa2ac41d688"
+    },
+    {
+      "slug": "steam-workshop-publish",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/steam-workshop-publish"
+      },
+      "contentHash": "sha256:6d5b284571bfc4629c89d27007e0d3b9945e6b9b045f10cd85e1b760e4a2a197"
+    },
+    {
+      "slug": "summarize-report",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/summarize-report"
+      },
+      "contentHash": "sha256:f9f6cf3197dc5940a2737071968276944077b03130a427044b315e129badf548"
     },
     {
       "slug": "systematic-debugging",
@@ -150,6 +1231,194 @@
       "contentHash": "sha256:6764be4d9160ee51e897bdda91efb024fb5467e9050b069b426c8b6e7703afd4"
     },
     {
+      "slug": "tailwind-shadcn",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/tailwind-shadcn"
+      },
+      "contentHash": "sha256:5398b1259c5c231644abd9477ff0154feb7617a6a6c230553a49e04323a5e989"
+    },
+    {
+      "slug": "technical-writing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/technical-writing"
+      },
+      "contentHash": "sha256:2c7cf0f848b2920e0ab5f224fdf03b93f54090de25bb68b55f032eb3901c49e5"
+    },
+    {
+      "slug": "terminology-glossary",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/terminology-glossary"
+      },
+      "contentHash": "sha256:05e114009eaf099999295f539d724023432e9806f49fc104b749bdd07a69d2cf"
+    },
+    {
+      "slug": "test-driven-development",
+      "version": "522986d",
+      "source": {
+        "type": "github",
+        "repository": "obra/superpowers",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/test-driven-development"
+      },
+      "contentHash": "sha256:e14e72d35c83060252a7b1abd62a466f6b18a6fbc27717609148e4fa841595fb"
+    },
+    {
+      "slug": "test-strategy",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/test-strategy"
+      },
+      "contentHash": "sha256:f542dd6e6edd6b434d070dfb3fd7029a72204cda2d529d7312d4c39f68488d4e"
+    },
+    {
+      "slug": "theme-factory",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/theme-factory"
+      },
+      "contentHash": "sha256:bc4a4cc5826791afc387b23c777db502ba2ee1c6252f976fca4ad19402fdbd6c"
+    },
+    {
+      "slug": "threat-modeling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/threat-modeling"
+      },
+      "contentHash": "sha256:66520fd9e3fa1def1229083f8074edd673c1887504a8c45146dbf9462e2504cc"
+    },
+    {
+      "slug": "ts-strict-config",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ts-strict-config"
+      },
+      "contentHash": "sha256:8c8e627d05db0ae33da1ba3fd168e7852f669a930e1d37cc84c17457fb5c55ae"
+    },
+    {
+      "slug": "ts-type-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ts-type-patterns"
+      },
+      "contentHash": "sha256:81539b928fd6ca42a653e28daba18ad42495c505f5e0df67778e5a0c91f084f7"
+    },
+    {
+      "slug": "unity-architecture",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-architecture"
+      },
+      "contentHash": "sha256:2a5533d450ca2402f50592f5c48d91f0d6e257b0883ccf1c599c4c46a427dfff"
+    },
+    {
+      "slug": "unity-assets-inspection",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-assets-inspection"
+      },
+      "contentHash": "sha256:297e8bc9626467285cffeebde8654a84604924a3397a6a58188c733257f1d80c"
+    },
+    {
+      "slug": "unity-csharp-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-csharp-patterns"
+      },
+      "contentHash": "sha256:1e5f72ac6cda48de69c8f11b285603c394cb3e2eadd1a5a7abd47a92f8495601"
+    },
+    {
+      "slug": "unity-editor-tooling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-editor-tooling"
+      },
+      "contentHash": "sha256:e87286573518526f944cdbee9720a4d811f5d5c3c53c605e95ae64619f82b35e"
+    },
+    {
+      "slug": "unity-mod-runtime-rules",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-mod-runtime-rules"
+      },
+      "contentHash": "sha256:0d7b77cec45b47602e2bc1b2841f025d720b376e7ee6d0372aff8c1224d6e7fc"
+    },
+    {
+      "slug": "unity-modding",
+      "version": "5a1b112",
+      "source": {
+        "type": "github",
+        "repository": "josiahsiegel/claude-plugin-marketplace",
+        "ref": "5a1b1123b9e50aa9a66a61005ca6fe012cc7442d",
+        "path": "plugins/unity-master/skills/unity-modding"
+      },
+      "contentHash": "sha256:801ab6958a06ee780f7bb194b13e87285602938828216f14cc610c7a2436f3e6"
+    },
+    {
+      "slug": "unity-performance",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-performance"
+      },
+      "contentHash": "sha256:4bef24fa4d8dd8fc9e21721ca8dfd740e828e29bb7086ffa54ddfb5e28dc1c6c"
+    },
+    {
+      "slug": "unity-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-testing"
+      },
+      "contentHash": "sha256:0ed689a428297f6143fabf264b96116c0fd179f598a45ad877abaa4c191b3494"
+    },
+    {
+      "slug": "unity-ui-toolkit-ugui",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/unity-ui-toolkit-ugui"
+      },
+      "contentHash": "sha256:c0e0442b8df3a2ebbe2c9045a59c5787cfd63eda8d17d1c7cc146a1a46ec1368"
+    },
+    {
+      "slug": "user-stories",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/user-stories"
+      },
+      "contentHash": "sha256:eb1b09809c3a5d443e106a4ac4094e838f233beef4eb69a0091a4fdccc1894e2"
+    },
+    {
+      "slug": "vercel-composition-patterns",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repository": "vercel-labs/agent-skills",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "path": "skills/composition-patterns"
+      },
+      "contentHash": "sha256:c2bd0fc455bede1dcc0430c0f0a73bce3cbdb0dd3b4e59d688de3483f4f9ad00"
+    },
+    {
       "slug": "vercel-react-best-practices",
       "version": "1.0.0",
       "source": {
@@ -159,6 +1428,28 @@
         "path": "skills/react-best-practices"
       },
       "contentHash": "sha256:bea1742c963b440085a8acb9cbc2b2d2b2a837b4b11941bf425ca0742e7737f2"
+    },
+    {
+      "slug": "vercel-react-native-skills",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repository": "vercel-labs/agent-skills",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "path": "skills/react-native-skills"
+      },
+      "contentHash": "sha256:d9a64b99bfdba6f8fdeb86c4431aef7c143b4e6e0d3e1fdeadaaac9cb4da5ba7"
+    },
+    {
+      "slug": "vercel-react-view-transitions",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repository": "vercel-labs/agent-skills",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "path": "skills/react-view-transitions"
+      },
+      "contentHash": "sha256:454142bbe76dd0ad461940b24467694fc949bb012dd93c46cf274f81f4aefe1b"
     },
     {
       "slug": "verification-before-completion",
@@ -181,6 +1472,57 @@
         "path": "."
       },
       "contentHash": "sha256:fd28a9d5b748dcc1e112fe31cc96ef668d9aec711dcd043fc44d303dc90cf143"
+    },
+    {
+      "slug": "vitest-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/vitest-testing"
+      },
+      "contentHash": "sha256:4f8e90d720836984d08b5d100afb3ff82cd9d9215245c0dda0918c106dc68ce6"
+    },
+    {
+      "slug": "web-design-guidelines",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "vercel-labs/agent-skills",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "path": "skills/web-design-guidelines"
+      },
+      "contentHash": "sha256:90149a3f6e18d9e5dde19e35f052bba9de706a5295e871331bbea3e5d8af9245"
+    },
+    {
+      "slug": "webapp-testing",
+      "version": "c82f95b",
+      "source": {
+        "type": "github",
+        "repository": "anthropics/skills",
+        "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/webapp-testing"
+      },
+      "contentHash": "sha256:5c24efa1e9c40e260560e99609f8c8ed343361da3d93cd592168f43b0baf57e0"
+    },
+    {
+      "slug": "writing-plans",
+      "version": "522986d",
+      "source": {
+        "type": "github",
+        "repository": "obra/superpowers",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/writing-plans"
+      },
+      "contentHash": "sha256:28d2b7b236147f2e0687fb355e5e59c96b426926329adf5c8962695ff5ecd35c"
+    },
+    {
+      "slug": "xlsx",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/xlsx"
+      },
+      "contentHash": "sha256:a6e93e2a1a7588a7d29a84b743cf3e91bf18f332074348cdc02f166dea7c93e4"
     }
   ]
 }

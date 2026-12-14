@@ -1,0 +1,64 @@
+# Skill Kit catalog
+
+The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". Every skill is also in the Global Skill Kit (`default`), so a skill that is in no kit is still available.
+
+## Source classes
+
+| Mark | Meaning |
+| --- | --- |
+| upstream | Copied from another project. Its license file (and `NOTICE`) is in the skill folder, its source is in the lock file and its row is in `THIRD-PARTY-NOTICES.md`. Only sources with a real MIT, Apache-2.0, BSD or ISC license file were copied. |
+| own | Written by HagiCode for this repository (MIT). The lock source is `local`. |
+
+## Kits
+
+| Kit id | Skills |
+| --- | --- |
+| `designer` | `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise`, `epic-infographics` |
+| `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own) |
+| `hagicode` | `hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec` |
+| `engineering-core` | `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` (upstream `obra/superpowers`), `ponytail`, `ponytail-review` |
+| `writer` | `humanizer`, `copywriting`, `copy-editing` (upstream `marketingskills`), `internal-comms` (upstream `anthropics/skills`), `chinese-writing-style` (own) |
+| `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
+| `marketing` | `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling` (upstream `marketingskills`) |
+| `research` | `deep-research`, `source-citation`, `fact-check`, `summarize-report` (own), `competitors` (upstream `marketingskills`) |
+| `product-management` | `prd-writing`, `user-stories`, `roadmap-prioritization`, `release-notes` (own) |
+| `documents` | `docx`, `pdf`, `technical-writing`, `markdown-to-docx` (own) |
+| `spreadsheet` | `xlsx`, `csv-data-cleaning`, `data-analysis-pandas`, `charts-dataviz`, `formula-recipes` (own) |
+| `presentation` | `pptx`, `slide-storytelling` (own), `theme-factory`, `epic-infographics`, `visualise` |
+| `design-languages` | `design-md-authoring`, `material-design`, `apple-hig`, `fluent-design` (own), `brand-guidelines` (upstream `anthropics/skills`), `impeccable` |
+| `mobile` | `vercel-react-native-skills`, `expo-workflow`, `mobile-ux-review` (own) |
+| `game-design` | `game-design-document`, `gameplay-loops-and-balance`, `level-and-progression-design`, `game-ui-ux`, `playtest-feedback` (own) |
+| `dotnet` | `dotnet-idioms`, `aspnet-core`, `ef-core`, `orleans`, `dotnet-async-concurrency`, `dotnet-testing`, `nuget-publish` (own), `dotnet-webapi`, `optimizing-ef-core-queries` (upstream `dotnet/skills`) |
+| `rust` | `rust-ownership-lifetimes`, `rust-error-handling`, `rust-async-tokio`, `cargo-workspaces`, `rust-clippy-unsafe-ffi`, `rust-testing-benchmarks` (own) |
+| `typescript` | `ts-strict-config`, `ts-type-patterns`, `node-tooling`, `vitest-testing`, `npm-publishing` (own) |
+| `python` | `py-idioms`, `py-error-handling`, `py-concurrency`, `py-testing`, `py-packaging`, `py-performance` (own) |
+| `go` | `go-idioms`, `go-error-handling`, `go-concurrency`, `go-testing`, `go-modules-packaging`, `go-performance` (own) |
+| `lua` | `lua-idioms`, `luajit-ffi-performance`, `lua-embedding`, `lua-sandboxing`, `lua-testing-busted` (own), `roblox-luau` (upstream `awesome-gamedev-agent-skills`, Luau) |
+| `unity` | `unity-csharp-patterns`, `unity-architecture`, `unity-editor-tooling`, `unity-performance`, `unity-ui-toolkit-ugui`, `unity-testing`, `unity-assets-inspection` (own), `locus-unity-bridge` (upstream, Windows only) |
+| `godot` | `gdscript-patterns`, `csharp-godot`, `csharp-signals`, `component-system`, `godot-ui`, `export-pipeline`, `godot-testing` (upstream `jame581/GodotPrompter`) |
+| `game-modding` | `mod-research-prior-art`, `harmony-patching`, `bepinex-plugin`, `unity-mod-runtime-rules`, `mod-packaging-and-release`, `steam-workshop-publish`, `mod-compat-and-dependencies`, `mod-debug-hooks` (own), `unity-modding` (upstream `josiahsiegel/claude-plugin-marketplace`) |
+| `testing-qa` | `webapp-testing`, `test-driven-development`, `e2e-playwright`, `test-strategy` (own) |
+| `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`) |
+| `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own) |
+| `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own) |
+
+## Not included, and why
+
+| Wanted | Reason |
+| --- | --- |
+| `doc-coauthoring` (`anthropics/skills`) | No license file in the skill folder or at the repository root, so redistribution cannot be verified. |
+| `docx`, `pdf`, `pptx`, `xlsx` (`anthropics/skills`) | Proprietary, not redistributable. The `documents`, `spreadsheet` and `presentation` kits use own skills built on permissive libraries. |
+| `wangdiandao/godot-plugin` | The repository does not exist. The `godot` kit uses `jame581/GodotPrompter` only. |
+| `Unity-Technologies/skills` | Unity Companion License, not MIT, Apache-2.0, BSD or ISC. |
+| `agent-browser`, `vite-plus-migration` | Personal skills that carry owner-specific rules and paths; not generalized. |
+| `bfollington/terma` (Godot), `lua-expert` | Share-alike or non-commercial licenses. |
+
+Copied skills that are in no kit (still in the Global Skill Kit): `csharp-scripts`, `convert-to-cpm`, `migrate-xunit-to-mstest` (`dotnet/skills`), `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`.
+
+Name mapping: the marketing `seo` skill is `seo-audit` upstream, `competitor-analysis` is `competitors`, and the Godot skills keep the names `jame581/GodotPrompter` gives them.
+
+## Adding to the catalog
+
+- A copied skill needs a real license file in its folder, a row in `THIRD-PARTY-NOTICES.md` and a lock entry. Do not copy share-alike, non-commercial or proprietary skills. An aggregator's license label does not cover other authors' work; read the original repository's `LICENSE`.
+- An own skill is written from general knowledge, with no local paths, credentials or single-game facts. Where an API changes between versions, the skill tells the agent to check the current docs.
+- Run `python3 scripts/built_in_skills.py hash <slug>` for the lock hash, add the slug to a `kit.json`, then run `verify` and the tests.

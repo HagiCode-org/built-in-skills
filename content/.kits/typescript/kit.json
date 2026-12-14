@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "typescript",
+  "name": "TypeScript",
+  "skills": [
+    "ts-strict-config",
+    "ts-type-patterns",
+    "node-tooling",
+    "vitest-testing",
+    "npm-publishing"
+  ]
+}

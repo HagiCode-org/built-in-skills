@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "dotnet",
+  "name": ".NET",
+  "skills": [
+    "dotnet-idioms",
+    "aspnet-core",
+    "dotnet-webapi",
+    "ef-core",
+    "optimizing-ef-core-queries",
+    "orleans",
+    "dotnet-async-concurrency",
+    "dotnet-testing",
+    "nuget-publish"
+  ]
+}

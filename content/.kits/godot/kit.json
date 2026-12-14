@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "godot",
+  "name": "Godot",
+  "skills": [
+    "gdscript-patterns",
+    "csharp-godot",
+    "csharp-signals",
+    "component-system",
+    "godot-ui",
+    "export-pipeline",
+    "godot-testing"
+  ]
+}

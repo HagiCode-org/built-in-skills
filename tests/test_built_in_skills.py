@@ -556,14 +556,50 @@ class RealContentTests(unittest.TestCase):
         self.assertTrue(content.is_dir(), f"missing {content}")
         self.assertEqual(bis.verify(content), [])
 
-    def test_designer_is_the_only_kit_and_lists_its_three_skills(self) -> None:
+    def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["designer"])
+        self.assertEqual(kit_folders, ["agent-builder", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
+        hagicode = json.loads((content / bis.KITS_DIR_NAME / "hagicode" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(hagicode["id"], "hagicode")
+        self.assertEqual(hagicode["skills"], ["hagi", "monospecs", "repo-workflow", "create-private-repo-into-monospec"])
+        core = json.loads((content / bis.KITS_DIR_NAME / "engineering-core" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(core["id"], "engineering-core")
+        self.assertEqual(
+            core["skills"],
+            ["systematic-debugging", "verification-before-completion", "brainstorming", "writing-plans", "test-driven-development", "requesting-code-review", "ponytail", "ponytail-review"],
+        )
         kit = json.loads((content / bis.KITS_DIR_NAME / "designer" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(kit["id"], "designer")
         self.assertEqual(kit["name"], "Designer")
-        self.assertEqual(kit["skills"], ["impeccable", "visualise", "epic-infographics"])
+        self.assertEqual(
+            kit["skills"],
+            [
+                "impeccable",
+                "frontend-design",
+                "web-design-guidelines",
+                "emil-design-eng",
+                "theme-factory",
+                "visualise",
+                "epic-infographics",
+            ],
+        )
+        frontend = json.loads((content / bis.KITS_DIR_NAME / "frontend" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(frontend["id"], "frontend")
+        self.assertEqual(frontend["name"], "Frontend")
+        self.assertEqual(
+            frontend["skills"],
+            [
+                "vercel-react-best-practices",
+                "vercel-composition-patterns",
+                "vercel-react-view-transitions",
+                "vercel-react-native-skills",
+                "web-design-guidelines",
+                "webapp-testing",
+                "accessibility-wcag",
+                "tailwind-shadcn",
+            ],
+        )
 
     def test_kits_folder_is_never_a_skill_or_a_lock_entry(self) -> None:
         content = REPO / "content"
@@ -593,12 +629,12 @@ class RealContentTests(unittest.TestCase):
         without_file = {"hagi", "visualise", "monospecs", "repo-workflow", "create-private-repo-into-monospec"}
         lock = json.loads((REPO / "content" / "built-in-skills.lock.json").read_text(encoding="utf-8"))
         for entry in lock["skills"]:
-            if entry["slug"] in without_file:
-                continue
+            if entry["slug"] in without_file or entry["source"].get("type") == "local":
+                continue  # local skills are original HagiCode work under the repository license
             folder = REPO / "content" / entry["slug"]
             self.assertTrue(
-                (folder / "LICENSE").is_file() or (folder / "LICENSE-NOTICE.md").is_file(),
-                f"{entry['slug']} has neither LICENSE nor LICENSE-NOTICE.md",
+                any((folder / name).is_file() for name in ("LICENSE", "LICENSE.txt", "LICENSE-NOTICE.md")),
+                f"{entry['slug']} has none of LICENSE, LICENSE.txt and LICENSE-NOTICE.md",
             )
 
 

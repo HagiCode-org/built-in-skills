@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "localization",
+  "name": "Localization",
+  "skills": [
+    "doc-translation",
+    "hagi18n",
+    "i18n-review",
+    "terminology-glossary"
+  ]
+}

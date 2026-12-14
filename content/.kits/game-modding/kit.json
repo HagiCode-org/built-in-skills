@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "game-modding",
+  "name": "Game Modding",
+  "skills": [
+    "mod-research-prior-art",
+    "harmony-patching",
+    "bepinex-plugin",
+    "unity-mod-runtime-rules",
+    "mod-packaging-and-release",
+    "steam-workshop-publish",
+    "mod-compat-and-dependencies",
+    "mod-debug-hooks",
+    "unity-modding"
+  ]
+}

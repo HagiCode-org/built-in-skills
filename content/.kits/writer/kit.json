@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "writer",
+  "name": "Writer",
+  "skills": [
+    "humanizer",
+    "copywriting",
+    "copy-editing",
+    "internal-comms",
+    "chinese-writing-style"
+  ]
+}

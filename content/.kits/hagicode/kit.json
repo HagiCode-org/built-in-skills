@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "hagicode",
+  "name": "HagiCode",
+  "skills": [
+    "hagi",
+    "monospecs",
+    "repo-workflow",
+    "create-private-repo-into-monospec"
+  ]
+}

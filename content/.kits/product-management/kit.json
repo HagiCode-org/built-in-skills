@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "product-management",
+  "name": "Product Management",
+  "skills": [
+    "prd-writing",
+    "user-stories",
+    "roadmap-prioritization",
+    "release-notes"
+  ]
+}

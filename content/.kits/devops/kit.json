@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "devops",
+  "name": "DevOps",
+  "skills": [
+    "docker",
+    "github-actions",
+    "shell-scripting",
+    "github-release-flow",
+    "powershell-safe-invocation",
+    "nuget-trusted-publishing"
+  ]
+}

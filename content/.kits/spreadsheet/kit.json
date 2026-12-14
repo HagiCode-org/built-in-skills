@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "spreadsheet",
+  "name": "Spreadsheet",
+  "skills": [
+    "xlsx",
+    "csv-data-cleaning",
+    "data-analysis-pandas",
+    "charts-dataviz",
+    "formula-recipes"
+  ]
+}

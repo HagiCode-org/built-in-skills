@@ -22,7 +22,7 @@ tests/test_built_in_skills.py     tests for the tool
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: `create-private-repo-into-monospec`, `epic-infographics`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
+Current skills: `create-private-repo-into-monospec`, `emil-design-eng`, `epic-infographics`, `frontend-design`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `theme-factory`, `vercel-composition-patterns`, `vercel-react-best-practices`, `vercel-react-native-skills`, `vercel-react-view-transitions`, `verification-before-completion`, `visualise`, `web-design-guidelines`, `webapp-testing`.
 
 ## Skill Kits
 
@@ -33,7 +33,7 @@ A Skill Kit is a named, read-only set of built-in skills that the server release
   "schemaVersion": 1,
   "id": "designer",
   "name": "Designer",
-  "skills": ["impeccable", "visualise", "epic-infographics"]
+  "skills": ["impeccable", "frontend-design", "..."]
 }
 ```
 
@@ -52,17 +52,23 @@ Rules that `verify` enforces:
 - the `name` is not empty;
 - each member slug is listed once and has a skill folder under `content/`.
 
-A skill may be in no kit or in several. The id `default` is reserved for the Global Skill Kit, which holds every built-in skill and is not a folder here. The Designer kit currently lists `impeccable`, `visualise` and `epic-infographics`. No kit is required: a bundle without `.kits/` verifies.
+A skill may be in no kit or in several. The id `default` is reserved for the Global Skill Kit, which holds every built-in skill and is not a folder here. The Designer kit currently lists `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise` and `epic-infographics`. The Frontend kit lists `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines` and `webapp-testing`; `web-design-guidelines` is in both kits. The HagiCode kit lists `hagi`, `monospecs`, `repo-workflow` and `create-private-repo-into-monospec`. The other kits are `engineering-core`, `writer`, `localization`, `marketing`, `research`, `product-management`, `documents`, `spreadsheet`, `presentation`, `design-languages`, `mobile`, `game-design`, `dotnet`, `rust`, `typescript`, `python`, `go`, `lua`, `unity`, `godot`, `game-modding`, `testing-qa`, `devops`, `security` and `agent-builder`; their members are in each `kit.json` and the catalog notes are in `KITS.md`. No kit is required: a bundle without `.kits/` verifies.
+
+A kit can only list skills that already have a folder under `content/`. Skills that could not be included (no usable license) are listed in `KITS.md`.
 
 Kit folders are not skills: they are dot-prefixed, so they have no lock entry and no content hash.
 
 ## Trimmed upstream copies
 
-Three skills are copies of an upstream folder with the upstream authoring files left out. Everything that is kept is byte-for-byte as upstream at the lock entry's `ref`, except the one local edit listed for `systematic-debugging`.
+Some skills are copies of an upstream folder with the upstream authoring files left out. Everything that is kept is byte-for-byte as upstream at the lock entry's `ref`, except the one local edit listed for `systematic-debugging`.
 
 - `systematic-debugging` (`obra/superpowers`, `skills/systematic-debugging`, MIT): left out `CREATION-LOG.md` and `test-academic.md`, `test-pressure-1.md`, `test-pressure-2.md`, `test-pressure-3.md`. Local edit to `SKILL.md`, because the upstream text points at skills of the `superpowers` plugin: the line that says to use `superpowers:test-driven-development` is removed (that skill is not built in), and `superpowers:verification-before-completion` is written as `verification-before-completion` (built in, so it loads whatever prefix the agent CLI adds). Reapply both when recopying from upstream.
 - `humanizer` (`blader/humanizer`, repository root, MIT): kept only `SKILL.md` and `LICENSE`; left out `README.md`, `CHANGELOG.md`, `AGENTS.md`, `package.json`, `.claude-plugin/`, `.cursor-plugin/`, `.github/`, `agents/` and `scripts/`. No local edits. Pinned to `a32f244`, which is ahead of the 4.0.0 release (its `SKILL.md` still says `4.0.0`).
 - `vercel-react-best-practices` (`vercel-labs/agent-skills`, `skills/react-best-practices`, MIT per the `license` field in its `SKILL.md`): left out `README.md`. The folder is named after the `name` in its `SKILL.md`, not after the upstream folder, so Claude Code lists it as `hagi:vercel-react-best-practices`.
+- `emil-design-eng` (`emilkowalski/skills`, `skills/emil-design-eng`, MIT): the upstream repository `LICENSE` is added to the folder. No other change.
+- `frontend-design`, `theme-factory`, `webapp-testing` (`anthropics/skills`, Apache-2.0): byte-for-byte as upstream, including each folder's own `LICENSE.txt`.
+- `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills` (`vercel-labs/agent-skills`, `skills/composition-patterns`, `skills/react-view-transitions`, `skills/react-native-skills`, MIT per the `license` field in each `SKILL.md`): left out `README.md`, and `LICENSE-NOTICE.md` is added. The folders are named after the `name` in `SKILL.md`. For `vercel-composition-patterns` and `vercel-react-native-skills` one local edit: the `description` in the front matter is folded onto one line, because the verifier rejects a block `description:` with an empty first line. Reapply it when recopying from upstream.
+- `web-design-guidelines` (`vercel-labs/agent-skills`, MIT per the upstream `README.md`): byte-for-byte as upstream plus `LICENSE-NOTICE.md`. Its `SKILL.md` tells the agent to fetch the current guideline text from `vercel-labs/web-interface-guidelines` when it runs.
 
 ## The `hagi` skill
 

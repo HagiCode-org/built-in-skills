@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "documents",
+  "name": "Documents",
+  "skills": [
+    "docx",
+    "pdf",
+    "technical-writing",
+    "markdown-to-docx"
+  ]
+}

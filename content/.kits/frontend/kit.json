@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "frontend",
+  "name": "Frontend",
+  "skills": [
+    "vercel-react-best-practices",
+    "vercel-composition-patterns",
+    "vercel-react-view-transitions",
+    "vercel-react-native-skills",
+    "web-design-guidelines",
+    "webapp-testing",
+    "accessibility-wcag",
+    "tailwind-shadcn"
+  ]
+}

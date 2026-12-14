@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "rust",
+  "name": "Rust",
+  "skills": [
+    "rust-ownership-lifetimes",
+    "rust-error-handling",
+    "rust-async-tokio",
+    "cargo-workspaces",
+    "rust-clippy-unsafe-ffi",
+    "rust-testing-benchmarks"
+  ]
+}

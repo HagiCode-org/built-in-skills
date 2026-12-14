@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-core",
+  "name": "Engineering Core",
+  "skills": [
+    "systematic-debugging",
+    "verification-before-completion",
+    "brainstorming",
+    "writing-plans",
+    "test-driven-development",
+    "requesting-code-review",
+    "ponytail",
+    "ponytail-review"
+  ]
+}

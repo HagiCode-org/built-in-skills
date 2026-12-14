@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "unity",
+  "name": "Unity",
+  "skills": [
+    "unity-csharp-patterns",
+    "unity-architecture",
+    "unity-editor-tooling",
+    "unity-performance",
+    "unity-ui-toolkit-ugui",
+    "unity-testing",
+    "unity-assets-inspection",
+    "locus-unity-bridge"
+  ]
+}

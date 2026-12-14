@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lua",
+  "name": "Lua",
+  "skills": [
+    "lua-idioms",
+    "luajit-ffi-performance",
+    "lua-embedding",
+    "lua-sandboxing",
+    "lua-testing-busted",
+    "roblox-luau"
+  ]
+}

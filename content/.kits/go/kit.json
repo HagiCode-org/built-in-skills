@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "go",
+  "name": "Go",
+  "skills": [
+    "go-idioms",
+    "go-error-handling",
+    "go-concurrency",
+    "go-testing",
+    "go-modules-packaging",
+    "go-performance"
+  ]
+}

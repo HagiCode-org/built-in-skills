@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "research",
+  "name": "Research",
+  "skills": [
+    "deep-research",
+    "source-citation",
+    "fact-check",
+    "summarize-report",
+    "competitors"
+  ]
+}

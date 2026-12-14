@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "marketing",
+  "name": "Marketing",
+  "skills": [
+    "content-strategy",
+    "seo-audit",
+    "cro",
+    "product-marketing",
+    "launch",
+    "competitor-profiling"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "game-design",
+  "name": "Game Design",
+  "skills": [
+    "game-design-document",
+    "gameplay-loops-and-balance",
+    "level-and-progression-design",
+    "game-ui-ux",
+    "playtest-feedback"
+  ]
+}

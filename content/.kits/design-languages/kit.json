@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "design-languages",
+  "name": "Design Languages",
+  "skills": [
+    "design-md-authoring",
+    "material-design",
+    "apple-hig",
+    "fluent-design",
+    "brand-guidelines",
+    "impeccable"
+  ]
+}

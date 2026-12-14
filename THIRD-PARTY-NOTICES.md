@@ -9,13 +9,24 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 | Skill folder(s) | Source repository | License | Copyright | License file shipped in the skill folder |
 | --- | --- | --- | --- | --- |
 | `epic-infographics` | `OrRon/EpicInfographics`, path `skills/epic-infographics` | MIT | 2026 epic-infographics contributors | `LICENSE` |
+| `frontend-design`, `theme-factory`, `webapp-testing` | `anthropics/skills`, paths `skills/frontend-design`, `skills/theme-factory` and `skills/webapp-testing` | Apache-2.0 | Not stated in the license text | `LICENSE.txt` in each folder |
+| `emil-design-eng` | `emilkowalski/skills`, path `skills/emil-design-eng` | MIT | 2026 Emil Kowalski | `LICENSE` |
+| `web-design-guidelines` | `vercel-labs/agent-skills`, path `skills/web-design-guidelines` | MIT, as declared (see below) | Not stated upstream | `LICENSE-NOTICE.md` |
 | `humanizer` | `blader/humanizer` | MIT | 2025 Siqi Chen | `LICENSE` |
 | `impeccable` | `pbakaus/impeccable` | Apache-2.0 | Not stated in the license text | `LICENSE`, `NOTICE.md` |
 | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review` | `dietrichgebert/ponytail` | MIT | 2026 DietrichGebert | `LICENSE` in each folder |
 | `systematic-debugging`, `verification-before-completion` | `obra/superpowers` | MIT | 2025 Jesse Vincent | `LICENSE` in each folder |
-| `vercel-react-best-practices` | `vercel-labs/agent-skills` | MIT, as declared (see below) | Not stated upstream | `LICENSE-NOTICE.md` |
+| `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills` | `vercel-labs/agent-skills` | MIT, as declared (see below) | Not stated upstream | `LICENSE-NOTICE.md` in each folder |
 | `visualise` | `HagiCode-org/skills-visualise`, itself taken from `bentossell/visualise` | MIT, as declared (see below) | Not stated upstream | None |
 | `hagi` | `HagiCode-org/cli`, path `skills/hagi` | `AGPL-3.0-or-later` in the CLI's `package.json` | HagiCode | None |
+| `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` | `obra/superpowers`, paths `skills/brainstorming`, `skills/writing-plans`, `skills/test-driven-development`, `skills/requesting-code-review` | MIT | Copyright (c) 2025 Jesse Vincent | `LICENSE` in each folder |
+| `copywriting`, `copy-editing`, `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling`, `competitors` | `coreyhaines31/marketingskills`, paths `skills/copywriting`, `skills/copy-editing`, `skills/content-strategy`, `skills/seo-audit`, `skills/cro`, `skills/product-marketing`, `skills/launch`, `skills/competitor-profiling`, `skills/competitors` | MIT | Copyright (c) 2025 Corey Haines | `LICENSE` in each folder |
+| `internal-comms`, `brand-guidelines`, `skill-creator`, `mcp-builder` | `anthropics/skills`, paths `skills/internal-comms`, `skills/brand-guidelines`, `skills/skill-creator`, `skills/mcp-builder` | Apache-2.0 | Not stated | `LICENSE.txt` in each folder |
+| `gdscript-patterns`, `csharp-godot`, `csharp-signals`, `component-system`, `godot-ui`, `export-pipeline`, `godot-testing` | `jame581/GodotPrompter`, paths `skills/gdscript-patterns`, `skills/csharp-godot`, `skills/csharp-signals`, `skills/component-system`, `skills/godot-ui`, `skills/export-pipeline`, `skills/godot-testing` | MIT | Copyright (c) 2026 GodotPrompter Contributors | `LICENSE` in each folder |
+| `roblox-luau` | `gamedev-skills/awesome-gamedev-agent-skills`, paths `skills/other-engines/roblox-luau` | Apache-2.0 | Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors | `LICENSE` in each folder (plus `NOTICE`) |
+| `unity-modding` | `josiahsiegel/claude-plugin-marketplace`, paths `plugins/unity-master/skills/unity-modding` | MIT | Copyright (c) 2025 Josiah Siegel | `LICENSE` in each folder |
+| `locus-unity-bridge` | `Misaka-Mikoto-Tech/agent-skills`, paths `skills/locus-unity-bridge` | MIT | Copyright (c) 2026 Misaka Mikoto | `LICENSE` in each folder |
+| `dotnet-webapi`, `optimizing-ef-core-queries`, `convert-to-cpm`, `nuget-trusted-publishing`, `csharp-scripts`, `migrate-xunit-to-mstest` | `dotnet/skills`, paths `plugins/dotnet-aspnetcore/skills/dotnet-webapi`, `plugins/dotnet-data/skills/optimizing-ef-core-queries`, `plugins/dotnet-nuget/skills/convert-to-cpm`, `plugins/dotnet-advanced/skills/nuget-trusted-publishing`, `plugins/dotnet-advanced/skills/csharp-scripts`, `plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest` | MIT | Copyright (c) .NET Foundation and Contributors | `LICENSE` in each folder |
 
 The license files in the table are the upstream files at the revision recorded in the lock file, copied unchanged. They were added to the skill folders by HagiCode and are not part of the upstream folders; the lock hash covers them.
 
@@ -37,9 +48,13 @@ MIT. The two folders each hold the upstream `LICENSE`, which names the copyright
 
 `systematic-debugging` has a local edit and left out some upstream files; see `README.md`, section "Trimmed upstream copies".
 
-## vercel-react-best-practices
+## Designer and Frontend kit skills
 
-Upstream declares MIT in the `license` field of `SKILL.md` and in the License section of its `README.md`. The upstream repository has no license file and no copyright line, so none is reproduced here. `content/vercel-react-best-practices/LICENSE-NOTICE.md` records this. The standard MIT permission text is below for reference.
+`frontend-design`, `theme-factory` and `webapp-testing` are Apache License 2.0; each folder holds the upstream `LICENSE.txt`, and `anthropics/skills` is copied byte-for-byte for these folders. `emil-design-eng` is MIT; its folder holds the upstream repository's `LICENSE`, which names the copyright holder.
+
+## Vercel skills (vercel-react-best-practices, vercel-composition-patterns, vercel-react-view-transitions, vercel-react-native-skills, web-design-guidelines)
+
+Upstream declares MIT in the `license` field of `SKILL.md` (every folder except `web-design-guidelines`) and in the License section of its `README.md` (all). The upstream repository has no license file and no copyright line, so none is reproduced here. `LICENSE-NOTICE.md` in each of the five folders records this. The standard MIT permission text is below for reference.
 
 ## visualise
 
@@ -48,6 +63,12 @@ Upstream declares MIT in the `license` field of `SKILL.md` and in the License se
 ## hagi
 
 `hagi` is HagiCode's own skill, copied from `HagiCode-org/cli`. That repository's `package.json` declares `AGPL-3.0-or-later` and has no license file. This repository does not edit the folder, so the license cannot be added here. Whether the built-in distribution of this skill is meant to be under that license is for the owner of the CLI repository to confirm.
+
+## Skills added for the Skill Kit catalog
+
+The rows above for `obra/superpowers`, `coreyhaines31/marketingskills`, `anthropics/skills`, `jame581/GodotPrompter`, `gamedev-skills/awesome-gamedev-agent-skills`, `josiahsiegel/claude-plugin-marketplace`, `Misaka-Mikoto-Tech/agent-skills` and `dotnet/skills` were added with the catalog in `KITS.md`. Each skill folder holds the upstream license file byte for byte (and the upstream `NOTICE` where there is one). Only skills whose source had a real license file were copied; the rest are listed in `KITS.md` as not included.
+
+The other new skill folders in `content/` (everything without a row above) are original HagiCode work under the repository license (MIT), with `source.type` `local` in the lock file. `powershell-safe-invocation` keeps the MIT license of `Misaka-Mikoto-Tech/agent-skills`. `hagi18n` and `doc-translation` come from HagiCode's own repositories and have no separate license file.
 
 ## MIT permission text
 

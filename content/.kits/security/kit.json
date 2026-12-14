@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "security",
+  "name": "Security",
+  "skills": [
+    "security-review",
+    "threat-modeling",
+    "secrets-hygiene",
+    "dependency-audit"
+  ]
+}

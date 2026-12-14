@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "testing-qa",
+  "name": "Testing and QA",
+  "skills": [
+    "webapp-testing",
+    "e2e-playwright",
+    "test-strategy",
+    "test-driven-development"
+  ]
+}
