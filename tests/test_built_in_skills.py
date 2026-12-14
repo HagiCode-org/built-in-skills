@@ -253,13 +253,13 @@ class SkillKitVerifyTests(unittest.TestCase):
     def test_consistent_kit_folders_pass(self) -> None:
         self.assertEqual(bis.verify(self.root), [])
 
-    def test_essential_folder_is_required(self) -> None:
+    def test_no_kit_is_required(self) -> None:
         shutil.rmtree(self.essential)
-        self.assertIn((".kits/essential", bis.KIND_KIT_REQUIRED_MISSING), self.kit_kinds())
+        self.assertEqual(self.kit_kinds(), set())
 
-    def test_missing_kits_folder_reports_the_required_kit(self) -> None:
+    def test_missing_kits_folder_is_not_a_problem(self) -> None:
         shutil.rmtree(self.root / bis.KITS_DIR_NAME)
-        self.assertIn((".kits/essential", bis.KIND_KIT_REQUIRED_MISSING), self.kit_kinds())
+        self.assertEqual(self.kit_kinds(), set())
 
     def test_folder_name_must_equal_the_id(self) -> None:
         folder = write_kit(self.root, "alpha", "Alpha", ["sample"])
@@ -556,15 +556,14 @@ class RealContentTests(unittest.TestCase):
         self.assertTrue(content.is_dir(), f"missing {content}")
         self.assertEqual(bis.verify(content), [])
 
-    def test_essential_is_the_only_kit_and_lists_the_sixteen_skills(self) -> None:
+    def test_designer_is_the_only_kit_and_lists_its_three_skills(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["essential"])
-        kit = json.loads((content / bis.KITS_DIR_NAME / "essential" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
-        self.assertEqual(kit["id"], "essential")
-        self.assertEqual(kit["name"], "Essential")
-        self.assertEqual(len(kit["skills"]), 16)
-        self.assertEqual(sorted(kit["skills"]), sorted(bis._folder_slugs(content)))
+        self.assertEqual(kit_folders, ["designer"])
+        kit = json.loads((content / bis.KITS_DIR_NAME / "designer" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(kit["id"], "designer")
+        self.assertEqual(kit["name"], "Designer")
+        self.assertEqual(kit["skills"], ["impeccable", "visualise", "epic-infographics"])
 
     def test_kits_folder_is_never_a_skill_or_a_lock_entry(self) -> None:
         content = REPO / "content"

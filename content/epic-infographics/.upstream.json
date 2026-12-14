@@ -1,0 +1,12 @@
+{
+  "kind": "vendored",
+  "repo": "https://github.com/OrRon/EpicInfographics",
+  "path": "skills/epic-infographics",
+  "ref": "bf97e589df21302aacb24d9c7631393e81b9a015",
+  "version": "0.2.0",
+  "license": "MIT",
+  "licenseFile": "LICENSE",
+  "localChanges": [
+    "LICENSE copied in from the upstream repository root (upstream keeps it outside skills/epic-infographics/)."
+  ]
+}

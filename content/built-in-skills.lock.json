@@ -11,6 +11,17 @@
       "contentHash": "sha256:f42507fc41a7cebd4e5a8490256e8b95a596436860b5b96ce683ee2f9b2bf10e"
     },
     {
+      "slug": "epic-infographics",
+      "version": "0.2.0",
+      "source": {
+        "type": "github",
+        "repository": "OrRon/EpicInfographics",
+        "ref": "bf97e589df21302aacb24d9c7631393e81b9a015",
+        "path": "skills/epic-infographics"
+      },
+      "contentHash": "sha256:2dc203a9f89af8054cd5e2c8ed376906e1665503a771de7d34ac447db3589f91"
+    },
+    {
       "slug": "hagi",
       "version": "0.1.1",
       "source": {

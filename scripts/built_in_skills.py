@@ -57,7 +57,6 @@ BUNDLE_LEVEL_ENTRIES = (CLAUDE_PLUGIN_MANIFEST,)
 KITS_DIR_NAME = ".kits"
 KIT_FILE_NAME = "kit.json"
 KIT_SCHEMA_VERSION = 1
-REQUIRED_KIT_ID = "essential"
 RESERVED_KIT_ID = "default"
 KIT_ID_MAX_LENGTH = 64
 
@@ -78,7 +77,6 @@ KIND_KIT_ID_DUPLICATE = "kit-id-duplicate"
 KIND_KIT_NAME_EMPTY = "kit-name-empty"
 KIND_KIT_MEMBER_DUPLICATE = "kit-member-duplicate"
 KIND_KIT_MEMBER_MISSING = "kit-member-missing-skill"
-KIND_KIT_REQUIRED_MISSING = "kit-required-missing"
 
 _SLUG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 _KIT_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -371,8 +369,7 @@ def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]
 def kit_findings(root: Path = CONTENT_DIR) -> list[Finding]:
     """Return every problem of the Skill Kit folders under ``root/.kits``. Writes nothing.
 
-    A missing ``.kits`` folder is not a problem by itself; the required kit ``essential`` must still exist, so
-    a folder without kits is reported as a missing required kit.
+    A missing ``.kits`` folder is not a problem by itself: no kit is required.
     """
     kits_dir = root / KITS_DIR_NAME
     findings: list[Finding] = []
@@ -390,10 +387,6 @@ def kit_findings(root: Path = CONTENT_DIR) -> list[Finding]:
     seen_ids: set[str] = set()
     for folder in folders:
         findings.extend(_kit_folder_findings(folder, skill_slugs, seen_ids))
-    if REQUIRED_KIT_ID not in {folder.name for folder in folders}:
-        findings.append(
-            Finding(f"{KITS_DIR_NAME}/{REQUIRED_KIT_ID}", KIND_KIT_REQUIRED_MISSING, f"required kit {REQUIRED_KIT_ID} has no folder")
-        )
     return findings
 
 

@@ -22,7 +22,7 @@ tests/test_built_in_skills.py     tests for the tool
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: `create-private-repo-into-monospec`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
+Current skills: `create-private-repo-into-monospec`, `epic-infographics`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `vercel-react-best-practices`, `verification-before-completion`, `visualise`.
 
 ## Skill Kits
 
@@ -31,9 +31,9 @@ A Skill Kit is a named, read-only set of built-in skills that the server release
 ```json
 {
   "schemaVersion": 1,
-  "id": "essential",
-  "name": "Essential",
-  "skills": ["create-private-repo-into-monospec", "hagi", "..."]
+  "id": "designer",
+  "name": "Designer",
+  "skills": ["impeccable", "visualise", "epic-infographics"]
 }
 ```
 
@@ -46,14 +46,13 @@ The kit folder is the kit's isolated area. A kit exists exactly when its folder 
 
 Rules that `verify` enforces:
 
-- the required kit `essential` must exist;
 - the folder name equals the `id`, and the folder holds `kit.json` and nothing else;
 - `kit.json` is valid JSON with `schemaVersion` 1;
 - the `id` is valid and not the reserved id `default`, and no two kits share an id;
 - the `name` is not empty;
 - each member slug is listed once and has a skill folder under `content/`.
 
-A skill may be in no kit or in several. The id `default` is reserved for the Global Skill Kit, which holds every built-in skill and is not a folder here. The Essential kit currently lists all 16 built-in skills.
+A skill may be in no kit or in several. The id `default` is reserved for the Global Skill Kit, which holds every built-in skill and is not a folder here. The Designer kit currently lists `impeccable`, `visualise` and `epic-infographics`. No kit is required: a bundle without `.kits/` verifies.
 
 Kit folders are not skills: they are dot-prefixed, so they have no lock entry and no content hash.
 
@@ -124,9 +123,8 @@ Verify reports these kinds of problem:
 | `kit-name-empty` | A kit name is empty |
 | `kit-member-duplicate` | A kit lists the same slug twice |
 | `kit-member-missing-skill` | A kit lists a slug that has no skill folder under `content/` |
-| `kit-required-missing` | The required kit `essential` has no folder |
 
-Kit findings name the kit folder (for example `.kits/essential`), and the message names the kit id and the slug.
+Kit findings name the kit folder (for example `.kits/designer`), and the message names the kit id and the slug.
 
 ## The `visualise` skill
 

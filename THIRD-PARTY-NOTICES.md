@@ -8,6 +8,7 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 
 | Skill folder(s) | Source repository | License | Copyright | License file shipped in the skill folder |
 | --- | --- | --- | --- | --- |
+| `epic-infographics` | `OrRon/EpicInfographics`, path `skills/epic-infographics` | MIT | 2026 epic-infographics contributors | `LICENSE` |
 | `humanizer` | `blader/humanizer` | MIT | 2025 Siqi Chen | `LICENSE` |
 | `impeccable` | `pbakaus/impeccable` | Apache-2.0 | Not stated in the license text | `LICENSE`, `NOTICE.md` |
 | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review` | `dietrichgebert/ponytail` | MIT | 2026 DietrichGebert | `LICENSE` in each folder |
