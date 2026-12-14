@@ -84,8 +84,8 @@ services:
     environment:
       POSTGRES_USER: app
       POSTGRES_DB: app
-      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
-    secrets: [db_password]
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_pass
+    secrets: [db_pass]
     volumes: [dbdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
@@ -94,8 +94,8 @@ services:
 volumes:
   dbdata:
 secrets:
-  db_password:
-    file: ./secrets/db_password.txt   # git-ignored
+  db_pass:
+    file: ./secrets/db_pass.txt   # git-ignored
 ```
 
 ## Checklists
@@ -123,7 +123,7 @@ secrets:
 
 - `COPY . .` before dependency installation, which rebuilds dependencies on every edit.
 - Installing recommended packages by default. Use `apt-get install --no-install-recommends` and remove package lists in the same `RUN`.
-- Using `ENV` for a password: it is visible in `docker inspect` and image history.
+- Using `ENV` to hold a password, which is visible in `docker inspect` and image history.
 - Treating `depends_on` alone as "the database is ready". It only orders start, not readiness.
 - Publishing a database port to all interfaces on a laptop or server.
 - Assuming a healthy container is a working one. Test the endpoint that matters.
