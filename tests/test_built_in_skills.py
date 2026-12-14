@@ -111,6 +111,25 @@ def write_kit(root: Path, kit_id: str, name: str, skills: list) -> Path:
     return folder
 
 
+def fake_avif(width: int = 256, height: int = 256, padding: int = 0) -> bytes:
+    """Bytes that read as an AVIF to the verifier: an ``ftyp`` box and an ``ispe`` box of the given size."""
+    ftyp = b"\x00\x00\x00\x18ftypavif\x00\x00\x00\x00avifmif1"
+    ispe = b"\x00\x00\x00\x14ispe\x00\x00\x00\x00" + width.to_bytes(4, "big") + height.to_bytes(4, "big")
+    return ftyp + ispe + b"\x00" * padding
+
+
+def write_kit_icon(folder: Path, data: bytes | None = None, declare: bool = True) -> Path:
+    """Write ``icon.avif`` into a kit folder and, when ``declare``, add ``"icon": "icon.avif"`` to its ``kit.json``."""
+    icon = folder / bis.KIT_ICON_FILE_NAME
+    icon.write_bytes(fake_avif() if data is None else data)
+    if declare:
+        kit_file = folder / bis.KIT_FILE_NAME
+        kit = json.loads(kit_file.read_text(encoding="utf-8"))
+        kit["icon"] = bis.KIT_ICON_FILE_NAME
+        kit_file.write_text(json.dumps(kit, indent=2) + "\n", encoding="utf-8")
+    return icon
+
+
 def write_lock(root: Path, lock: object) -> None:
     (root / bis.LOCK_FILE_NAME).write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
 
@@ -272,6 +291,40 @@ class SkillKitVerifyTests(unittest.TestCase):
     def test_extra_entry_in_a_kit_folder_is_reported(self) -> None:
         (self.essential / "notes.md").write_text("extra\n", encoding="utf-8")
         self.assertIn((".kits/essential", bis.KIND_KIT_ENTRY_INVALID), self.kit_kinds())
+
+    def test_declared_icon_with_the_file_passes(self) -> None:
+        write_kit_icon(self.essential)
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_declared_icon_without_the_file_is_reported(self) -> None:
+        kit_file = self.essential / bis.KIT_FILE_NAME
+        kit = json.loads(kit_file.read_text(encoding="utf-8"))
+        kit["icon"] = bis.KIT_ICON_FILE_NAME
+        kit_file.write_text(json.dumps(kit), encoding="utf-8")
+        self.assertIn((".kits/essential", bis.KIND_KIT_ICON_MISSING), self.kit_kinds())
+
+    def test_icon_file_without_a_declaration_is_an_unexpected_entry(self) -> None:
+        write_kit_icon(self.essential, declare=False)
+        self.assertIn((".kits/essential", bis.KIND_KIT_ENTRY_INVALID), self.kit_kinds())
+
+    def test_icon_with_another_name_is_reported(self) -> None:
+        kit_file = self.essential / bis.KIT_FILE_NAME
+        kit = json.loads(kit_file.read_text(encoding="utf-8"))
+        kit["icon"] = "logo.png"
+        kit_file.write_text(json.dumps(kit), encoding="utf-8")
+        self.assertIn((".kits/essential", bis.KIND_KIT_ICON_INVALID), self.kit_kinds())
+
+    def test_icon_that_is_not_an_avif_is_reported(self) -> None:
+        write_kit_icon(self.essential, b"\x89PNG\r\n\x1a\n")
+        self.assertIn((".kits/essential", bis.KIND_KIT_ICON_INVALID), self.kit_kinds())
+
+    def test_icon_of_the_wrong_size_is_reported(self) -> None:
+        write_kit_icon(self.essential, fake_avif(128, 128))
+        self.assertIn((".kits/essential", bis.KIND_KIT_ICON_INVALID), self.kit_kinds())
+
+    def test_icon_over_the_weight_limit_is_reported(self) -> None:
+        write_kit_icon(self.essential, fake_avif(padding=bis.KIT_ICON_MAX_BYTES))
+        self.assertIn((".kits/essential", bis.KIND_KIT_ICON_INVALID), self.kit_kinds())
 
     def test_non_folder_entry_in_kits_is_reported(self) -> None:
         (self.root / bis.KITS_DIR_NAME / "readme.md").write_text("not a kit\n", encoding="utf-8")

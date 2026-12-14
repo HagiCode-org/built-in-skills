@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "spreadsheet",
   "name": "Spreadsheet",
+  "icon": "icon.avif",
   "skills": [
     "xlsx",
     "csv-data-cleaning",

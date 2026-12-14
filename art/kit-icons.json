@@ -1,0 +1,122 @@
+{
+  "style": "Flat vector app icon for a Skill Kit, a themed bundle of skills for an AI coding assistant, square 1:1, full-bleed: the artwork fills the whole canvas edge to edge, with no rounded corners, no border, no frame, no drop shadow and no device mockup. One bold, simple glyph centred and filling about 60 percent of the canvas, built from thick clean geometric shapes that stay readable at 32 pixels. Background: a smooth deep indigo to near-black gradient (#1a1740 to #0a0a1c) with a soft subtle glow behind the glyph. The glyph uses exactly two tones, the stated accent colour and off-white (#f4f1ea). Same visual language for every icon in the set: minimal, modern, friendly, slightly rounded corners on the shapes. The image contains only the glyph on the background: no text, no letters, no numbers, no watermark, no captions.",
+  "size": 256,
+  "items": {
+    "designer": {
+      "subject": "a pen nib drawing a smooth bezier curve with two anchor handles, for interface and visual design",
+      "accent": "#f472b6"
+    },
+    "dotnet": {
+      "subject": "a hexagonal gear with a bold dot in the middle and a small code bracket beside it, for .NET backend development",
+      "accent": "#a78bfa"
+    },
+    "game-modding": {
+      "subject": "a game controller with a wrench crossing over it, for modifying and patching games",
+      "accent": "#34d399"
+    },
+    "agent-builder": {
+      "subject": "a friendly robot head with a small wrench and a spark, for building agents and skills",
+      "accent": "#22d3ee"
+    },
+    "automation": {
+      "subject": "two interlocking circular arrows around a small play triangle, for automated workflows",
+      "accent": "#34d399"
+    },
+    "design-languages": {
+      "subject": "three overlapping rounded squares of different corner radii with a small colour swatch, for design systems",
+      "accent": "#fbbf24"
+    },
+    "devops": {
+      "subject": "an infinity loop with a small rocket launching from its centre, for build and release pipelines",
+      "accent": "#fb923c"
+    },
+    "documents": {
+      "subject": "a sheet of paper with a folded corner and three text lines, for document files",
+      "accent": "#60a5fa"
+    },
+    "engineering-core": {
+      "subject": "a bug under a magnifying glass with a check mark, for debugging and verification",
+      "accent": "#a78bfa"
+    },
+    "frontend": {
+      "subject": "a browser window with a layout grid of blocks and a small cursor, for web front-end development",
+      "accent": "#22d3ee"
+    },
+    "game-design": {
+      "subject": "a many-sided die next to a puzzle piece, for game design",
+      "accent": "#f472b6"
+    },
+    "go": {
+      "subject": "a stylised burrowing gopher head with round ears and big round eyes, for the Go language",
+      "accent": "#22d3ee"
+    },
+    "godot": {
+      "subject": "a friendly robot-like game engine mascot head made of rounded blocks with two round eyes, for a 2D and 3D game engine",
+      "accent": "#60a5fa"
+    },
+    "hagicode": {
+      "subject": "a rounded hexagon containing a chevron prompt and a small star, the HagiCode platform",
+      "accent": "#a78bfa"
+    },
+    "localization": {
+      "subject": "a globe with two speech bubbles facing each other, for translation and localization",
+      "accent": "#34d399"
+    },
+    "lua": {
+      "subject": "a crescent moon with a small orbiting circle, for the Lua language",
+      "accent": "#60a5fa"
+    },
+    "marketing": {
+      "subject": "a megaphone with a rising bar chart behind it, for marketing and growth",
+      "accent": "#fb923c"
+    },
+    "mobile": {
+      "subject": "a smartphone with a tap ripple on its screen, for mobile apps",
+      "accent": "#f472b6"
+    },
+    "presentation": {
+      "subject": "a presentation screen on a tripod stand with a small pie chart, for slide decks",
+      "accent": "#fbbf24"
+    },
+    "product-management": {
+      "subject": "a kanban board of three columns with cards and a flag on top, for roadmaps and requirements",
+      "accent": "#a78bfa"
+    },
+    "python": {
+      "subject": "two intertwined snakes forming a rounded square, for the Python language",
+      "accent": "#fbbf24"
+    },
+    "research": {
+      "subject": "a magnifying glass over an open book with a small sparkle, for research and citations",
+      "accent": "#22d3ee"
+    },
+    "rust": {
+      "subject": "a bold gear with a rounded crab claw at its centre, for the Rust language",
+      "accent": "#fb923c"
+    },
+    "security": {
+      "subject": "a shield with a keyhole in the middle, for security review",
+      "accent": "#34d399"
+    },
+    "spreadsheet": {
+      "subject": "a table grid with one highlighted cell and a small bar chart, for spreadsheets and data",
+      "accent": "#34d399"
+    },
+    "testing-qa": {
+      "subject": "a clipboard with a check mark and a small beaker, for testing and quality assurance",
+      "accent": "#22d3ee"
+    },
+    "typescript": {
+      "subject": "a rounded square with a small curly brace and a type tag arrow inside, for typed JavaScript",
+      "accent": "#60a5fa"
+    },
+    "unity": {
+      "subject": "a cube made of three rhombus faces with a small play triangle on the top face, for a game engine",
+      "accent": "#a78bfa"
+    },
+    "writer": {
+      "subject": "a quill pen over a sheet with a few text lines and a small heart, for writing and editing",
+      "accent": "#f472b6"
+    }
+  }
+}

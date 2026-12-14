@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "frontend",
   "name": "Frontend",
+  "icon": "icon.avif",
   "skills": [
     "vercel-react-best-practices",
     "vercel-composition-patterns",

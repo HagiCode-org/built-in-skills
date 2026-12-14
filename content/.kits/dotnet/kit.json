@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "dotnet",
   "name": ".NET",
+  "icon": "icon.avif",
   "skills": [
     "dotnet-idioms",
     "aspnet-core",

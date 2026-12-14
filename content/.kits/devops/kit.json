@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "devops",
   "name": "DevOps",
+  "icon": "icon.avif",
   "skills": [
     "docker",
     "github-actions",

@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "lua",
   "name": "Lua",
+  "icon": "icon.avif",
   "skills": [
     "lua-idioms",
     "luajit-ffi-performance",

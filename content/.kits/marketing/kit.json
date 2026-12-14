@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "marketing",
   "name": "Marketing",
+  "icon": "icon.avif",
   "skills": [
     "content-strategy",
     "seo-audit",

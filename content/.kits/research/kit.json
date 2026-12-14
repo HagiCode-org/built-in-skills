@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "research",
   "name": "Research",
+  "icon": "icon.avif",
   "skills": [
     "deep-research",
     "source-citation",

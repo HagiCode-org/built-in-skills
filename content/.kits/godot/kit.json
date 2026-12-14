@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "godot",
   "name": "Godot",
+  "icon": "icon.avif",
   "skills": [
     "gdscript-patterns",
     "csharp-godot",

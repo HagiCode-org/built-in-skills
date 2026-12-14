@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "mobile",
   "name": "Mobile",
+  "icon": "icon.avif",
   "skills": [
     "vercel-react-native-skills",
     "expo-workflow",

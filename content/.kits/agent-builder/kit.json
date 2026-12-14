@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "agent-builder",
   "name": "Agent Builder",
+  "icon": "icon.avif",
   "skills": [
     "skill-creator",
     "mcp-builder",

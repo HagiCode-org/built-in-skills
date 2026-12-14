@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "rust",
   "name": "Rust",
+  "icon": "icon.avif",
   "skills": [
     "rust-ownership-lifetimes",
     "rust-error-handling",

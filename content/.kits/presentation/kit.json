@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "presentation",
   "name": "Presentation",
+  "icon": "icon.avif",
   "skills": [
     "pptx",
     "slide-storytelling",

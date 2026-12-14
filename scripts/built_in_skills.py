@@ -59,6 +59,11 @@ KIT_FILE_NAME = "kit.json"
 KIT_SCHEMA_VERSION = 1
 RESERVED_KIT_ID = "default"
 KIT_ID_MAX_LENGTH = 64
+# Optional kit icon: ``kit.json`` may declare ``"icon": "icon.avif"``, and the kit folder then holds that file. The
+# server passes it to the web client unchanged, so the format is fixed here: a square AVIF of this size and weight.
+KIT_ICON_FILE_NAME = "icon.avif"
+KIT_ICON_SIZE_PX = 256
+KIT_ICON_MAX_BYTES = 30 * 1024
 
 KIND_MISSING_LOCK = "missing-lock-entry"
 KIND_ORPHAN_LOCK = "orphan-lock-entry"
@@ -77,6 +82,8 @@ KIND_KIT_ID_DUPLICATE = "kit-id-duplicate"
 KIND_KIT_NAME_EMPTY = "kit-name-empty"
 KIND_KIT_MEMBER_DUPLICATE = "kit-member-duplicate"
 KIND_KIT_MEMBER_MISSING = "kit-member-missing-skill"
+KIND_KIT_ICON_MISSING = "kit-icon-missing"
+KIND_KIT_ICON_INVALID = "kit-icon-invalid"
 
 _SLUG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 _KIT_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -310,12 +317,59 @@ def _bundle_entry_problems(root: Path, relative: str) -> list[str]:
     return []
 
 
+def _avif_dimensions(data: bytes) -> tuple[int, int] | None:
+    """Width and height from the first ``ispe`` box of an AVIF file, or None when the bytes are not an AVIF."""
+    if len(data) < 12 or data[4:8] != b"ftyp" or data[8:12] not in (b"avif", b"avis"):
+        return None
+    index = data.find(b"ispe")
+    if index < 0 or len(data) < index + 16:
+        return None
+    return (
+        int.from_bytes(data[index + 8 : index + 12], "big"),
+        int.from_bytes(data[index + 12 : index + 16], "big"),
+    )
+
+
+def _declared_kit_icon(kit_file: Path) -> object:
+    """The ``icon`` value of ``kit.json``, or None when the file is missing, unreadable or declares none."""
+    try:
+        data = json.loads(kit_file.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return data.get("icon") if isinstance(data, dict) else None
+
+
+def _kit_icon_findings(folder: Path, label: str, icon: object, shown: str) -> list[Finding]:
+    """Check the icon a kit declares: the fixed file name, the file, the AVIF format, the size and the weight."""
+    if icon != KIT_ICON_FILE_NAME:
+        return [Finding(label, KIND_KIT_ICON_INVALID, f"kit id {shown}: icon must be {KIT_ICON_FILE_NAME!r}, not {icon!r}")]
+    icon_file = folder / KIT_ICON_FILE_NAME
+    if not icon_file.is_file():
+        return [Finding(label, KIND_KIT_ICON_MISSING, f"kit id {shown} declares {KIT_ICON_FILE_NAME} but the file is missing")]
+    try:
+        data = icon_file.read_bytes()
+    except OSError as exc:
+        return [Finding(label, KIND_KIT_ICON_INVALID, f"kit id {shown}: {KIT_ICON_FILE_NAME} cannot be read: {exc}")]
+    findings: list[Finding] = []
+    if len(data) > KIT_ICON_MAX_BYTES:
+        findings.append(Finding(label, KIND_KIT_ICON_INVALID, f"kit id {shown}: {KIT_ICON_FILE_NAME} is {len(data)} bytes, over the {KIT_ICON_MAX_BYTES} byte limit"))
+    size = _avif_dimensions(data)
+    if size is None:
+        findings.append(Finding(label, KIND_KIT_ICON_INVALID, f"kit id {shown}: {KIT_ICON_FILE_NAME} is not an AVIF image"))
+    elif size != (KIT_ICON_SIZE_PX, KIT_ICON_SIZE_PX):
+        findings.append(Finding(label, KIND_KIT_ICON_INVALID, f"kit id {shown}: {KIT_ICON_FILE_NAME} is {size[0]}x{size[1]}, expected {KIT_ICON_SIZE_PX}x{KIT_ICON_SIZE_PX}"))
+    return findings
+
+
 def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]) -> list[Finding]:
     """Check one kit folder: its entries, ``kit.json`` and the kit's fields. ``seen_ids`` collects the valid ids."""
     label = f"{KITS_DIR_NAME}/{folder.name}"
     findings: list[Finding] = []
+    allowed = {KIT_FILE_NAME}
+    if _declared_kit_icon(folder / KIT_FILE_NAME) == KIT_ICON_FILE_NAME:
+        allowed.add(KIT_ICON_FILE_NAME)
     for entry in sorted(folder.iterdir(), key=lambda item: item.name):
-        if entry.name != KIT_FILE_NAME:
+        if entry.name not in allowed:
             findings.append(Finding(label, KIND_KIT_ENTRY_INVALID, f"unexpected entry {entry.name}"))
     kit_file = folder / KIT_FILE_NAME
     if not kit_file.is_file():
@@ -350,6 +404,9 @@ def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]
     name = data.get("name")
     if not isinstance(name, str) or not name.strip():
         findings.append(Finding(label, KIND_KIT_NAME_EMPTY, f"kit id {shown} has an empty name"))
+
+    if "icon" in data:
+        findings.extend(_kit_icon_findings(folder, label, data["icon"], shown))
 
     skills = data.get("skills")
     if not isinstance(skills, list) or not all(isinstance(slug, str) for slug in skills):

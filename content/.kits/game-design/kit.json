@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "game-design",
   "name": "Game Design",
+  "icon": "icon.avif",
   "skills": [
     "game-design-document",
     "gameplay-loops-and-balance",

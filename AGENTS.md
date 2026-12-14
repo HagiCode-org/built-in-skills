@@ -7,7 +7,7 @@ Notes for coding agents working in `repos/built-in-skills`.
 - Skill content: `content/<slug>/`. Each skill folder is named by its slug and holds a `SKILL.md`.
 - Lock entries: `content/built-in-skills.lock.json`. One entry per skill folder, with `slug`, `version`, `source`, `contentHash`.
 - Bundle-level files: `content/.claude-plugin/plugin.json` and `content/.gitattributes`. Do not add other dot entries under `content/`; the release build ignores them, except the `content/.kits/` folder described below.
-- Skill Kits: one folder per kit, `content/.kits/<kit-id>/`, holding only `kit.json` (`schemaVersion` 1, `id`, `name`, ordered `skills` slugs). The folder name equals the `id`. To add a kit, add one kit folder; no script or build change is needed. Skill folders stay flat under `content/`, and a skill may be in no kit or in several. The id `default` is reserved. No kit is required. Rules and the finding kinds are in `README.md`, section "Skill Kits".
+- Skill Kits: one folder per kit, `content/.kits/<kit-id>/`, holding `kit.json` (`schemaVersion` 1, `id`, `name`, ordered `skills` slugs, optional `icon`) and, when `icon` is declared, `icon.avif`. The folder name equals the `id`. Icon spec and how to render one: `README.md`, "Kit icons". To add a kit, add one kit folder; no script or build change is needed. Skill folders stay flat under `content/`, and a skill may be in no kit or in several. The id `default` is reserved. No kit is required. Rules and the finding kinds are in `README.md`, section "Skill Kits".
 - Maintenance tool: `scripts/built_in_skills.py`. Tests: `tests/test_built_in_skills.py`.
 
 Nothing outside `content/` is publishable. Do not put scripts, tests or docs inside `content/`.

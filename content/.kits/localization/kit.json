@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "localization",
   "name": "Localization",
+  "icon": "icon.avif",
   "skills": [
     "doc-translation",
     "hagi18n",

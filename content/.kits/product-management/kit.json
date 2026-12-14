@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "product-management",
   "name": "Product Management",
+  "icon": "icon.avif",
   "skills": [
     "prd-writing",
     "user-stories",

@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "testing-qa",
   "name": "Testing and QA",
+  "icon": "icon.avif",
   "skills": [
     "webapp-testing",
     "agent-browser",

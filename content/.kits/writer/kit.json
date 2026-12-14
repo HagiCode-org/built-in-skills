@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "writer",
   "name": "Writer",
+  "icon": "icon.avif",
   "skills": [
     "humanizer",
     "copywriting",

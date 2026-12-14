@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "unity",
   "name": "Unity",
+  "icon": "icon.avif",
   "skills": [
     "unity-csharp-patterns",
     "unity-architecture",

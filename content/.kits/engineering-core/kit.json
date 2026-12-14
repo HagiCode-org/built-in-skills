@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "engineering-core",
   "name": "Engineering Core",
+  "icon": "icon.avif",
   "skills": [
     "systematic-debugging",
     "verification-before-completion",

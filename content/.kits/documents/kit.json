@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "documents",
   "name": "Documents",
+  "icon": "icon.avif",
   "skills": [
     "docx",
     "pdf",

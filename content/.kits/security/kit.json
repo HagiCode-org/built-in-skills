@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "security",
   "name": "Security",
+  "icon": "icon.avif",
   "skills": [
     "security-review",
     "threat-modeling",

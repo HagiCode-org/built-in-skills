@@ -26,7 +26,7 @@ Current skills: `create-private-repo-into-monospec`, `emil-design-eng`, `epic-in
 
 ## Skill Kits
 
-A Skill Kit is a named, read-only set of built-in skills that the server release publishes. Each kit is one folder under `content/.kits/`, named by the kit id, and the folder holds exactly one file, `kit.json`:
+A Skill Kit is a named, read-only set of built-in skills that the server release publishes. Each kit is one folder under `content/.kits/`, named by the kit id, and the folder holds `kit.json` and, when the kit declares an icon, `icon.avif` (see "Kit icons"):
 
 ```json
 {
@@ -40,13 +40,14 @@ A Skill Kit is a named, read-only set of built-in skills that the server release
 - `schemaVersion`: `1`.
 - `id`: lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 64 characters. It must equal the folder name.
 - `name`: a non-empty display name.
+- `icon`: optional, the fixed value `"icon.avif"`. See "Kit icons".
 - `skills`: the ordered member slugs. Each slug must have a skill folder under `content/`.
 
 The kit folder is the kit's isolated area. A kit exists exactly when its folder does, so adding a kit means adding one folder with its `kit.json`. No script, build or server change is needed. The kit folder never holds skill files: skill folders stay flat under `content/`, so no skill is copied, moved or hashed again.
 
 Rules that `verify` enforces:
 
-- the folder name equals the `id`, and the folder holds `kit.json` and nothing else;
+- the folder name equals the `id`, and the folder holds `kit.json` and nothing else except the `icon.avif` that `kit.json` declares;
 - `kit.json` is valid JSON with `schemaVersion` 1;
 - the `id` is valid and not the reserved id `default`, and no two kits share an id;
 - the `name` is not empty;
@@ -57,6 +58,14 @@ A skill may be in no kit or in several. The id `default` is reserved for the Glo
 A kit can only list skills that already have a folder under `content/`. Skills that could not be included (no usable license) are listed in `KITS.md`.
 
 Kit folders are not skills: they are dot-prefixed, so they have no lock entry and no content hash.
+
+### Kit icons
+
+A kit may carry an icon so that it is easy to recognise in the client. The server passes the file to the web client unchanged, so the client draws no icon of its own.
+
+- `kit.json` declares `"icon": "icon.avif"` and the kit folder holds that file. The name is fixed. An `icon.avif` that `kit.json` does not declare is an unexpected entry.
+- The file is a square 256x256 AVIF of at most 30 KiB. `verify` reports `kit-icon-missing` (declared, no file) and `kit-icon-invalid` (wrong name, not an AVIF, wrong size or too heavy).
+- Icons are drawn by the Codex CLI's built-in image tool. The shared style and one `subject` and `accent` per kit are in `art/kit-icons.json`; `art/` is not publishable and is never packaged. Render with the `monospec-repo-icons` skill's `render-icons.mjs --manifest art/kit-icons.json --out <dir>`, look at every result, then copy `<dir>/<kit-id>.avif` to `content/.kits/<kit-id>/icon.avif` and add the `icon` line to `kit.json`. Re-render with `--force` only for the icon that is wrong; a style change means re-rendering all of them.
 
 ## Trimmed upstream copies
 

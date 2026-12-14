@@ -2,6 +2,8 @@
 
 The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". Every skill is also in the Global Skill Kit (`default`), so a skill that is in no kit is still available.
 
+Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the rules are in `README.md`, section "Kit icons". Every kit has an icon.
+
 ## Source classes
 
 | Mark | Meaning |

@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "designer",
   "name": "Designer",
+  "icon": "icon.avif",
   "skills": [
     "impeccable",
     "frontend-design",

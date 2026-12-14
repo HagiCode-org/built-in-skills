@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "automation",
   "name": "Automation",
+  "icon": "icon.avif",
   "skills": [
     "agent-browser",
     "webapp-testing",

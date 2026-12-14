@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "go",
   "name": "Go",
+  "icon": "icon.avif",
   "skills": [
     "go-idioms",
     "go-error-handling",

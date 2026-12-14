@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "python",
   "name": "Python",
+  "icon": "icon.avif",
   "skills": [
     "py-idioms",
     "py-error-handling",

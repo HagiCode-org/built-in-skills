@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "game-modding",
   "name": "Game Modding",
+  "icon": "icon.avif",
   "skills": [
     "mod-research-prior-art",
     "harmony-patching",

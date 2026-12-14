@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "design-languages",
   "name": "Design Languages",
+  "icon": "icon.avif",
   "skills": [
     "design-md-authoring",
     "material-design",
