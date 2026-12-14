@@ -56,7 +56,7 @@ The Skill Kits that ship with the built-in skill set. A kit is a folder under `c
 
 Copied skills that are in no kit (still in the Global Skill Kit): `csharp-scripts`, `convert-to-cpm`, `migrate-xunit-to-mstest` (`dotnet/skills`), `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`.
 
-`agent-browser` is the upstream discovery stub (Apache-2.0, `vercel-labs/agent-browser`), unchanged except that the `hidden: true` front matter line is removed so the skill is listed. The usage guide is served by the installed CLI (`npm i -g agent-browser && agent-browser install`), so the skill needs that CLI on the machine.
+`agent-browser` is the upstream discovery stub (Apache-2.0, `vercel-labs/agent-browser`), unchanged except that the `hidden: true` front matter line is removed so the skill is listed. The usage guide is served by the installed CLI (`npm i -g agent-browser && agent-browser install`), so the skill needs that CLI on the machine. HagiCode does not install it: the user installs the CLI and the browser core on their own machine, and the skill is only a pointer to the CLI.
 
 Name mapping: the marketing `seo` skill is `seo-audit` upstream, `competitor-analysis` is `competitors`, and the Godot skills keep the names `jame581/GodotPrompter` gives them.
 
