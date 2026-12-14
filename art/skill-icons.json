@@ -1,0 +1,638 @@
+{
+  "style": "Flat vector app icon for one agent skill, a single capability of an AI coding assistant, square 1:1, full-bleed: the artwork fills the whole canvas edge to edge, with no rounded corners, no border, no frame, no drop shadow and no device mockup. One bold, simple glyph centred and filling about 60 percent of the canvas, built from thick clean geometric shapes that stay readable at 32 pixels. Background: a smooth deep indigo to near-black gradient (#1a1740 to #0a0a1c) with a soft subtle glow behind the glyph. The glyph uses exactly two tones, the stated accent colour and off-white (#f4f1ea). Same visual language for every icon in the set: minimal, modern, friendly, slightly rounded corners on the shapes. The image contains only the glyph on the background: no text, no letters, no numbers, no watermark, no captions.",
+  "size": 256,
+  "items": {
+    "accessibility-wcag": {
+      "subject": "a human figure inside a circle with a check mark, for web accessibility",
+      "accent": "#22d3ee"
+    },
+    "agent-browser": {
+      "subject": "a browser window with a mouse cursor and a small robot antenna, for automating websites",
+      "accent": "#34d399"
+    },
+    "apple-hig": {
+      "subject": "a rounded app-icon square with a soft grid and a simple leaf shape, for Apple interface guidelines",
+      "accent": "#fbbf24"
+    },
+    "aspnet-core": {
+      "subject": "a hexagon with a server stack inside and a small globe, for ASP.NET Core web apps",
+      "accent": "#a78bfa"
+    },
+    "bepinex-plugin": {
+      "subject": "a puzzle piece plugging into a game controller, for game plugins",
+      "accent": "#34d399"
+    },
+    "brainstorming": {
+      "subject": "a light bulb with three small sparks and a thought bubble, for generating ideas",
+      "accent": "#a78bfa"
+    },
+    "brand-guidelines": {
+      "subject": "a colour palette card with a bold abstract emblem and three colour dots, for brand identity",
+      "accent": "#fbbf24"
+    },
+    "cargo-workspaces": {
+      "subject": "three connected shipping crates in a tidy stack, for Rust workspaces",
+      "accent": "#fb923c"
+    },
+    "charts-dataviz": {
+      "subject": "a bar chart and a line chart overlapping on one panel, for data visualisation",
+      "accent": "#34d399"
+    },
+    "chinese-writing-style": {
+      "subject": "a calligraphy brush drawing a smooth stroke over a square grid, for Chinese writing",
+      "accent": "#f472b6"
+    },
+    "competitor-profiling": {
+      "subject": "a magnifying glass over two stacked profile cards, for studying competitors",
+      "accent": "#fb923c"
+    },
+    "competitors": {
+      "subject": "two facing arrows with a versus divider between two cards, for comparison pages",
+      "accent": "#22d3ee"
+    },
+    "component-system": {
+      "subject": "three interlocking building blocks connected by lines, for reusable components",
+      "accent": "#60a5fa"
+    },
+    "content-strategy": {
+      "subject": "a calendar page with a pen and a compass needle, for planning content",
+      "accent": "#fb923c"
+    },
+    "convert-to-cpm": {
+      "subject": "many small packages merging into one central package box with an arrow, for centralising package versions",
+      "accent": "#cbd5e1"
+    },
+    "copy-editing": {
+      "subject": "a pencil with a check mark over a trimmed paragraph block, for editing copy",
+      "accent": "#f472b6"
+    },
+    "copywriting": {
+      "subject": "a speech bubble with a pen writing inside it, for writing page copy",
+      "accent": "#f472b6"
+    },
+    "create-private-repo-into-monospec": {
+      "subject": "a padlock on a repository folder with a plus sign, for creating private repositories",
+      "accent": "#a78bfa"
+    },
+    "cro": {
+      "subject": "a funnel with an upward arrow and a target dot, for conversion optimisation",
+      "accent": "#fb923c"
+    },
+    "csharp-godot": {
+      "subject": "a Godot-style robot-face outline with a small code bracket pair, for C# in Godot",
+      "accent": "#60a5fa"
+    },
+    "csharp-scripts": {
+      "subject": "a single sheet of paper with a play triangle and curly braces, for running one-file C# scripts",
+      "accent": "#cbd5e1"
+    },
+    "csharp-signals": {
+      "subject": "a signal wave leaving an emitter and reaching two listener dots, for C# signals",
+      "accent": "#60a5fa"
+    },
+    "csv-data-cleaning": {
+      "subject": "a table grid with a broom sweeping stray cells away, for cleaning CSV data",
+      "accent": "#34d399"
+    },
+    "data-analysis-pandas": {
+      "subject": "a table grid next to a rising line chart and a magnifying glass, for data analysis",
+      "accent": "#34d399"
+    },
+    "deep-research": {
+      "subject": "a magnifying glass over stacked layered documents with a downward arrow, for deep research",
+      "accent": "#22d3ee"
+    },
+    "dependency-audit": {
+      "subject": "a dependency tree of connected nodes with one node flagged by a shield, for auditing packages",
+      "accent": "#34d399"
+    },
+    "design-md-authoring": {
+      "subject": "a document page with a pen nib and a small colour swatch, for writing design system documents",
+      "accent": "#fbbf24"
+    },
+    "doc-translation": {
+      "subject": "two document pages with arrows swapping between them, for translating documents",
+      "accent": "#34d399"
+    },
+    "docker": {
+      "subject": "a whale-like container ship carrying three boxes, for containers",
+      "accent": "#fb923c"
+    },
+    "docx": {
+      "subject": "a document page with a folded corner and horizontal text lines, for word documents",
+      "accent": "#60a5fa"
+    },
+    "dotnet-async-concurrency": {
+      "subject": "two parallel tracks with small arrows and a clock, for async and concurrent code",
+      "accent": "#a78bfa"
+    },
+    "dotnet-idioms": {
+      "subject": "a hexagonal gear with a bold dot and a small star, for idiomatic .NET code",
+      "accent": "#a78bfa"
+    },
+    "dotnet-testing": {
+      "subject": "a hexagonal gear with a check mark inside a test tube, for .NET testing",
+      "accent": "#a78bfa"
+    },
+    "dotnet-webapi": {
+      "subject": "a hexagon with two arrows pointing in and out and a small globe, for .NET web APIs",
+      "accent": "#a78bfa"
+    },
+    "e2e-playwright": {
+      "subject": "a browser window with a theatre mask and a check mark, for end-to-end browser tests",
+      "accent": "#34d399"
+    },
+    "ef-core": {
+      "subject": "a database cylinder connected by a link to a small object box, for Entity Framework Core",
+      "accent": "#a78bfa"
+    },
+    "emil-design-eng": {
+      "subject": "a rounded button with motion trail curves and a small spark, for polished interface animation",
+      "accent": "#f472b6"
+    },
+    "epic-infographics": {
+      "subject": "a tall panel with a pie chart, a bar chart and a big star, for infographics",
+      "accent": "#f472b6"
+    },
+    "expo-workflow": {
+      "subject": "a phone outline with a rocket and a small compass, for Expo mobile workflows",
+      "accent": "#f472b6"
+    },
+    "export-pipeline": {
+      "subject": "a game cartridge going down a conveyor arrow into a box, for exporting games",
+      "accent": "#60a5fa"
+    },
+    "fact-check": {
+      "subject": "a document with a magnifying glass and a check mark beside a cross, for checking facts",
+      "accent": "#22d3ee"
+    },
+    "fluent-design": {
+      "subject": "translucent layered frosted glass panels with a soft light edge, for Fluent design",
+      "accent": "#fbbf24"
+    },
+    "formula-recipes": {
+      "subject": "a spreadsheet cell with a function f-curve and a small lightbulb, for spreadsheet formulas",
+      "accent": "#34d399"
+    },
+    "frontend-design": {
+      "subject": "a browser window with a pen nib and a layout grid, for designing frontends",
+      "accent": "#f472b6"
+    },
+    "game-design-document": {
+      "subject": "a game controller on top of a document page, for game design documents",
+      "accent": "#f472b6"
+    },
+    "game-ui-ux": {
+      "subject": "a game controller with a health bar and a menu panel, for game interfaces",
+      "accent": "#f472b6"
+    },
+    "gameplay-loops-and-balance": {
+      "subject": "a circular loop of arrows around a balance scale, for gameplay loops and balance",
+      "accent": "#f472b6"
+    },
+    "gdscript-patterns": {
+      "subject": "a scroll of code lines with a small game-engine robot head, for GDScript",
+      "accent": "#60a5fa"
+    },
+    "github-actions": {
+      "subject": "a play triangle inside a gear chained to a small branching graph, for CI workflows",
+      "accent": "#34d399"
+    },
+    "github-release-flow": {
+      "subject": "a tag label with a rocket and a short branch line, for releases",
+      "accent": "#fb923c"
+    },
+    "go-concurrency": {
+      "subject": "a gopher-like round blob with several parallel lanes, for Go concurrency",
+      "accent": "#22d3ee"
+    },
+    "go-error-handling": {
+      "subject": "a round blob mascot with a warning triangle and a safety net, for Go error handling",
+      "accent": "#22d3ee"
+    },
+    "go-idioms": {
+      "subject": "a round blob mascot with a check mark and a small star, for idiomatic Go",
+      "accent": "#22d3ee"
+    },
+    "go-modules-packaging": {
+      "subject": "a round blob mascot holding a cube package box, for Go modules",
+      "accent": "#22d3ee"
+    },
+    "go-performance": {
+      "subject": "a round blob mascot with a speedometer needle, for Go performance",
+      "accent": "#22d3ee"
+    },
+    "go-testing": {
+      "subject": "a round blob mascot with a test tube and a check mark, for Go testing",
+      "accent": "#22d3ee"
+    },
+    "godot-testing": {
+      "subject": "a robot head with a test tube and a check mark, for Godot tests",
+      "accent": "#60a5fa"
+    },
+    "godot-ui": {
+      "subject": "a robot head beside a window with buttons and a slider, for Godot interfaces",
+      "accent": "#60a5fa"
+    },
+    "hagi": {
+      "subject": "a friendly terminal window with a chevron prompt and a small spark, for the hagi command line",
+      "accent": "#a78bfa"
+    },
+    "hagi18n": {
+      "subject": "a speech bubble with two language-neutral arrows and a globe, for localisation files",
+      "accent": "#34d399"
+    },
+    "harmony-patching": {
+      "subject": "a wrench patching a puzzle gap with a small musical wave, for runtime patches",
+      "accent": "#34d399"
+    },
+    "humanizer": {
+      "subject": "a robot face turning into a smiling human outline with an arrow, for making text sound human",
+      "accent": "#f472b6"
+    },
+    "i18n-review": {
+      "subject": "a globe with a magnifying glass and a check mark, for reviewing translations",
+      "accent": "#34d399"
+    },
+    "impeccable": {
+      "subject": "a polished diamond with a sparkle over a thin ruler line, for flawless interface design",
+      "accent": "#fbbf24"
+    },
+    "internal-comms": {
+      "subject": "a megaphone beside a small team of three dots and a message bubble, for internal communication",
+      "accent": "#f472b6"
+    },
+    "launch": {
+      "subject": "a rocket lifting off with a checklist flag, for product launches",
+      "accent": "#fb923c"
+    },
+    "level-and-progression-design": {
+      "subject": "a winding staircase of steps with a flag at the top, for level and progression design",
+      "accent": "#f472b6"
+    },
+    "locus-unity-bridge": {
+      "subject": "a bridge arc connecting a cube to a cursor, for controlling the Unity editor",
+      "accent": "#a78bfa"
+    },
+    "lua-embedding": {
+      "subject": "a moon planet inside a small box socket, for embedding Lua",
+      "accent": "#60a5fa"
+    },
+    "lua-idioms": {
+      "subject": "a moon with a small check mark and star, for idiomatic Lua",
+      "accent": "#60a5fa"
+    },
+    "lua-sandboxing": {
+      "subject": "a moon enclosed in a dashed protective box, for sandboxing Lua",
+      "accent": "#60a5fa"
+    },
+    "lua-testing-busted": {
+      "subject": "a moon with a test tube and a check mark, for testing Lua",
+      "accent": "#60a5fa"
+    },
+    "luajit-ffi-performance": {
+      "subject": "a moon with a lightning bolt and a chain link, for fast LuaJIT FFI",
+      "accent": "#60a5fa"
+    },
+    "markdown-to-docx": {
+      "subject": "a markdown hash page turning into a document page with an arrow, for converting markdown to Word",
+      "accent": "#60a5fa"
+    },
+    "material-design": {
+      "subject": "a layered card with a round floating action button and a soft shadow-free elevation step, for Material design",
+      "accent": "#fbbf24"
+    },
+    "mcp-builder": {
+      "subject": "a plug connecting a server stack to a robot head, for building MCP servers",
+      "accent": "#22d3ee"
+    },
+    "migrate-xunit-to-mstest": {
+      "subject": "two test tubes with a curved arrow from one to the other, for migrating test frameworks",
+      "accent": "#cbd5e1"
+    },
+    "mobile-ux-review": {
+      "subject": "a phone outline with a magnifying glass and a thumb touch circle, for reviewing mobile experience",
+      "accent": "#f472b6"
+    },
+    "mod-compat-and-dependencies": {
+      "subject": "two puzzle pieces joined by a link with a check mark, for mod compatibility",
+      "accent": "#34d399"
+    },
+    "mod-debug-hooks": {
+      "subject": "a bug beside a hook with a small game controller, for debugging mods",
+      "accent": "#34d399"
+    },
+    "mod-packaging-and-release": {
+      "subject": "a gift box with a game controller and an upward arrow, for packaging and releasing mods",
+      "accent": "#34d399"
+    },
+    "mod-research-prior-art": {
+      "subject": "a magnifying glass over a stack of game cartridges, for researching existing mods",
+      "accent": "#34d399"
+    },
+    "monospecs": {
+      "subject": "a grid of four small repository folders joined by a hub line, for monorepo specifications",
+      "accent": "#a78bfa"
+    },
+    "node-tooling": {
+      "subject": "a hexagon with a wrench and a small gear, for Node.js tooling",
+      "accent": "#60a5fa"
+    },
+    "npm-publishing": {
+      "subject": "a package box with an upward arrow into a cloud, for publishing npm packages",
+      "accent": "#60a5fa"
+    },
+    "nuget-publish": {
+      "subject": "a package box with a ribbon and an upward arrow, for publishing NuGet packages",
+      "accent": "#a78bfa"
+    },
+    "nuget-trusted-publishing": {
+      "subject": "a package box with a shield and a key, for trusted NuGet publishing",
+      "accent": "#fb923c"
+    },
+    "optimizing-ef-core-queries": {
+      "subject": "a database cylinder with a speedometer and a short query arrow, for fast data access",
+      "accent": "#a78bfa"
+    },
+    "orleans": {
+      "subject": "an orbit ring of small nodes around a central cube, for distributed virtual actors",
+      "accent": "#a78bfa"
+    },
+    "pdf": {
+      "subject": "a document page with a folded corner and a bold page-mark ribbon, for PDF files",
+      "accent": "#60a5fa"
+    },
+    "playtest-feedback": {
+      "subject": "a game controller with a speech bubble and a heart, for playtest feedback",
+      "accent": "#f472b6"
+    },
+    "ponytail": {
+      "subject": "a lazy cat-like sleeping curve and a short straight line, for the smallest change that works",
+      "accent": "#a78bfa"
+    },
+    "ponytail-audit": {
+      "subject": "a magnifying glass over a stack of file pages with a shield, for a whole-repo audit",
+      "accent": "#cbd5e1"
+    },
+    "ponytail-debt": {
+      "subject": "a ledger book with a coin and a small clock, for a shortcut debt list",
+      "accent": "#cbd5e1"
+    },
+    "ponytail-gain": {
+      "subject": "a rising bar chart with a coin and an up arrow, for measured savings",
+      "accent": "#cbd5e1"
+    },
+    "ponytail-help": {
+      "subject": "a speech bubble with a question mark on a reference card, for quick help",
+      "accent": "#cbd5e1"
+    },
+    "ponytail-review": {
+      "subject": "a magnifying glass over a code diff with a check mark, for reviewing a change",
+      "accent": "#a78bfa"
+    },
+    "powershell-safe-invocation": {
+      "subject": "a terminal window with a chevron and a shield, for safe PowerShell calls",
+      "accent": "#34d399"
+    },
+    "pptx": {
+      "subject": "a presentation slide on an easel with a bar chart, for slide decks",
+      "accent": "#fbbf24"
+    },
+    "prd-writing": {
+      "subject": "a document page with a checklist and a target dot, for product requirement documents",
+      "accent": "#a78bfa"
+    },
+    "product-marketing": {
+      "subject": "a megaphone with a product box and a heart, for product marketing",
+      "accent": "#fb923c"
+    },
+    "prompt-engineering": {
+      "subject": "a speech bubble with a cursor bar and a small spark, for writing prompts",
+      "accent": "#22d3ee"
+    },
+    "py-concurrency": {
+      "subject": "a snake-like curve split into two parallel lanes, for Python concurrency",
+      "accent": "#fbbf24"
+    },
+    "py-error-handling": {
+      "subject": "a snake-like curve with a warning triangle and a safety net, for Python error handling",
+      "accent": "#fbbf24"
+    },
+    "py-idioms": {
+      "subject": "a snake-like curve with a check mark and a star, for idiomatic Python",
+      "accent": "#fbbf24"
+    },
+    "py-packaging": {
+      "subject": "a snake-like curve around a cube package box, for Python packaging",
+      "accent": "#fbbf24"
+    },
+    "py-performance": {
+      "subject": "a snake-like curve with a speedometer needle, for Python performance",
+      "accent": "#fbbf24"
+    },
+    "py-testing": {
+      "subject": "a snake-like curve with a test tube and a check mark, for Python testing",
+      "accent": "#fbbf24"
+    },
+    "release-notes": {
+      "subject": "a scroll with a version tag and a bullet list, for release notes",
+      "accent": "#a78bfa"
+    },
+    "repo-workflow": {
+      "subject": "a git branch graph with a signpost arrow, for choosing the right git workflow",
+      "accent": "#a78bfa"
+    },
+    "requesting-code-review": {
+      "subject": "a code diff page with a hand-raised speech bubble and a check mark, for asking for review",
+      "accent": "#a78bfa"
+    },
+    "roadmap-prioritization": {
+      "subject": "a road with three milestone markers ranked by height, for prioritising a roadmap",
+      "accent": "#a78bfa"
+    },
+    "roblox-luau": {
+      "subject": "a tilted cube with a moon crescent, for Roblox Luau scripting",
+      "accent": "#60a5fa"
+    },
+    "rust-async-tokio": {
+      "subject": "a gear with a clock and two parallel arrows, for async Rust",
+      "accent": "#fb923c"
+    },
+    "rust-clippy-unsafe-ffi": {
+      "subject": "a gear with a paperclip and a warning triangle, for linting and unsafe Rust",
+      "accent": "#fb923c"
+    },
+    "rust-error-handling": {
+      "subject": "a gear with a warning triangle and a safety net, for Rust error handling",
+      "accent": "#fb923c"
+    },
+    "rust-ownership-lifetimes": {
+      "subject": "a gear with a key and a ring-shaped lifetime arc, for ownership and lifetimes",
+      "accent": "#fb923c"
+    },
+    "rust-testing-benchmarks": {
+      "subject": "a gear with a test tube and a stopwatch, for tests and benchmarks",
+      "accent": "#fb923c"
+    },
+    "secrets-hygiene": {
+      "subject": "a key with a broom and a shield, for keeping secrets out of code",
+      "accent": "#34d399"
+    },
+    "security-review": {
+      "subject": "a shield with a magnifying glass and a check mark, for security review",
+      "accent": "#34d399"
+    },
+    "seo-audit": {
+      "subject": "a magnifying glass over a search results list with an upward trend arrow, for search optimisation",
+      "accent": "#fb923c"
+    },
+    "shell-scripting": {
+      "subject": "a terminal window with a chevron prompt and a small gear, for shell scripts",
+      "accent": "#34d399"
+    },
+    "skill-creator": {
+      "subject": "a hammer and a sparkle shaping a scroll page, for creating skills",
+      "accent": "#22d3ee"
+    },
+    "slide-storytelling": {
+      "subject": "a presentation slide with a winding story path and a flag, for narrative slides",
+      "accent": "#fbbf24"
+    },
+    "source-citation": {
+      "subject": "a document page with a quotation mark and a link chain, for citing sources",
+      "accent": "#22d3ee"
+    },
+    "steam-workshop-publish": {
+      "subject": "a steam-like cloud with an upward arrow and a box, for publishing to the workshop",
+      "accent": "#34d399"
+    },
+    "summarize-report": {
+      "subject": "a long page being squeezed into a short card with bullet dots, for summarising reports",
+      "accent": "#22d3ee"
+    },
+    "systematic-debugging": {
+      "subject": "a bug with a magnifying glass and a stepwise path of dots, for finding root causes",
+      "accent": "#a78bfa"
+    },
+    "tailwind-shadcn": {
+      "subject": "a rounded card with a wind swirl and a small slider, for styled UI components",
+      "accent": "#22d3ee"
+    },
+    "technical-writing": {
+      "subject": "a document page with a code bracket and a pen, for technical documentation",
+      "accent": "#60a5fa"
+    },
+    "terminology-glossary": {
+      "subject": "an open dictionary book with a bookmark ribbon and two entries, for term glossaries",
+      "accent": "#34d399"
+    },
+    "test-driven-development": {
+      "subject": "a red to green cycle of two arrows around a test tube, for test-driven development",
+      "accent": "#a78bfa"
+    },
+    "test-strategy": {
+      "subject": "a pyramid of three layers with a check mark on top, for a testing strategy",
+      "accent": "#22d3ee"
+    },
+    "theme-factory": {
+      "subject": "a paint roller with a colour palette and a small gear, for creating themes",
+      "accent": "#f472b6"
+    },
+    "threat-modeling": {
+      "subject": "a shield with a small target and an attack arrow turned aside, for threat modelling",
+      "accent": "#34d399"
+    },
+    "ts-strict-config": {
+      "subject": "a square with a check shield and a gear, for strict TypeScript configuration",
+      "accent": "#60a5fa"
+    },
+    "ts-type-patterns": {
+      "subject": "a square with two nested bracket shapes and a puzzle piece, for TypeScript type patterns",
+      "accent": "#60a5fa"
+    },
+    "unity-architecture": {
+      "subject": "a cube with a blueprint grid of three connected boxes, for Unity architecture",
+      "accent": "#a78bfa"
+    },
+    "unity-assets-inspection": {
+      "subject": "a cube with a magnifying glass over a stack of assets, for inspecting Unity assets",
+      "accent": "#a78bfa"
+    },
+    "unity-csharp-patterns": {
+      "subject": "a cube with curly braces and a small star, for Unity C# patterns",
+      "accent": "#a78bfa"
+    },
+    "unity-editor-tooling": {
+      "subject": "a cube with a wrench and a small panel, for Unity editor tools",
+      "accent": "#a78bfa"
+    },
+    "unity-mod-runtime-rules": {
+      "subject": "a cube with a rule ruler line and a small plug, for runtime mod rules",
+      "accent": "#34d399"
+    },
+    "unity-modding": {
+      "subject": "a cube with a wrench and a puzzle piece, for modifying Unity games",
+      "accent": "#34d399"
+    },
+    "unity-performance": {
+      "subject": "a cube with a speedometer needle, for Unity performance",
+      "accent": "#a78bfa"
+    },
+    "unity-testing": {
+      "subject": "a cube with a test tube and a check mark, for Unity tests",
+      "accent": "#a78bfa"
+    },
+    "unity-ui-toolkit-ugui": {
+      "subject": "a cube with a window of buttons and a layout grid, for Unity interfaces",
+      "accent": "#a78bfa"
+    },
+    "user-stories": {
+      "subject": "a sticky note card with a person figure and a check mark, for user stories",
+      "accent": "#a78bfa"
+    },
+    "vercel-composition-patterns": {
+      "subject": "a triangle with three connected small building blocks, for React composition",
+      "accent": "#22d3ee"
+    },
+    "vercel-react-best-practices": {
+      "subject": "a triangle with an atom ring and a check mark, for React best practices",
+      "accent": "#22d3ee"
+    },
+    "vercel-react-native-skills": {
+      "subject": "a phone outline with an atom ring, for React Native",
+      "accent": "#22d3ee"
+    },
+    "vercel-react-view-transitions": {
+      "subject": "a triangle with two overlapping frames and a morph arrow, for view transitions",
+      "accent": "#22d3ee"
+    },
+    "verification-before-completion": {
+      "subject": "a check mark inside a shield over a short checklist, for verifying before claiming done",
+      "accent": "#a78bfa"
+    },
+    "visualise": {
+      "subject": "a small chart and a node diagram floating above a speech bubble, for inline visuals",
+      "accent": "#f472b6"
+    },
+    "vitest-testing": {
+      "subject": "a lightning bolt with a test tube and a check mark, for Vitest tests",
+      "accent": "#60a5fa"
+    },
+    "web-design-guidelines": {
+      "subject": "a browser window with a ruler and a check mark, for web interface guidelines",
+      "accent": "#f472b6"
+    },
+    "webapp-testing": {
+      "subject": "a browser window with a theatre mask and a test tube, for testing web apps",
+      "accent": "#34d399"
+    },
+    "writing-plans": {
+      "subject": "a clipboard with numbered step dots and a pen, for planning multi-step work",
+      "accent": "#a78bfa"
+    },
+    "xlsx": {
+      "subject": "a spreadsheet grid with a highlighted cell and a total bar, for spreadsheets",
+      "accent": "#34d399"
+    }
+  }
+}
