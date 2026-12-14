@@ -1,6 +1,6 @@
 # Skill Kit catalog
 
-The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". Every skill is also in the Global Skill Kit (`default`), so a skill that is in no kit is still available.
+The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". The server also has one fixed, read-only Core Skill Kit (`default`) that every Hero loads before the kits it is bound to. Its members are set in the server, not in a folder here: `hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`. A skill that is in no kit and not in the core kit is loaded only by a Hero whose bound kit lists it.
 
 Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the rules are in `README.md`, section "Kit icons". Every kit has an icon.
 
@@ -56,7 +56,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `vite-plus-migration` | Personal skill that carries owner-specific rules and paths; not generalized. |
 | `bfollington/terma` (Godot), `lua-expert` | Share-alike or non-commercial licenses. |
 
-Copied skills that are in no kit (still in the Global Skill Kit): `csharp-scripts`, `convert-to-cpm`, `migrate-xunit-to-mstest` (`dotnet/skills`), `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`.
+Copied skills that are in no kit (`ponytail-audit`, `ponytail-debt`, `ponytail-gain` and `ponytail-help` still load through the core kit; the others load only when a kit lists them): `csharp-scripts`, `convert-to-cpm`, `migrate-xunit-to-mstest` (`dotnet/skills`).
 
 `agent-browser` is the upstream discovery stub (Apache-2.0, `vercel-labs/agent-browser`), unchanged except that the `hidden: true` front matter line is removed so the skill is listed. The usage guide is served by the installed CLI (`npm i -g agent-browser && agent-browser install`), so the skill needs that CLI on the machine. HagiCode does not install it: the user installs the CLI and the browser core on their own machine, and the skill is only a pointer to the CLI.
 
