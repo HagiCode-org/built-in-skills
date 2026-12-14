@@ -64,6 +64,13 @@ KIT_ID_MAX_LENGTH = 64
 KIT_ICON_FILE_NAME = "icon.avif"
 KIT_ICON_SIZE_PX = 256
 KIT_ICON_MAX_BYTES = 30 * 1024
+# Optional skill icon: ``.icons/<slug>.avif`` next to the skill folders, one file per skill. It lives outside the skill
+# folder so the folder's content hash, an upstream byte-for-byte copy and the files an agent loads stay untouched. The
+# server passes it to the web client unchanged, so the format is the same as a kit icon.
+SKILL_ICONS_DIR_NAME = ".icons"
+SKILL_ICON_EXTENSION = ".avif"
+SKILL_ICON_SIZE_PX = 256
+SKILL_ICON_MAX_BYTES = 30 * 1024
 
 KIND_MISSING_LOCK = "missing-lock-entry"
 KIND_ORPHAN_LOCK = "orphan-lock-entry"
@@ -84,6 +91,8 @@ KIND_KIT_MEMBER_DUPLICATE = "kit-member-duplicate"
 KIND_KIT_MEMBER_MISSING = "kit-member-missing-skill"
 KIND_KIT_ICON_MISSING = "kit-icon-missing"
 KIND_KIT_ICON_INVALID = "kit-icon-invalid"
+KIND_SKILL_ICON_INVALID = "skill-icon-invalid"
+KIND_SKILL_ICON_ORPHAN = "skill-icon-orphan"
 
 _SLUG_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 _KIT_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -447,13 +456,50 @@ def kit_findings(root: Path = CONTENT_DIR) -> list[Finding]:
     return findings
 
 
+def skill_icon_findings(root: Path) -> list[Finding]:
+    """Return every problem of the skill icons under ``root/.icons``. Writes nothing.
+
+    A missing ``.icons`` folder is not a problem by itself: no skill is required to have an icon. Each entry must be a
+    file named ``<slug>.avif`` whose slug has a skill folder, and an AVIF of the fixed size and weight.
+    """
+    icons_dir = root / SKILL_ICONS_DIR_NAME
+    if not icons_dir.exists():
+        return []
+    if not icons_dir.is_dir():
+        return [Finding(SKILL_ICONS_DIR_NAME, KIND_SKILL_ICON_INVALID, "is not a folder")]
+    skill_slugs = set(_folder_slugs(root))
+    findings: list[Finding] = []
+    for entry in sorted(icons_dir.iterdir(), key=lambda item: item.name):
+        label = f"{SKILL_ICONS_DIR_NAME}/{entry.name}"
+        if not entry.is_file() or not entry.name.endswith(SKILL_ICON_EXTENSION):
+            findings.append(Finding(label, KIND_SKILL_ICON_INVALID, f"must be a file named <slug>{SKILL_ICON_EXTENSION}"))
+            continue
+        slug = entry.name[: -len(SKILL_ICON_EXTENSION)]
+        if slug not in skill_slugs:
+            findings.append(Finding(label, KIND_SKILL_ICON_ORPHAN, f"skill slug {slug} has no folder under content/"))
+            continue
+        try:
+            data = entry.read_bytes()
+        except OSError as exc:
+            findings.append(Finding(label, KIND_SKILL_ICON_INVALID, f"cannot be read: {exc}"))
+            continue
+        if len(data) > SKILL_ICON_MAX_BYTES:
+            findings.append(Finding(label, KIND_SKILL_ICON_INVALID, f"is {len(data)} bytes, over the {SKILL_ICON_MAX_BYTES} byte limit"))
+        size = _avif_dimensions(data)
+        if size is None:
+            findings.append(Finding(label, KIND_SKILL_ICON_INVALID, "is not an AVIF image"))
+        elif size != (SKILL_ICON_SIZE_PX, SKILL_ICON_SIZE_PX):
+            findings.append(Finding(label, KIND_SKILL_ICON_INVALID, f"is {size[0]}x{size[1]}, expected {SKILL_ICON_SIZE_PX}x{SKILL_ICON_SIZE_PX}"))
+    return findings
+
+
 def verify(root: Path = CONTENT_DIR) -> list[Finding]:
     """Return every mismatch between the skill folders under ``root`` and its lock file, and every Skill Kit
     folder problem. Writes nothing."""
     try:
         entries = _read_lock(root)
     except ValueError as exc:
-        return [Finding(LOCK_FILE_NAME, KIND_LOCK_INVALID, str(exc)), *kit_findings(root)]
+        return [Finding(LOCK_FILE_NAME, KIND_LOCK_INVALID, str(exc)), *kit_findings(root), *skill_icon_findings(root)]
 
     findings: list[Finding] = []
     locked: dict[str, dict] = {}
@@ -495,6 +541,7 @@ def verify(root: Path = CONTENT_DIR) -> list[Finding]:
         for problem in _bundle_entry_problems(root, relative):
             findings.append(Finding(relative, KIND_BUNDLE_ENTRY_INVALID, problem))
     findings.extend(kit_findings(root))
+    findings.extend(skill_icon_findings(root))
     return findings
 
 

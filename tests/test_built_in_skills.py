@@ -422,6 +422,74 @@ def write_pinned_folder(root: Path) -> Path:
     return skill
 
 
+class SkillIconVerifyTests(unittest.TestCase):
+    """The per-skill pictures under ``.icons/<slug>.avif``, which sit beside the skill folders and outside their hash."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = write_bundle(Path(self._tmp.name) / "content")
+        self.icons = self.root / bis.SKILL_ICONS_DIR_NAME
+
+    def write_icon(self, name: str, data: bytes | None = None) -> Path:
+        self.icons.mkdir(exist_ok=True)
+        path = self.icons / name
+        path.write_bytes(fake_avif() if data is None else data)
+        return path
+
+    def icon_kinds(self) -> set[tuple[str, str]]:
+        return kinds(bis.skill_icon_findings(self.root))
+
+    def test_no_icon_is_required(self) -> None:
+        self.assertEqual(bis.skill_icon_findings(self.root), [])
+        self.assertEqual(bis.verify(self.root), [])
+
+    def test_icon_of_an_existing_skill_passes_and_does_not_touch_the_skill_hash(self) -> None:
+        before = bis.content_hash(self.root / "sample")
+        self.write_icon("sample.avif")
+        self.assertEqual(bis.verify(self.root), [])
+        self.assertEqual(bis.content_hash(self.root / "sample"), before)
+
+    def test_icons_folder_is_never_a_skill(self) -> None:
+        self.write_icon("sample.avif")
+        self.assertNotIn(bis.SKILL_ICONS_DIR_NAME, bis._folder_slugs(self.root))
+
+    def test_icon_without_a_skill_folder_is_an_orphan(self) -> None:
+        self.write_icon("ghost.avif")
+        self.assertEqual(self.icon_kinds(), {(".icons/ghost.avif", bis.KIND_SKILL_ICON_ORPHAN)})
+
+    def test_entry_that_is_not_an_avif_file_name_is_reported(self) -> None:
+        self.write_icon("sample.png")
+        self.assertEqual(self.icon_kinds(), {(".icons/sample.png", bis.KIND_SKILL_ICON_INVALID)})
+
+    def test_subfolder_is_reported(self) -> None:
+        (self.icons).mkdir()
+        (self.icons / "sample.avif").mkdir()
+        self.assertEqual(self.icon_kinds(), {(".icons/sample.avif", bis.KIND_SKILL_ICON_INVALID)})
+
+    def test_file_that_is_not_an_avif_is_reported(self) -> None:
+        self.write_icon("sample.avif", b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(self.icon_kinds(), {(".icons/sample.avif", bis.KIND_SKILL_ICON_INVALID)})
+
+    def test_icon_of_the_wrong_size_is_reported(self) -> None:
+        self.write_icon("sample.avif", fake_avif(128, 128))
+        findings = bis.skill_icon_findings(self.root)
+        self.assertEqual([finding.kind for finding in findings], [bis.KIND_SKILL_ICON_INVALID])
+        self.assertIn("128x128", findings[0].detail)
+
+    def test_icon_over_the_weight_limit_is_reported(self) -> None:
+        self.write_icon("sample.avif", fake_avif(padding=bis.SKILL_ICON_MAX_BYTES))
+        self.assertEqual(self.icon_kinds(), {(".icons/sample.avif", bis.KIND_SKILL_ICON_INVALID)})
+
+    def test_icons_that_is_a_file_is_reported(self) -> None:
+        self.icons.write_text("not a folder\n", encoding="utf-8")
+        self.assertEqual(self.icon_kinds(), {(".icons", bis.KIND_SKILL_ICON_INVALID)})
+
+    def test_verify_includes_the_icon_findings(self) -> None:
+        self.write_icon("ghost.avif")
+        self.assertIn((".icons/ghost.avif", bis.KIND_SKILL_ICON_ORPHAN), kinds(bis.verify(self.root)))
+
+
 class HashTests(unittest.TestCase):
     def test_fixture_hash_is_pinned(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -653,6 +721,18 @@ class RealContentTests(unittest.TestCase):
                 "tailwind-shadcn",
             ],
         )
+
+    def test_every_real_skill_has_an_icon(self) -> None:
+        content = REPO / "content"
+        icons = {path.name for path in (content / bis.SKILL_ICONS_DIR_NAME).iterdir()}
+        expected = {slug + bis.SKILL_ICON_EXTENSION for slug in bis._folder_slugs(content)}
+        self.assertEqual(sorted(expected - icons), [])
+        self.assertEqual(sorted(icons - expected), [])
+
+    def test_icons_folder_is_never_a_lock_entry(self) -> None:
+        content = REPO / "content"
+        locked = {entry["slug"] for entry in read_lock(content)["skills"]}
+        self.assertNotIn(bis.SKILL_ICONS_DIR_NAME, locked)
 
     def test_kits_folder_is_never_a_skill_or_a_lock_entry(self) -> None:
         content = REPO / "content"
