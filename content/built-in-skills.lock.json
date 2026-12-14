@@ -288,7 +288,7 @@
         "type": "local",
         "path": "content/docker"
       },
-      "contentHash": "sha256:c60ee99a26bbd1aa716e6a24e5d4c0c587aaeda3382cdfdbb5ff8a053e6d5a5b"
+      "contentHash": "sha256:5e46168a42fbe8984e644b9e22a653c6aacb45c18977befd2133711f1a7823c4"
     },
     {
       "slug": "docx",
