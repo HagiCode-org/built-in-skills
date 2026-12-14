@@ -37,7 +37,8 @@ The Skill Kits that ship with the built-in skill set. A kit is a folder under `c
 | `unity` | `unity-csharp-patterns`, `unity-architecture`, `unity-editor-tooling`, `unity-performance`, `unity-ui-toolkit-ugui`, `unity-testing`, `unity-assets-inspection` (own), `locus-unity-bridge` (upstream, Windows only) |
 | `godot` | `gdscript-patterns`, `csharp-godot`, `csharp-signals`, `component-system`, `godot-ui`, `export-pipeline`, `godot-testing` (upstream `jame581/GodotPrompter`) |
 | `game-modding` | `mod-research-prior-art`, `harmony-patching`, `bepinex-plugin`, `unity-mod-runtime-rules`, `mod-packaging-and-release`, `steam-workshop-publish`, `mod-compat-and-dependencies`, `mod-debug-hooks` (own), `unity-modding` (upstream `josiahsiegel/claude-plugin-marketplace`) |
-| `testing-qa` | `webapp-testing`, `test-driven-development`, `e2e-playwright`, `test-strategy` (own) |
+| `testing-qa` | `webapp-testing`, `agent-browser` (upstream `vercel-labs/agent-browser`), `test-driven-development`, `e2e-playwright`, `test-strategy` (own) |
+| `automation` | `agent-browser`, `webapp-testing`, `e2e-playwright`, `shell-scripting`, `powershell-safe-invocation`, `github-actions` |
 | `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`) |
 | `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own) |
 | `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own) |
@@ -50,10 +51,12 @@ The Skill Kits that ship with the built-in skill set. A kit is a folder under `c
 | `docx`, `pdf`, `pptx`, `xlsx` (`anthropics/skills`) | Proprietary, not redistributable. The `documents`, `spreadsheet` and `presentation` kits use own skills built on permissive libraries. |
 | `wangdiandao/godot-plugin` | The repository does not exist. The `godot` kit uses `jame581/GodotPrompter` only. |
 | `Unity-Technologies/skills` | Unity Companion License, not MIT, Apache-2.0, BSD or ISC. |
-| `agent-browser`, `vite-plus-migration` | Personal skills that carry owner-specific rules and paths; not generalized. |
+| `vite-plus-migration` | Personal skill that carries owner-specific rules and paths; not generalized. |
 | `bfollington/terma` (Godot), `lua-expert` | Share-alike or non-commercial licenses. |
 
 Copied skills that are in no kit (still in the Global Skill Kit): `csharp-scripts`, `convert-to-cpm`, `migrate-xunit-to-mstest` (`dotnet/skills`), `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`.
+
+`agent-browser` is the upstream discovery stub (Apache-2.0, `vercel-labs/agent-browser`), unchanged except that the `hidden: true` front matter line is removed so the skill is listed. The usage guide is served by the installed CLI (`npm i -g agent-browser && agent-browser install`), so the skill needs that CLI on the machine.
 
 Name mapping: the marketing `seo` skill is `seo-audit` upstream, `competitor-analysis` is `competitors`, and the Godot skills keep the names `jame581/GodotPrompter` gives them.
 

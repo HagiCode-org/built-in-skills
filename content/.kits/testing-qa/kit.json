@@ -4,6 +4,7 @@
   "name": "Testing and QA",
   "skills": [
     "webapp-testing",
+    "agent-browser",
     "e2e-playwright",
     "test-strategy",
     "test-driven-development"

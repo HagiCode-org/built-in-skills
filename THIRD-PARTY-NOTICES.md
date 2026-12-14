@@ -19,6 +19,7 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills` | `vercel-labs/agent-skills` | MIT, as declared (see below) | Not stated upstream | `LICENSE-NOTICE.md` in each folder |
 | `visualise` | `HagiCode-org/skills-visualise`, itself taken from `bentossell/visualise` | MIT, as declared (see below) | Not stated upstream | None |
 | `hagi` | `HagiCode-org/cli`, path `skills/hagi` | `AGPL-3.0-or-later` in the CLI's `package.json` | HagiCode | None |
+| `agent-browser` | `vercel-labs/agent-browser`, path `skills/agent-browser` | Apache-2.0 | Copyright 2025 Vercel Inc. | `LICENSE` |
 | `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` | `obra/superpowers`, paths `skills/brainstorming`, `skills/writing-plans`, `skills/test-driven-development`, `skills/requesting-code-review` | MIT | Copyright (c) 2025 Jesse Vincent | `LICENSE` in each folder |
 | `copywriting`, `copy-editing`, `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling`, `competitors` | `coreyhaines31/marketingskills`, paths `skills/copywriting`, `skills/copy-editing`, `skills/content-strategy`, `skills/seo-audit`, `skills/cro`, `skills/product-marketing`, `skills/launch`, `skills/competitor-profiling`, `skills/competitors` | MIT | Copyright (c) 2025 Corey Haines | `LICENSE` in each folder |
 | `internal-comms`, `brand-guidelines`, `skill-creator`, `mcp-builder` | `anthropics/skills`, paths `skills/internal-comms`, `skills/brand-guidelines`, `skills/skill-creator`, `skills/mcp-builder` | Apache-2.0 | Not stated | `LICENSE.txt` in each folder |
@@ -66,7 +67,7 @@ Upstream declares MIT in the `license` field of `SKILL.md` (every folder except 
 
 ## Skills added for the Skill Kit catalog
 
-The rows above for `obra/superpowers`, `coreyhaines31/marketingskills`, `anthropics/skills`, `jame581/GodotPrompter`, `gamedev-skills/awesome-gamedev-agent-skills`, `josiahsiegel/claude-plugin-marketplace`, `Misaka-Mikoto-Tech/agent-skills` and `dotnet/skills` were added with the catalog in `KITS.md`. Each skill folder holds the upstream license file byte for byte (and the upstream `NOTICE` where there is one). Only skills whose source had a real license file were copied; the rest are listed in `KITS.md` as not included.
+The rows above for `obra/superpowers`, `coreyhaines31/marketingskills`, `anthropics/skills`, `jame581/GodotPrompter`, `vercel-labs/agent-browser`, `gamedev-skills/awesome-gamedev-agent-skills`, `josiahsiegel/claude-plugin-marketplace`, `Misaka-Mikoto-Tech/agent-skills` and `dotnet/skills` were added with the catalog in `KITS.md`. Each skill folder holds the upstream license file byte for byte (and the upstream `NOTICE` where there is one). Only skills whose source had a real license file were copied; the rest are listed in `KITS.md` as not included.
 
 The other new skill folders in `content/` (everything without a row above) are original HagiCode work under the repository license (MIT), with `source.type` `local` in the lock file. `powershell-safe-invocation` keeps the MIT license of `Misaka-Mikoto-Tech/agent-skills`. `hagi18n` and `doc-translation` come from HagiCode's own repositories and have no separate license file.
 

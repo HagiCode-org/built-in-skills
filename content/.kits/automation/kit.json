@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "automation",
+  "name": "Automation",
+  "skills": [
+    "agent-browser",
+    "webapp-testing",
+    "e2e-playwright",
+    "shell-scripting",
+    "powershell-safe-invocation",
+    "github-actions"
+  ]
+}

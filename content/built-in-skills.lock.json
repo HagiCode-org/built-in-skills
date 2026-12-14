@@ -11,6 +11,17 @@
       "contentHash": "sha256:eea0d489e42edb6fc30a174d5ae6a0ce3f595d263cc8c5ac84e0127409d8f59b"
     },
     {
+      "slug": "agent-browser",
+      "version": "8e9f220",
+      "source": {
+        "type": "github",
+        "repository": "vercel-labs/agent-browser",
+        "ref": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+        "path": "skills/agent-browser"
+      },
+      "contentHash": "sha256:eff7253d5e2df4d7f6ef00532b0283a73a1d9da4119bca1d1e267f030af46d44"
+    },
+    {
       "slug": "apple-hig",
       "version": "0.1.0",
       "source": {

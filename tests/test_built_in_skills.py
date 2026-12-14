@@ -559,7 +559,7 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
         hagicode = json.loads((content / bis.KITS_DIR_NAME / "hagicode" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(hagicode["id"], "hagicode")
         self.assertEqual(hagicode["skills"], ["hagi", "monospecs", "repo-workflow", "create-private-repo-into-monospec"])
