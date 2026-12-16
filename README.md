@@ -14,15 +14,20 @@ content/                          publishable content only
   <slug>/...                      supporting files of that skill
   built-in-skills.lock.json       one lock entry per skill folder
   .kits/<kit-id>/kit.json         one folder per Skill Kit (see "Skill Kits")
+  .icons/<slug>.avif              optional skill picture (see "Skill icons")
   .claude-plugin/plugin.json      Claude Code plugin manifest (bundle-level)
   .gitattributes                  "* -text", so bytes are hashed as stored
+patches/<slug>/                   local changes to upstream copies, outside content/
+art/                              icon style and subjects, not publishable
 scripts/built_in_skills.py        maintenance tool (standard library only)
 tests/test_built_in_skills.py     tests for the tool
+KITS.md                           Skill Kit catalog
+THIRD-PARTY-NOTICES.md            sources and licenses of copied skills
 ```
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: `create-private-repo-into-monospec`, `emil-design-eng`, `epic-infographics`, `frontend-design`, `hagi`, `humanizer`, `impeccable`, `monospecs`, `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review`, `repo-workflow`, `systematic-debugging`, `theme-factory`, `vercel-composition-patterns`, `vercel-react-best-practices`, `vercel-react-native-skills`, `vercel-react-view-transitions`, `verification-before-completion`, `visualise`, `web-design-guidelines`, `webapp-testing`.
+Current skills: the 158 folders under `content/`, one per entry in `content/built-in-skills.lock.json` (`verify` checks that the two match). The kits and their members are listed in `KITS.md`.
 
 ## Skill Kits
 
@@ -53,7 +58,7 @@ Rules that `verify` enforces:
 - the `name` is not empty;
 - each member slug is listed once and has a skill folder under `content/`.
 
-A skill may be in no kit or in several. The id `default` is reserved for the Core Skill Kit, a fixed read-only kit that every Hero loads and that is not a folder here; the server sets its members (`hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`). The Designer kit currently lists `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise` and `epic-infographics`. The Frontend kit lists `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines` and `webapp-testing`; `web-design-guidelines` is in both kits. The other kits are `engineering-core`, `writer`, `localization`, `marketing`, `research`, `product-management`, `documents`, `spreadsheet`, `presentation`, `design-languages`, `mobile`, `game-design`, `dotnet`, `rust`, `typescript`, `python`, `go`, `lua`, `unity`, `godot`, `game-modding`, `testing-qa`, `automation`, `devops`, `security` and `agent-builder`; their members are in each `kit.json` and the catalog notes are in `KITS.md`. No kit is required: a bundle without `.kits/` verifies.
+A skill may be in no kit or in several. The id `default` is reserved for the Core Skill Kit, a fixed read-only kit that every Hero loads and that is not a folder here; the server sets its members (`hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`). The Designer kit currently lists `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise` and `epic-infographics`. The Frontend kit lists `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` and `tailwind-shadcn`; `web-design-guidelines` is in both kits. The other kits are `engineering-core`, `writer`, `localization`, `marketing`, `research`, `product-management`, `documents`, `spreadsheet`, `presentation`, `design-languages`, `mobile`, `game-design`, `dotnet`, `rust`, `typescript`, `python`, `go`, `lua`, `unity`, `godot`, `game-modding`, `testing-qa`, `automation`, `devops`, `security` and `agent-builder`; their members are in each `kit.json` and the catalog notes are in `KITS.md`. No kit is required: a bundle without `.kits/` verifies.
 
 A kit can only list skills that already have a folder under `content/`. Skills that could not be included (no usable license) are listed in `KITS.md`.
 
@@ -182,6 +187,10 @@ Verify reports these kinds of problem:
 | `kit-name-empty` | A kit name is empty |
 | `kit-member-duplicate` | A kit lists the same slug twice |
 | `kit-member-missing-skill` | A kit lists a slug that has no skill folder under `content/` |
+| `kit-icon-missing` | A kit declares `icon.avif` in `kit.json` but its folder has no such file |
+| `kit-icon-invalid` | A kit icon is not named `icon.avif`, is not an AVIF, is not 256x256, or is over 30 KiB |
+| `skill-icon-invalid` | A file in `content/.icons/` is not named `<slug>.avif`, is not an AVIF, is not 256x256, or is over 30 KiB |
+| `skill-icon-orphan` | A skill picture in `content/.icons/` has no skill folder under `content/` |
 
 Kit findings name the kit folder (for example `.kits/designer`), and the message names the kit id and the slug.
 
@@ -209,7 +218,7 @@ The files HagiCode wrote in this repository (the script, the tests, the lock fil
 
 The skill folders under `content/` that were copied from other projects keep the license of their source. `THIRD-PARTY-NOTICES.md` lists each source, its license and its copyright holder. The upstream license file, and for `impeccable` its `NOTICE.md`, sits inside the skill folder, because only skill folders are copied into a release package. The lock hash covers those files.
 
-Added files that are not in the upstream folder: `LICENSE`, `LOCAL-PATCHES.md` and `reference/data-preview.md` in `impeccable`, the six `ponytail*` folders, `systematic-debugging` and `verification-before-completion`; `NOTICE.md` in `impeccable`; `LICENSE-NOTICE.md` in `vercel-react-best-practices`. `hagi` and `visualise` are not edited here, so their license statements are only in `THIRD-PARTY-NOTICES.md`.
+Added files that are not in the upstream folder include: `LICENSE`, `LOCAL-PATCHES.md` and `reference/data-preview.md` in `impeccable`, the six `ponytail*` folders, `systematic-debugging`, `verification-before-completion` and `emil-design-eng`; `NOTICE.md` in `impeccable`; `LICENSE-NOTICE.md` in `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-native-skills`, `vercel-react-view-transitions` and `web-design-guidelines`. `hagi` and `visualise` are not edited here, so their license statements are only in `THIRD-PARTY-NOTICES.md`.
 
 Not yet done: the release build copies only skill folders, the lock file and the plugin manifest, so `THIRD-PARTY-NOTICES.md` and `LICENSE` do not reach a release package.
 
