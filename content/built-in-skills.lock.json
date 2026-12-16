@@ -110,14 +110,14 @@
     },
     {
       "slug": "competitors",
-      "version": "2.3.3",
+      "version": "2.3.4",
       "source": {
         "type": "github",
         "repository": "coreyhaines31/marketingskills",
-        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "ref": "913b9028f33948979784d5fe012f604d42eb9b7c",
         "path": "skills/competitors"
       },
-      "contentHash": "sha256:73fdebe6d20fb43039df7bfc2937627d5b68c13ac92e22db25dab8419d6b578c"
+      "contentHash": "sha256:e1cac470a947c4905d3e4db8333fb9d40dd8e8a85ecdc04938ba28884a742df2"
     },
     {
       "slug": "component-system",
@@ -154,14 +154,14 @@
     },
     {
       "slug": "copy-editing",
-      "version": "2.2.4",
+      "version": "2.2.5",
       "source": {
         "type": "github",
         "repository": "coreyhaines31/marketingskills",
-        "ref": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "ref": "913b9028f33948979784d5fe012f604d42eb9b7c",
         "path": "skills/copy-editing"
       },
-      "contentHash": "sha256:6605a925b78efcb33f739e11a7d7243f7123ea105c380115896e3f8a620a53fb"
+      "contentHash": "sha256:215500095080db007ae48106b7bd99dd4d633e86ce0bcbaa2f318ecf75e10017"
     },
     {
       "slug": "copywriting",
@@ -573,10 +573,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "fcb2628caf2894f8f188f7578d99cc2965e75438",
+        "ref": "d278c2e24fa63185f4fce587d6e110f09b19bdc2",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:fb3f1775f09d7cd3e42bdb38f3fa94c11ae082a21e9f65af54fa7a45b5050c12"
+      "contentHash": "sha256:e2f0c33f5a28310ef7b5eb6a581a421edd96f81b67cfcd0a525ad8d0d914e718"
     },
     {
       "slug": "hagi18n",
@@ -598,14 +598,14 @@
     },
     {
       "slug": "humanizer",
-      "version": "4.0.0",
+      "version": "5.0.0",
       "source": {
         "type": "github",
         "repository": "blader/humanizer",
-        "ref": "a32f24407364c74c812b43c15926d638bee1e072",
+        "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
         "path": "."
       },
-      "contentHash": "sha256:c6600bbe639bf5274065bc2e3aad585dac27cf824941ba390db0fc377a2d8d4d"
+      "contentHash": "sha256:fbd86e7e04032b6f2c0482db1b231eaddb51db689da562a6302d7d4861bbd691"
     },
     {
       "slug": "i18n-review",
@@ -618,14 +618,14 @@
     },
     {
       "slug": "impeccable",
-      "version": "4.13.0",
+      "version": "4.13.16",
       "source": {
         "type": "github",
         "repository": "pbakaus/impeccable",
-        "ref": "ffa209d130a8f7dd46f63b461d26c7d3f0a32911",
+        "ref": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
         "path": ".agents/skills/impeccable"
       },
-      "contentHash": "sha256:3a71c275ce25783b87d5e1a6f3731cc5f5b76cf76d23e1b1412c4587e93d4c24"
+      "contentHash": "sha256:3daf4ed6ecd2c87b00a3e46cf0a366aaa8d25af5b4299fcf49bb3580c5b31e99"
     },
     {
       "slug": "internal-comms",
@@ -886,69 +886,69 @@
     },
     {
       "slug": "ponytail",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail"
       },
       "contentHash": "sha256:f1e2f015ee231b977bf5f382afe723e784262a7c46f7571ec0db6e6b4826489a"
     },
     {
       "slug": "ponytail-audit",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail-audit"
       },
       "contentHash": "sha256:fe02755b91ba862fdbed615b6a1efa980ad62678dd7ea55ad288f2ba6b96b2c8"
     },
     {
       "slug": "ponytail-debt",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail-debt"
       },
       "contentHash": "sha256:b39660718b1ee7fa8a8768e551341aca76bf4e066d094934417cc5a217989bec"
     },
     {
       "slug": "ponytail-gain",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail-gain"
       },
       "contentHash": "sha256:ff554ac16839bb34becfaad1df3082bc5b3a555d54486e87c7fa23cf0e8010e9"
     },
     {
       "slug": "ponytail-help",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail-help"
       },
-      "contentHash": "sha256:b1dfa473d31e27cb4462d4a788e42754e35d4f41f86b9c38818ca4ae93b354bd"
+      "contentHash": "sha256:c2a711155c092780cf82e5fb9cb3571297a37e96c2a8db2d804ff84379b3bda5"
     },
     {
       "slug": "ponytail-review",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "source": {
         "type": "github",
         "repository": "dietrichgebert/ponytail",
-        "ref": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+        "ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "path": "skills/ponytail-review"
       },
-      "contentHash": "sha256:667d4fe15fb1f4f081845282dfe725a186390daeb461bc1090ee89d55b8b4e40"
+      "contentHash": "sha256:b4c10bd19b60d6f9b899bc695c0e0ea633dae5bfd19fa68420ceadcfa43ba05d"
     },
     {
       "slug": "powershell-safe-invocation",
@@ -1091,14 +1091,14 @@
     },
     {
       "slug": "roblox-luau",
-      "version": "88cd631",
+      "version": "5e8c07b",
       "source": {
         "type": "github",
         "repository": "gamedev-skills/awesome-gamedev-agent-skills",
-        "ref": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+        "ref": "5e8c07b9b0298fc565b7336cc5f6e4f2fe655509",
         "path": "skills/other-engines/roblox-luau"
       },
-      "contentHash": "sha256:d24a100d012549c935911d78f2c189347853d8a85890c07826d4498c019bb73a"
+      "contentHash": "sha256:9509d0a87862e8a091544a340433c80b100c50bd9ccd272b0c062144c2ffa9a5"
     },
     {
       "slug": "rust-async-tokio",
@@ -1232,14 +1232,14 @@
     },
     {
       "slug": "systematic-debugging",
-      "version": "7.0.2",
+      "version": "7.1.0",
       "source": {
         "type": "github",
         "repository": "obra/superpowers",
-        "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "path": "skills/systematic-debugging"
       },
-      "contentHash": "sha256:6764be4d9160ee51e897bdda91efb024fb5467e9050b069b426c8b6e7703afd4"
+      "contentHash": "sha256:9ee457ba0acf43ad1fb7a0376482c766d2c65b2891192a143bf6ef4de2c903c9"
     },
     {
       "slug": "tailwind-shadcn",
@@ -1435,10 +1435,10 @@
       "source": {
         "type": "github",
         "repository": "vercel-labs/agent-skills",
-        "ref": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+        "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "path": "skills/react-best-practices"
       },
-      "contentHash": "sha256:bea1742c963b440085a8acb9cbc2b2d2b2a837b4b11941bf425ca0742e7737f2"
+      "contentHash": "sha256:7f7f6f3ce2fb6a7d032986cb9ed4d0a3a6b649dacdee95615cac37c6a48c0b48"
     },
     {
       "slug": "vercel-react-native-skills",
