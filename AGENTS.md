@@ -9,6 +9,7 @@ Notes for coding agents working in `repos/built-in-skills`.
 - Bundle-level files: `content/.claude-plugin/plugin.json` and `content/.gitattributes`. Do not add other dot entries under `content/`; the release build ignores them, except the `content/.kits/` folder and the `content/.icons/` folder described below.
 - Skill Kits: one folder per kit, `content/.kits/<kit-id>/`, holding `kit.json` (`schemaVersion` 1, `id`, `name`, ordered `skills` slugs, optional `icon`) and, when `icon` is declared, `icon.avif`. The folder name equals the `id`. Icon spec and how to render one: `README.md`, "Kit icons". To add a kit, add one kit folder; no script or build change is needed. Skill folders stay flat under `content/`, and a skill may be in no kit or in several. The id `default` is reserved. No kit is required. Rules and the finding kinds are in `README.md`, section "Skill Kits".
 - Skill icons: one optional picture per skill, `content/.icons/<slug>.avif`, outside the skill folder so the content hash and upstream copies stay untouched. Same spec as a kit icon (256x256 AVIF, at most 30 KiB). The shared style, one `subject` and one `accent` per skill are in `art/skill-icons.json`. Render how and why: `README.md`, "Skill icons". A skill without a picture is fine; an icon for a slug with no skill folder is `skill-icon-orphan`.
+- Local patches of upstream copies: `patches/<slug>/` (`exclude.txt`, `local.patch`, `files/`), outside `content/`, so never published and never hashed. Format and rules: `README.md`, "Upstream tracking and updates".
 - Maintenance tool: `scripts/built_in_skills.py`. Tests: `tests/test_built_in_skills.py`.
 
 Nothing outside `content/` is publishable. Do not put scripts, tests or docs inside `content/`.
@@ -19,6 +20,9 @@ Nothing outside `content/` is publishable. Do not put scripts, tests or docs ins
 python3 scripts/built_in_skills.py verify          # exit 1 and name each offending slug on drift
 python3 scripts/built_in_skills.py hash <slug>     # print the sha256 content hash of one skill folder
 python3 scripts/built_in_skills.py sync-hagi --cli ../cli [--ref <commit>]   # recopy skills/hagi from a committed CLI ref and refresh its lock entry
+python3 scripts/built_in_skills.py check-upstream [--strict]   # which upstream copies are behind (network, writes nothing)
+python3 scripts/built_in_skills.py update <slug> --dry-run     # preview an upstream update; drop --dry-run to apply
+python3 scripts/built_in_skills.py capture-patches <slug>      # record hand edits of an upstream copy in patches/<slug>/
 python3 -m unittest discover -s tests -v           # tests for the tool and the real content
 ```
 
@@ -32,6 +36,7 @@ Standard library only. No third-party package and no Build Tools checkout is nee
 - `hagi` is copied from `repos/cli/skills/hagi/` (`HagiCode-org/cli`, path `skills/hagi`). Do not edit `content/hagi/` here; edit `repos/cli/skills/hagi/` and commit. The CLI git hooks (`post-commit`, `post-merge`, `post-rewrite`) run `python3 scripts/built_in_skills.py sync-hagi --cli ../cli`, which recopies the folder and updates its lock entry from the committed ref (run it by hand when the hook did not fire). Do not commit its result unless the user asks.
 - `visualise` comes from `HagiCode-org/skills-visualise`. Do not edit its files here without updating its lock entry from a committed ref in that repository. Do not edit or commit in `repos/skills-visualise` from this repository.
 - A skill copied from another project needs its upstream license file in its folder (and a `NOTICE` file when upstream has one) and a row in `THIRD-PARTY-NOTICES.md`. When upstream has no license file, add a `LICENSE-NOTICE.md` instead and invent no copyright line. `tests/test_built_in_skills.py` fails when a lock source is missing from `THIRD-PARTY-NOTICES.md`.
+- Upstream copies (lock `source.type` `github`, except `hagi`) are changed with `update`, not by hand. After a hand edit of one, run `capture-patches <slug>` so the edit survives the next update. `update` never commits.
 - Do not commit or push unless the user asks.
 
 See `README.md` for the layout, the hash rule and the update workflow.

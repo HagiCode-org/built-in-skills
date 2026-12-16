@@ -37,7 +37,7 @@ Apache License 2.0. `content/impeccable/LICENSE` is the full text. `content/impe
 
 ## humanizer
 
-MIT. `content/humanizer/LICENSE` is the upstream license file, which names the copyright holder. The folder holds only `SKILL.md` and `LICENSE`; the upstream `README.md`, `CHANGELOG.md`, `AGENTS.md`, package manifests, `agents/` and `scripts/` are left out. `SKILL.md` is byte-for-byte as upstream.
+MIT. `content/humanizer/LICENSE` is the upstream license file, which names the copyright holder. The folder holds only `SKILL.md` and `LICENSE`; the rest of the upstream repository (`README.md`, `CHANGELOG.md`, `AGENTS.md`, package and plugin manifests, `agents/`, `assets/`, `scripts/`, `skills/`, `tests/` and the CI files) is left out. `SKILL.md` is byte-for-byte as upstream.
 
 ## ponytail
 

@@ -1,6 +1,6 @@
 # Local patches
 
-This folder is a copy of `pbakaus/impeccable`, path `.agents/skills/impeccable`, at ref `ffa209d130a8f7dd46f63b461d26c7d3f0a32911` (tag `skill-v4.13.0`, version 4.13.0). The files listed below differ from that upstream ref. Every other upstream file is kept byte-for-byte.
+This folder is a copy of `pbakaus/impeccable`, path `.agents/skills/impeccable`, at ref `637e3adaa1adc72a38bbb80c82e1f200f239ceec` (version 4.13.16). The files listed below differ from that upstream ref. Every other upstream file is kept byte-for-byte.
 
 ## Patched upstream files
 
@@ -21,6 +21,8 @@ Each patched file gets a short gate paragraph that points to `reference/data-pre
 - `reference/layout.md`: gate before Apply. The gate paragraph places the stepped spacing bars as an annotation on the in-context drawing.
 - `reference/distill.md`: gate before Simplify the Design. The gate paragraph places the removal-and-merge bars as an annotation on the in-context drawing.
 
+- `scripts/impeccable.cmd`: stored with CRLF line endings, as a Windows launcher should be; upstream stores LF. Recorded in `patches/impeccable/crlf.txt`.
+
 ## Added files
 
 - `reference/data-preview.md`: the shared rules for the preview gate. Which commands it covers, the values each preview may show, what the one SVG depicts for data and interface-changing commands, how to draw it, and how the confirmation works.
@@ -29,8 +31,8 @@ Each patched file gets a short gate paragraph that points to `reference/data-pre
 
 ## Reapplying after a re-vendor
 
-1. Copy the upstream folder at the new ref over this one.
-2. `reference/data-preview.md` is not in upstream. Save a copy of it before the copy overwrites the folder, then put it back.
-3. Reinsert the gate paragraph in each file listed under Patched upstream files, at the step named there. Redo the `audit` follow-up, the `critique` "Ask the User" sentence and the `overdrive` Stop option.
-4. Update this list to match the new diff.
-5. Run `python3 scripts/built_in_skills.py hash impeccable` and write the value into the lock entry's `contentHash`. Keep `source` and `version` at the new upstream values. Then run `python3 scripts/built_in_skills.py verify`.
+The edits are recorded in `patches/impeccable/` (see the repository README, "Local patches") and replayed by the tool:
+
+1. `python3 scripts/built_in_skills.py update impeccable --dry-run`, then without `--dry-run`.
+2. When a patch no longer applies, run `update impeccable --no-patches`, redo the gate paragraphs in the files listed above against the new upstream text (a three-way merge of old upstream, this folder and new upstream finds most of them), put `reference/data-preview.md`, `LICENSE` and `NOTICE.md` back, write the new hash with `hash impeccable` into the lock, and run `capture-patches impeccable`.
+3. Update the file list above to match the new diff, then run `verify`.

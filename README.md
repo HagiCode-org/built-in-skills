@@ -53,7 +53,7 @@ Rules that `verify` enforces:
 - the `name` is not empty;
 - each member slug is listed once and has a skill folder under `content/`.
 
-A skill may be in no kit or in several. The id `default` is reserved for the Core Skill Kit, a fixed read-only kit that every Hero loads and that is not a folder here; the server sets its members (`hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`). The Designer kit currently lists `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise` and `epic-infographics`. The Frontend kit lists `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines` and `webapp-testing`; `web-design-guidelines` is in both kits. The HagiCode kit lists `hagi`, `monospecs`, `repo-workflow` and `create-private-repo-into-monospec`. The other kits are `engineering-core`, `writer`, `localization`, `marketing`, `research`, `product-management`, `documents`, `spreadsheet`, `presentation`, `design-languages`, `mobile`, `game-design`, `dotnet`, `rust`, `typescript`, `python`, `go`, `lua`, `unity`, `godot`, `game-modding`, `testing-qa`, `automation`, `devops`, `security` and `agent-builder`; their members are in each `kit.json` and the catalog notes are in `KITS.md`. No kit is required: a bundle without `.kits/` verifies.
+A skill may be in no kit or in several. The id `default` is reserved for the Core Skill Kit, a fixed read-only kit that every Hero loads and that is not a folder here; the server sets its members (`hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`). The Designer kit currently lists `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise` and `epic-infographics`. The Frontend kit lists `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines` and `webapp-testing`; `web-design-guidelines` is in both kits. The other kits are `engineering-core`, `writer`, `localization`, `marketing`, `research`, `product-management`, `documents`, `spreadsheet`, `presentation`, `design-languages`, `mobile`, `game-design`, `dotnet`, `rust`, `typescript`, `python`, `go`, `lua`, `unity`, `godot`, `game-modding`, `testing-qa`, `automation`, `devops`, `security` and `agent-builder`; their members are in each `kit.json` and the catalog notes are in `KITS.md`. No kit is required: a bundle without `.kits/` verifies.
 
 A kit can only list skills that already have a folder under `content/`. Skills that could not be included (no usable license) are listed in `KITS.md`.
 
@@ -79,12 +79,44 @@ Every built-in skill may carry a picture, so it is easy to recognise in the clie
 
 Pictures for skills a user adds are not built in. A user skill shows an `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` (at most 128 KiB) that the user puts in the skill folder; the server reads it, nothing is packaged.
 
+## Upstream tracking and updates
+
+A skill whose lock `source.type` is `github` is a copy of `<repository>/<path>` at `ref`, plus local changes. Three commands (standard library and `git` only; they fetch from `https://github.com/<repository>.git`) keep those copies current:
+
+```bash
+python3 scripts/built_in_skills.py check-upstream [<slug> ...] [--strict] [--json]
+python3 scripts/built_in_skills.py update <slug> [--ref <rev>] [--dry-run] [--no-patches] [--force]
+python3 scripts/built_in_skills.py capture-patches <slug> ... | --all
+```
+
+- `check-upstream` writes nothing. For each GitHub-sourced skill it compares the upstream path at the locked `ref` with the upstream default branch. `behind` means that path changed; a new upstream commit elsewhere in the repository reports `up-to-date` with a note. `upstream-path-missing` means the path is gone from upstream HEAD, `error` means the fetch failed. `hagi` is skipped (`sync-hagi` owns it) unless named. Exit code: `0`, `2` when any fetch failed, and `1` with `--strict` when any skill is behind or missing.
+- `update <slug>` fetches upstream at `--ref` (default: upstream HEAD), replays `patches/<slug>/` on it, and replaces `content/<slug>/`, the lock `ref` and `contentHash`. `version` follows `metadata.version` (or `version:`) in the new `SKILL.md`; a skill versioned by its short commit gets the new short commit; otherwise it stays and the command says so. Always run `--dry-run` first: it lists each changed file (`A`, `M`, `D`) and the new hash, and writes nothing. Nothing is written when a patch no longer applies or the new `SKILL.md` breaks the front matter rule; `--force` writes anyway. `--no-patches` copies upstream as is, for reworking a patch by hand. `verify` runs after a real update. Nothing is committed. `update` rejects `local` skills and `hagi`.
+- A skill that is `behind` can still replay cleanly: read the `A`/`D` lines of the dry run, because new upstream files that are not in `exclude.txt` become part of the skill, and a file upstream moved needs an `exclude.txt` or overlay change.
+- If a license changed upstream, update the skill's license file and its row in `THIRD-PARTY-NOTICES.md` by hand.
+
+### Local patches (`patches/<slug>/`)
+
+Local changes to an upstream copy are recorded **outside** `content/`, in `patches/<slug>/`, so they are never published and never change a hash by themselves. The layout is the whole format, replayed in this order on a fresh upstream copy:
+
+| Entry | Meaning |
+| --- | --- |
+| `exclude.txt` | One path per line (a file, or a folder with a trailing `/`), relative to the skill folder, `#` starts a comment. Upstream files that are left out. |
+| `local.patch` | One unified diff (`git diff --no-index --no-prefix`, applied with `git apply -p1 -C1`). Edits to upstream text files. |
+| `files/` | A tree copied over the result. Files added here (licenses, notices, `LOCAL-PATCHES.md`) and whole-file replacements. |
+
+A skill with no local change has no `patches/<slug>/`. `capture-patches` derives the layout from the current folder against upstream at the locked `ref`, then replays it and requires the locked `contentHash`; if a diff cannot replay byte-for-byte (for example CRLF) it stores that file under `files/` instead, and it fails when nothing reproduces the folder. Rules:
+
+- After any hand edit of an upstream copy, run `capture-patches <slug>` and `verify`, so the next update replays the edit.
+- When `update` reports a patch that no longer applies: `update <slug> --no-patches`, redo the edits in `content/<slug>/` against the new upstream, run `capture-patches <slug>`, then `hash <slug>` into the lock and `verify`.
+- An in-folder `LOCAL-PATCHES.md` (as in `impeccable`) is documentation that ships with the skill. It is one more added file, so it lives under `patches/<slug>/files/`. The patch layout is the source of truth for replay; the prose list in "Trimmed upstream copies" is for people.
+- `patches/` holds no secrets and is committed with the repository.
+
 ## Trimmed upstream copies
 
 Some skills are copies of an upstream folder with the upstream authoring files left out. Everything that is kept is byte-for-byte as upstream at the lock entry's `ref`, except the one local edit listed for `systematic-debugging`.
 
 - `systematic-debugging` (`obra/superpowers`, `skills/systematic-debugging`, MIT): left out `CREATION-LOG.md` and `test-academic.md`, `test-pressure-1.md`, `test-pressure-2.md`, `test-pressure-3.md`. Local edit to `SKILL.md`, because the upstream text points at skills of the `superpowers` plugin: the line that says to use `superpowers:test-driven-development` is removed (that skill is not built in), and `superpowers:verification-before-completion` is written as `verification-before-completion` (built in, so it loads whatever prefix the agent CLI adds). Reapply both when recopying from upstream.
-- `humanizer` (`blader/humanizer`, repository root, MIT): kept only `SKILL.md` and `LICENSE`; left out `README.md`, `CHANGELOG.md`, `AGENTS.md`, `package.json`, `.claude-plugin/`, `.cursor-plugin/`, `.github/`, `agents/` and `scripts/`. No local edits. Pinned to `a32f244`, which is ahead of the 4.0.0 release (its `SKILL.md` still says `4.0.0`).
+- `humanizer` (`blader/humanizer`, repository root, MIT): kept only `SKILL.md` and `LICENSE`; everything else upstream ships (`README.md`, `CHANGELOG.md`, `AGENTS.md`, `package.json`, `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/`, `.agents/`, `.github/`, `.gitattributes`, `agents/`, `assets/`, `scripts/`, `skills/` (a duplicate of the root `SKILL.md`) and `tests/`) is left out by `patches/humanizer/exclude.txt`. No local edits. Pinned to `a7d8ee0`, the upstream commit that carries version 5.0.0.
 - `vercel-react-best-practices` (`vercel-labs/agent-skills`, `skills/react-best-practices`, MIT per the `license` field in its `SKILL.md`): left out `README.md`. The folder is named after the `name` in its `SKILL.md`, not after the upstream folder, so Claude Code lists it as `hagi:vercel-react-best-practices`.
 - `emil-design-eng` (`emilkowalski/skills`, `skills/emil-design-eng`, MIT): the upstream repository `LICENSE` is added to the folder. No other change.
 - `frontend-design`, `theme-factory`, `webapp-testing` (`anthropics/skills`, Apache-2.0): byte-for-byte as upstream, including each folder's own `LICENSE.txt`.
