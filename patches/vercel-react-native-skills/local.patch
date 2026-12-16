@@ -1,0 +1,16 @@
+diff --git a/SKILL.md b/SKILL.md
+index 904f7dd..06f9656 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,10 +1,6 @@
+ ---
+ name: vercel-react-native-skills
+-description:
+-  React Native and Expo best practices for building performant mobile apps. Use
+-  when building React Native components, optimizing list performance,
+-  implementing animations, or working with native modules. Triggers on tasks
+-  involving React Native, Expo, mobile performance, or native platform APIs.
++description: React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.
+ license: MIT
+ metadata:
+   author: vercel

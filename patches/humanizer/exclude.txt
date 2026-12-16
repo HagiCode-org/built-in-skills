@@ -1,0 +1,15 @@
+.agents/
+.claude-plugin/
+.codex-plugin/
+.cursor-plugin/
+.gitattributes
+.github/
+AGENTS.md
+CHANGELOG.md
+README.md
+agents/
+assets/
+package.json
+scripts/
+skills/
+tests/

@@ -1,0 +1,205 @@
+diff --git a/reference/animate.md b/reference/animate.md
+index b5dac35..6aba492 100644
+--- a/reference/animate.md
++++ b/reference/animate.md
+@@ -33,6 +33,8 @@ Write a short plan before implementation:
+ 
+ The focal moment must come from this product and surface concept. A generic fade-and-rise, hover lift, parallax layer, or scroll reveal is not a thesis.
+ 
++**Preview gate.** Before Choose material by meaning, show the motion preview defined in [data-preview.md](data-preview.md): the element that moves drawn in place on the surface, with the motion timeline annotating it, one bar per planned motion labeled with its duration and easing, and a marker for the budget stated above. Ask the confirmation that file defines. This gate covers every later step too, so write no code until the user answers Proceed.
++
+ ## Choose material by meaning
+ 
+ Transform and opacity are reliable foundations, not the entire palette. Choose properties for what the transition communicates:
+diff --git a/reference/audit.md b/reference/audit.md
+index 3fd9693..81a3e9e 100644
+--- a/reference/audit.md
++++ b/reference/audit.md
+@@ -85,6 +85,8 @@ Run the bundled detector and verify each finding in context. Look for repeated i
+ 
+ **Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues)
+ 
++**Preview.** Right after the table, show the score preview defined in [data-preview.md](data-preview.md): the five dimension scores out of 4, the total out of 20 with its rating band, and the P0 to P3 counts. Use exactly the same scores and total as the table above, and draw nothing the table does not show. The preview is part of this report and does not gate it.
++
+ ### Implementation Integrity Verdict
+ **Start here.** Pass/fail: does the implementation express a coherent product-specific system? Cite verified evidence and detector findings.
+ 
+@@ -130,10 +132,8 @@ List recommended commands in priority order (P0 first, then P1, then P2):
+ 
+ **Rules**: Only recommend commands from: $impeccable adapt, $impeccable animate, $impeccable audit, $impeccable bolder, $impeccable clarify, $impeccable colorize, $impeccable critique, $impeccable delight, $impeccable distill, $impeccable document, $impeccable harden, $impeccable layout, $impeccable onboard, $impeccable optimize, $impeccable overdrive, $impeccable polish, $impeccable quieter, $impeccable shape, $impeccable typeset. Map findings to the most appropriate command. End with `$impeccable polish` as the final step if any fixes were recommended.
+ 
+-After presenting the summary, tell the user:
++After presenting the summary, ask which follow-up to run, with Ask User Question. Offer up to three of the recommended commands above as options, in priority order, plus **Stop**. Keep the question as the last thing in the message. If the tool is unavailable or errors, ask in chat and wait. Run only the command the user picks; this command fixes nothing itself.
+ 
+-> You can ask me to run these one at a time, all at once, or in any order you prefer.
+->
+ > Re-run `$impeccable audit` after fixes to see your score improve.
+ 
+ Keep P3s few: a long tail of minor issues buries the ones that matter.
+diff --git a/reference/bolder.md b/reference/bolder.md
+index ac77544..92c78c6 100644
+--- a/reference/bolder.md
++++ b/reference/bolder.md
+@@ -12,6 +12,8 @@ An open direction round owns the word first: "bolder" said while a direction dec
+ 
+ A section usually reads flat for reasons its neighbors have already solved. Look at what the rest of the page does that this section does not: the display type at full strength, the structural devices that carry meaning, the signature motif, the density and pacing. A flat section is typically one that quietly opts out of the system's own strongest moves. The most reliable bolder pass brings the target up to the expressive level its neighbors already reach, in the system's own vocabulary rather than a new one.
+ 
++**Preview gate.** Before The amplification, name the one move you plan, then show the preview defined in [data-preview.md](data-preview.md): the one planned move, drawn in place on the surface, beside the existing type, motif and density values it reuses, and the value it turns up. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## The amplification
+ 
+ - **Amplify what the system already owns.** Reuse its motif and its type scale at full strength, turned up for this section rather than invented for it. The bolder version should look more like the same brand, not less.
+diff --git a/reference/colorize.md b/reference/colorize.md
+index 02fa661..eaa83e4 100644
+--- a/reference/colorize.md
++++ b/reference/colorize.md
+@@ -37,6 +37,8 @@ Build roles, not a bag of swatches:
+ 
+ Use the project's existing color space. For a new web palette, prefer OKLCH because lightness and chroma can be adjusted predictably. Choose hue from product meaning and visual direction, never from a default category association.
+ 
++**Preview gate.** Before Apply at system scale, show the role preview defined in [data-preview.md](data-preview.md): each role's current and proposed swatch, its OKLCH values, and the text-on-canvas contrast ratio before and after. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## Apply at system scale
+ 
+ - Let the strongest color own a deliberate region or role instead of scattering tiny accents.
+diff --git a/reference/critique.md b/reference/critique.md
+index 61b9d40..bb708bc 100644
+--- a/reference/critique.md
++++ b/reference/critique.md
+@@ -116,6 +116,8 @@ Declare the method on the first line:
+ 
+ The applicable maximum is 4 times the number of scored heuristics (never print `/40` over a partial set). Score honestly: a 4 means genuinely excellent, and most real interfaces land between 20 and 32 out of 40. On Persuade and Experience surfaces, heuristics 7, 10, or any genuinely inapplicable heuristic may be marked `n/a` with a one-line reason, renormalizing the total and rating band (for example **24/32**) and recording both `max_score` and `na_heuristics` in the snapshot.
+ 
++**Preview.** After the Design Health Score, show the heuristic preview defined in [data-preview.md](data-preview.md): one bar per scored heuristic, scaled 0 to 4, with the total. Use exactly the same scores and total as the table above, and leave out `n/a` heuristics. The preview is part of this report, not a gate before it.
++
+ #### Design Specificity Verdict
+ 
+ **Start here.** State whether the work feels authored for this product or category-interchangeable.
+@@ -188,7 +190,7 @@ Save the report to `.impeccable/critique/` so `$impeccable polish` can inherit i
+ 
+ ### Ask the User
+ 
+-In the same message after the delivered report and trend line, ask 2 to 4 concrete, finding-grounded questions with 2 to 3 options each. Ask with Codex's structured user-input/question tool when available, or directly in chat if it is not, and wait for the answer before continuing. Cover priority direction (top issue categories), design intent (if a tonal mismatch appeared), scope (top 3, critical only, or all issues), and optional off-limits constraints if many areas are affected. Never ask generic audience questions or end with only open-ended prompts.
++In the same message after the delivered report and trend line, ask 2 to 4 concrete, finding-grounded questions with 2 to 3 options each. Ask with Ask User Question when it is available, or directly in chat when it is not or it returns an error, and wait for the answer before continuing. Cover priority direction (top issue categories), design intent (if a tonal mismatch appeared), scope (top 3, critical only, or all issues), and optional off-limits constraints if many areas are affected. Never ask generic audience questions or end with only open-ended prompts.
+ 
+ Skipping is permitted only when the report has **fewer than 3 Priority Issues** or on a read-only or delegated run. Emit either the targeted questions or the literal line `Questions skipped: <reason>` naming the count or delegated run.
+ 
+diff --git a/reference/delight.md b/reference/delight.md
+index 60a8e83..b5f822b 100644
+--- a/reference/delight.md
++++ b/reference/delight.md
+@@ -34,6 +34,8 @@ State in one sentence what the user should feel and why that feeling belongs to
+ 
+ Derive the treatment from product mechanism and visual world, not a stock catalog.
+ 
++**Preview gate.** Before Build for the emotional moment, show the moment-placement map defined in [data-preview.md](data-preview.md): a simple map of the surface with a numbered marker for each planned moment. Ask the confirmation that file defines, and build nothing until the user answers Proceed.
++
+ ## Build for the emotional moment
+ 
+ - **Success:** match the response to the effort and consequence. Major milestones can expand; routine saves should simply feel certain.
+diff --git a/reference/distill.md b/reference/distill.md
+index c667ade..eecf51e 100644
+--- a/reference/distill.md
++++ b/reference/distill.md
+@@ -36,6 +36,8 @@ Create a ruthless editing strategy:
+ 
+ Expect to say no to good ideas to make room for great execution.
+ 
++**Preview gate.** Before Simplify the Design, show the removal-and-merge preview defined in [data-preview.md](data-preview.md): the surface drawn in place with each element group the plan removes or merges, and one bar per group with counts and a count of what stays, annotating that drawing. Ask the confirmation that file defines, and remove or merge nothing until the user answers Proceed.
++
+ ## Simplify the Design
+ 
+ Systematically remove complexity across these dimensions:
+diff --git a/reference/document.md b/reference/document.md
+index 2bd09b6..7e14056 100644
+--- a/reference/document.md
++++ b/reference/document.md
+@@ -73,6 +73,8 @@ Draft the YAML frontmatter and section facts from discovered tokens:
+ - **Typography:** Map observed sizes and weights to display, headline, title, body, and label roles with families and scale ratio.
+ - **Elevation, layout, shapes, and components:** Catalogue shadows (or state explicitly if flat with tonal layering), grid, breakpoints, spacing rhythm, radii, borders, and recurring component anatomy (shape, color, padding, and states). Stop at genuinely reused tokens and real components; never invent unused tokens or missing components.
+ 
++**Preview gate (Scan mode only).** Before Step 3, show the scanned-data preview defined in [data-preview.md](data-preview.md): the extracted colors with their roles, the type scale, and the spacing and radii steps. Ask the confirmation that file defines, and run Step 3 and the writes after it only after the user answers Proceed. Seed mode has no preview, because no project data has been scanned.
++
+ ### Step 3: Ask the user for qualitative language
+ 
+ Ask what cannot be auto-extracted in at most two structured rounds of up to three questions each (respecting lower harness limits), waiting between rounds:
+diff --git a/reference/extract.md b/reference/extract.md
+index 7c9d009..024d597 100644
+--- a/reference/extract.md
++++ b/reference/extract.md
+@@ -33,6 +33,8 @@ Create a systematic plan:
+ 
+ Design systems grow incrementally. Extract what is clearly reusable now, not everything that might someday be reusable.
+ 
++**Preview gate.** Before Step 4, show the candidate-pattern preview defined in [data-preview.md](data-preview.md): one bar per candidate with its occurrence count against the 3-use line. Ask the confirmation that file defines, and start Step 4 only after the user answers Proceed. If no pattern is used 3 or more times, say so in one line and continue without a preview.
++
+ ## Step 4: Extract & Enrich
+ 
+ Build improved, reusable versions:
+diff --git a/reference/layout.md b/reference/layout.md
+index 054b825..1dbcb8f 100644
+--- a/reference/layout.md
++++ b/reference/layout.md
+@@ -42,6 +42,8 @@ Before editing, name:
+ 
+ Choose the simplest structural model that expresses those relationships. Use layout primitives according to the relationships they control, and name reusable spacing and container roles semantically.
+ 
++**Preview gate.** Before Apply, show the spacing-rhythm preview defined in [data-preview.md](data-preview.md): the planned spacing changes drawn in place on the surface, with the spacing scale and section rhythm as stepped bars, current beside proposed, annotating that drawing. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## Apply
+ 
+ - Group by meaning. Use proximity before adding containers or decoration.
+diff --git a/reference/optimize.md b/reference/optimize.md
+index a4e5509..3d7deee 100644
+--- a/reference/optimize.md
++++ b/reference/optimize.md
+@@ -19,6 +19,8 @@ Understand current performance and identify problems:
+ 
+ Measure before and after. Optimizing without a measurement spends effort on things that do not matter.
+ 
++**Preview gate.** Before Optimization Strategy, show the measured-metric preview defined in [data-preview.md](data-preview.md): each measured metric against its budget. A metric you could not measure, such as INP, is omitted or labeled `not measured`, and is never plotted as a placeholder. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## Optimization Strategy
+ 
+ Create systematic improvement plan:
+diff --git a/reference/overdrive.md b/reference/overdrive.md
+index 4ac7f17..136d8e6 100644
+--- a/reference/overdrive.md
++++ b/reference/overdrive.md
+@@ -14,7 +14,9 @@ Context decides what "extraordinary" means. A particle system on a creative port
+ This command has the highest potential to misfire. Do NOT jump straight into implementation. You MUST:
+ 
+ 1. **Think through 2-3 different directions**: consider different techniques, levels of ambition, and aesthetic approaches. For each direction, briefly describe what the result would look and feel like.
+-2. **Get the user's pick before writing any code.** Ask with Codex's structured user-input/question tool when available, or directly in chat if it is not, and wait for the answer before continuing. Carry each direction's description and its trade-offs (browser support, performance cost, complexity) inside the option itself, so the user is choosing between things they can read. A structured question blocks the message it rides in until the user answers, so directions written alongside the question stay invisible while the user is being asked to choose between them.
++
++   Then show the direction-comparison preview defined in [data-preview.md](data-preview.md), before step 2: one SVG of the surface, in context, with a labelled panel per direction. Each panel carries the four assessed values for ambition, performance cost, browser-support risk and complexity, and every value is labelled `assessed`. The preview comes before the question in step 2, and that question stays the only confirmation.
++2. **Get the user's pick before writing any code.** Ask with Codex's structured user-input/question tool when available, or directly in chat if it is not, and wait for the answer before continuing. Carry each direction's description and its trade-offs (browser support, performance cost, complexity) inside the option itself, so the user is choosing between things they can read. Include **Stop** as one of the options too, so the user can end the run without a build. A structured question blocks the message it rides in until the user answers, so directions written alongside the question stay invisible while the user is being asked to choose between them.
+ 3. Only proceed with the direction the user confirms.
+ 
+ Skipping this step risks building something embarrassing that needs to be thrown away.
+diff --git a/reference/quieter.md b/reference/quieter.md
+index 2c22e50..6844328 100644
+--- a/reference/quieter.md
++++ b/reference/quieter.md
+@@ -43,6 +43,8 @@ Create a strategy to reduce intensity while maintaining impact:
+ 
+ Subtlety requires precision. Quiet without intent collapses to generic.
+ 
++**Preview gate.** Before Refine the Design, show the intensity preview defined in [data-preview.md](data-preview.md): the current and planned intensity of color saturation, visual weight, motion and element count, as labelled marks on the in-context drawing of the surface. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## Refine the Design
+ 
+ Systematically reduce intensity across these dimensions:
+diff --git a/reference/typeset.md b/reference/typeset.md
+index e9fa5d8..591ac75 100644
+--- a/reference/typeset.md
++++ b/reference/typeset.md
+@@ -41,6 +41,8 @@ Before editing, state:
+ 
+ Use the fewest roles and families that make the hierarchy unmistakable. Combine size, weight, space, and tone deliberately instead of asking size alone to do all the work. Role names and tokens should describe purpose rather than values.
+ 
++**Preview gate.** Before Apply, show the type-scale preview defined in [data-preview.md](data-preview.md): the planned type changes drawn in place on the surface, with the scale as stepped bars, current beside proposed, with sizes and weights, annotating that drawing. Ask the confirmation that file defines, and make no edits until the user answers Proceed.
++
+ ## Apply
+ 
+ - Keep body copy comfortably readable and zoomable. Use 1rem / 16px as the ordinary web body floor unless a dense role, platform convention, or user setting justifies otherwise.
