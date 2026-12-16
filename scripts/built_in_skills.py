@@ -5,6 +5,9 @@ Standard library only, so it runs with any Python 3 interpreter and without the 
     python scripts/built_in_skills.py verify
     python scripts/built_in_skills.py hash <slug>
     python scripts/built_in_skills.py sync-hagi --cli <path to repos/cli> [--ref <commit>]
+    python scripts/built_in_skills.py check-upstream [<slug> ...] [--strict] [--json]
+    python scripts/built_in_skills.py update <slug> [--ref <rev>] [--dry-run] [--no-patches] [--force]
+    python scripts/built_in_skills.py capture-patches <slug> ... | --all
 
 Layout: ``content/<slug>/SKILL.md`` (plus supporting files), ``content/built-in-skills.lock.json`` and the
 bundle-level entries in ``BUNDLE_LEVEL_ENTRIES``. Each lock entry records the slug, the version, the source
@@ -35,6 +38,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -598,6 +602,468 @@ def sync_hagi(cli_repo: Path, ref: str = "HEAD", root: Path = CONTENT_DIR) -> st
     return commit
 
 
+# --- Upstream tracking and update -------------------------------------------------------------------------------
+#
+# A skill whose lock source is ``github`` is a copy of ``<repository>/<path>`` at ``ref``, plus local changes. The
+# local changes live OUTSIDE ``content/`` in ``patches/<slug>/`` (never published, never hashed) so an update can
+# replay them on a newer upstream. Layout, applied in this order to the fresh upstream copy:
+#
+#   exclude.txt   one path per line (file or folder, relative to the skill folder, ``#`` starts a comment): left out
+#   local.patch   one unified diff (``git diff --no-index --no-prefix``, applied with ``git apply -p1``): edited files
+#   crlf.txt      one path per line: files converted from LF to CRLF after the diff (a launcher kept in CRLF, say)
+#   files/        a tree copied over the result: added files and whole-file replacements (binary files)
+#
+# ``capture-patches`` derives that layout from the current folder against upstream at the locked ref, and proves it
+# reproduces the locked content hash. ``update`` fetches a newer upstream commit, replays the layout, and rewrites
+# the folder and the lock entry. Remotes are ``https://github.com/<repository>.git``; ``BUILT_IN_SKILLS_GIT_BASE``
+# replaces the ``https://github.com/`` prefix (the tests point it at local repositories).
+PATCHES_DIR = Path(__file__).resolve().parent.parent / "patches"
+GIT_BASE_ENV = "BUILT_IN_SKILLS_GIT_BASE"
+DEFAULT_GIT_BASE = "https://github.com/"
+PATCH_EXCLUDE_FILE = "exclude.txt"
+PATCH_DIFF_FILE = "local.patch"
+PATCH_CRLF_FILE = "crlf.txt"
+PATCH_OVERLAY_DIR = "files"
+GIT_TIMEOUT_SECONDS = 300
+PLUGIN_MANIFEST_PATH = ".claude-plugin/plugin.json"
+_COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+
+STATE_UP_TO_DATE = "up-to-date"
+STATE_BEHIND = "behind"
+STATE_REMOVED = "upstream-path-missing"
+STATE_ERROR = "error"
+
+
+@dataclass(frozen=True)
+class UpstreamStatus:
+    slug: str
+    repository: str
+    current: str
+    latest: str
+    state: str
+    detail: str = ""
+
+
+@dataclass(frozen=True)
+class UpdateResult:
+    slug: str
+    old_ref: str
+    new_ref: str
+    old_hash: str
+    new_hash: str
+    changes: list[str]
+    notes: list[str]
+    written: bool
+
+
+def _git(*args: str, cwd: Path | None = None, data: bytes | None = None) -> subprocess.CompletedProcess:
+    """Run git with prompts off and no end-of-line conversion; raise ``CalledProcessError`` on failure."""
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    return subprocess.run(
+        ["git", "-c", "core.autocrlf=false", *args],
+        cwd=cwd, input=data, env=env, check=True, capture_output=True, timeout=GIT_TIMEOUT_SECONDS,
+    )
+
+
+def _git_error(error: Exception) -> str:
+    detail = getattr(error, "stderr", None) or str(error)
+    if isinstance(detail, bytes):
+        detail = detail.decode(errors="replace")
+    return detail.strip() or error.__class__.__name__
+
+
+def _remote_url(repository: str) -> str:
+    return f"{os.environ.get(GIT_BASE_ENV, DEFAULT_GIT_BASE)}{repository}.git"
+
+
+def _resolve_commit(repository: str, rev: str) -> str:
+    if _COMMIT_PATTERN.match(rev):
+        return rev
+    out = _git("ls-remote", _remote_url(repository), rev).stdout.decode().splitlines()
+    if not out:
+        raise ValueError(f"{repository} has no ref {rev!r}")
+    return out[0].split()[0]
+
+
+def _fetch(gitdir: Path, repository: str, commits: list[str]) -> None:
+    _git("init", "-q", str(gitdir))
+    for commit in dict.fromkeys(commits):
+        _git("fetch", "-q", "--depth", "1", _remote_url(repository), commit, cwd=gitdir)
+
+
+def _tree_id(gitdir: Path, commit: str, path: str) -> str | None:
+    spec = f"{commit}^{{tree}}" if path == "." else f"{commit}:{path}"
+    try:
+        return _git("rev-parse", "--verify", "-q", spec, cwd=gitdir).stdout.decode().strip() or None
+    except subprocess.CalledProcessError:
+        return None
+
+
+def _extract_tree(gitdir: Path, commit: str, path: str, dest: Path) -> None:
+    """Write ``path`` of ``commit`` into ``dest`` as stored blobs: no archive attributes, no end-of-line changes."""
+    args = ["ls-tree", "-r", "-z", "--full-tree", commit]
+    prefix = ""
+    if path != ".":
+        prefix = path.strip("/") + "/"
+        args += ["--", prefix.rstrip("/")]
+    entries: list[tuple[str, str, str]] = []
+    for record in _git(*args, cwd=gitdir).stdout.split(b"\0"):
+        if not record:
+            continue
+        meta, name_bytes = record.split(b"\t", 1)
+        mode, kind, oid = meta.decode().split()
+        name = name_bytes.decode("utf-8")
+        if prefix and not name.startswith(prefix):
+            continue
+        if kind != "blob" or mode == "120000":
+            raise ValueError(f"{name}: symlinks and submodules are not supported")
+        entries.append((name[len(prefix):], mode, oid))
+    if not entries:
+        raise ValueError(f"path {path!r} is not in {commit[:12]}")
+    data = _git("cat-file", "--batch", cwd=gitdir, data=("\n".join(oid for _, _, oid in entries) + "\n").encode()).stdout
+    position = 0
+    dest.mkdir(parents=True, exist_ok=True)
+    for relative, mode, _ in entries:
+        end = data.index(b"\n", position)
+        size = int(data[position:end].split()[2])
+        body = data[end + 1:end + 1 + size]
+        position = end + 1 + size + 1
+        target = dest / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+        if mode == "100755":
+            target.chmod(0o755)
+
+
+def _stage_upstream(entry: dict, commit: str, work: Path) -> Path:
+    source = entry["source"]
+    gitdir, stage = work / "git", work / "stage"
+    _fetch(gitdir, source["repository"], [commit])
+    _extract_tree(gitdir, commit, source["path"], stage)
+    return stage
+
+
+def _files_of(folder: Path) -> dict[str, Path]:
+    return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
+
+
+def _safe_relative(root: Path, relative: str) -> Path:
+    target = (root / relative).resolve()
+    if root.resolve() not in target.parents:
+        raise ValueError(f"{relative!r} points outside the skill folder")
+    return target
+
+
+def apply_local_patches(stage: Path, patch_dir: Path) -> list[str]:
+    """Replay ``patch_dir`` (exclude, diff, crlf, then overlay) on ``stage``. Returns notes; raises ``ValueError``."""
+    notes: list[str] = []
+    if not patch_dir.is_dir():
+        return notes
+    exclude = patch_dir / PATCH_EXCLUDE_FILE
+    if exclude.is_file():
+        for raw in exclude.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            target = _safe_relative(stage, line)
+            if target.is_dir():
+                shutil.rmtree(target)
+            elif target.is_file():
+                target.unlink()
+            else:
+                notes.append(f"exclude {line}: not in upstream any more")
+    diff = patch_dir / PATCH_DIFF_FILE
+    if diff.is_file():
+        try:
+            _git("apply", "-p1", "-C1", "--whitespace=nowarn", str(diff.resolve()), cwd=stage)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(
+                f"{diff} no longer applies to upstream: {_git_error(error)}\n"
+                f"Rework it: update {patch_dir.name} --no-patches, redo the edits in the folder, run capture-patches"
+            ) from error
+    crlf = patch_dir / PATCH_CRLF_FILE
+    if crlf.is_file():
+        for raw in crlf.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            target = _safe_relative(stage, line)
+            if not target.is_file():
+                notes.append(f"crlf {line}: not in upstream any more")
+                continue
+            data = target.read_bytes()
+            if b"\r\n" in data:
+                notes.append(f"crlf {line}: already CRLF upstream")
+            else:
+                target.write_bytes(data.replace(b"\n", b"\r\n"))
+    overlay = patch_dir / PATCH_OVERLAY_DIR
+    if overlay.is_dir():
+        for relative, source in _files_of(overlay).items():
+            target = _safe_relative(stage, relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+    return notes
+
+
+def _github_entries(root: Path) -> dict[str, dict]:
+    return {
+        entry["slug"]: entry
+        for entry in _read_lock(root)
+        if isinstance(entry, dict) and isinstance(entry.get("source"), dict) and entry["source"].get("type") == "github"
+    }
+
+
+def check_upstream(root: Path = CONTENT_DIR, slugs: list[str] | None = None) -> list[UpstreamStatus]:
+    """Compare each GitHub-sourced skill's locked ref with the upstream default branch. Writes nothing.
+
+    A skill is ``behind`` only when its upstream path differs between the locked ref and the latest commit, so a new
+    upstream commit elsewhere in the repository does not count. ``hagi`` is skipped unless named: ``sync-hagi`` owns it.
+    """
+    entries = _github_entries(root)
+    chosen = slugs or [slug for slug in entries if slug != HAGI_SLUG]
+    unknown = [slug for slug in chosen if slug not in entries]
+    if unknown:
+        raise ValueError(f"not a GitHub-sourced skill: {', '.join(unknown)}")
+    by_repository: dict[str, list[dict]] = {}
+    for slug in sorted(chosen):
+        by_repository.setdefault(entries[slug]["source"]["repository"], []).append(entries[slug])
+
+    rows: list[UpstreamStatus] = []
+    for repository, group in by_repository.items():
+        try:
+            latest = _resolve_commit(repository, "HEAD")
+            with tempfile.TemporaryDirectory() as tmp:
+                gitdir = Path(tmp)
+                _fetch(gitdir, repository, [latest, *(entry["source"]["ref"] for entry in group)])
+                for entry in group:
+                    source = entry["source"]
+                    current_tree = _tree_id(gitdir, source["ref"], source["path"])
+                    latest_tree = _tree_id(gitdir, latest, source["path"])
+                    if latest_tree is None:
+                        state, detail = STATE_REMOVED, f"{source['path']} is not in upstream HEAD"
+                    elif latest_tree == current_tree:
+                        state = STATE_UP_TO_DATE
+                        detail = "" if latest == source["ref"] else "upstream HEAD moved, this path did not"
+                    else:
+                        state, detail = STATE_BEHIND, ""
+                    rows.append(UpstreamStatus(entry["slug"], repository, source["ref"], latest, state, detail))
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError, OSError) as error:
+            rows.extend(
+                UpstreamStatus(entry["slug"], repository, entry["source"]["ref"], "", STATE_ERROR, _git_error(error))
+                for entry in group
+            )
+    return sorted(rows, key=lambda row: row.slug)
+
+
+def _diff_folders(old: Path, new: Path) -> list[str]:
+    old_files, new_files = _files_of(old) if old.is_dir() else {}, _files_of(new)
+    changes = [f"A {name}" for name in sorted(new_files.keys() - old_files.keys())]
+    changes += [f"D {name}" for name in sorted(old_files.keys() - new_files.keys())]
+    changes += [
+        f"M {name}" for name in sorted(old_files.keys() & new_files.keys())
+        if old_files[name].read_bytes() != new_files[name].read_bytes()
+    ]
+    return changes
+
+
+def _front_matter_version(text: str) -> str | None:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != _FRONT_MATTER_DELIMITER:
+        return None
+    for line in lines[1:]:
+        if line.strip() == _FRONT_MATTER_DELIMITER:
+            break
+        match = re.match(r"^\s*version:\s*[\"']?([^\"'\s#]+)", line)
+        if match:
+            return match.group(1)
+    return None
+
+
+def _plugin_version(gitdir: Path, commit: str) -> str | None:
+    """The ``version`` of the repository's ``.claude-plugin/plugin.json`` at ``commit``, or None."""
+    try:
+        data = json.loads(_git("show", f"{commit}:{PLUGIN_MANIFEST_PATH}", cwd=gitdir).stdout)
+    except (subprocess.CalledProcessError, ValueError):
+        return None
+    version = data.get("version") if isinstance(data, dict) else None
+    return version if isinstance(version, str) and version.strip() else None
+
+
+def _new_version(entry: dict, commit: str, skill_md_text: str, gitdir: Path) -> tuple[str | None, str]:
+    """Pick the lock ``version`` for the new copy and say where it came from.
+
+    Order: a ``version:`` in the new ``SKILL.md`` front matter; the new short commit when the current version is the
+    current short commit; the upstream repository's ``.claude-plugin/plugin.json`` version. None keeps the old value.
+    """
+    source = entry["source"]
+    version = _front_matter_version(skill_md_text)
+    if version is not None:
+        return version, "SKILL.md"
+    if entry["version"] == source["ref"][:7]:
+        return commit[:7], "short commit"
+    version = _plugin_version(gitdir, commit)
+    if version is not None:
+        return version, PLUGIN_MANIFEST_PATH
+    return None, ""
+
+
+def update_skill(
+    root: Path, slug: str, rev: str | None = None, patches: Path = PATCHES_DIR,
+    dry_run: bool = False, use_patches: bool = True, force: bool = False,
+) -> UpdateResult:
+    """Replace ``root/slug`` with upstream at ``rev`` (default: upstream HEAD) plus ``patches/<slug>``, refresh the lock.
+
+    The version comes from `_new_version`. Nothing is written until the new copy exists and passes the front matter rule (unless ``force``), so a patch that
+    no longer applies leaves the folder and the lock untouched.
+    """
+    lock_path = root / LOCK_FILE_NAME
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    entry = next((item for item in lock["skills"] if item.get("slug") == slug), None)
+    if entry is None:
+        raise ValueError(f"no lock entry for {slug!r}")
+    source = entry["source"]
+    if source.get("type") != "github":
+        raise ValueError(f"{slug} is an own skill (source local): edit its folder directly")
+    if slug == HAGI_SLUG:
+        raise ValueError("hagi is copied from the CLI repository: use sync-hagi")
+    commit = _resolve_commit(source["repository"], rev or "HEAD")
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = _stage_upstream(entry, commit, Path(tmp))
+        notes = apply_local_patches(stage, patches / slug) if use_patches else []
+        skill_md = stage / SKILL_FILE_NAME
+        if not skill_md.is_file():
+            raise ValueError(f"{SKILL_FILE_NAME} is missing in upstream {source['path']} at {commit[:12]}")
+        text = skill_md.read_text(encoding="utf-8", errors="replace")
+        problems = front_matter_problems(text)
+        if problems and not force:
+            raise ValueError(
+                f"{SKILL_FILE_NAME} breaks the front matter rule: {'; '.join(problems)}. "
+                f"Fix it with a patch in patches/{slug}/, or rerun with --force and run capture-patches afterwards"
+            )
+        new_hash = content_hash(stage)
+        changes = _diff_folders(root / slug, stage)
+        version, origin = _new_version(entry, commit, text, Path(tmp) / "git")
+        if version is not None and version != entry["version"]:
+            notes.append(f"version {entry['version']} -> {version} (from {origin})")
+        elif version is None and commit != source["ref"]:
+            notes.append(f"version stays {entry['version']}: set it by hand if upstream versions this skill")
+        result = UpdateResult(slug, source["ref"], commit, entry["contentHash"], new_hash, changes, notes, not dry_run)
+        if dry_run:
+            return result
+        target = root / slug
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(stage, target)
+    entry["source"] = {**source, "ref": commit}
+    entry["contentHash"] = new_hash
+    if version is not None:
+        entry["version"] = version
+    lock_path.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return result
+
+
+def _collapse_excluded(excluded: set[str], upstream: set[str]) -> list[str]:
+    """List excluded files, folding a folder in when every upstream file under it is excluded."""
+    folded: set[str] = set()
+    for name in sorted(excluded):
+        top = name
+        parts = name.split("/")
+        for depth in range(1, len(parts)):
+            folder = "/".join(parts[:depth])
+            if all(other in excluded for other in upstream if other.startswith(folder + "/")):
+                top = folder + "/"
+                break
+        folded.add(top)
+    return sorted(folded)
+
+
+def capture_patches(root: Path, slug: str, patches: Path = PATCHES_DIR) -> str:
+    """Derive ``patches/<slug>/`` from the folder versus upstream at the locked ref and prove it replays to the lock hash.
+
+    Returns a one-line summary. Raises ``ValueError`` when the layout cannot reproduce the locked content.
+    """
+    entry = _github_entries(root).get(slug)
+    if entry is None:
+        raise ValueError(f"{slug} has no GitHub source")
+    folder = root / slug
+    local = _files_of(folder)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        stage = _stage_upstream(entry, entry["source"]["ref"], work)
+        upstream = _files_of(stage)
+        removed = set(upstream) - set(local)
+        added = set(local) - set(upstream)
+        edited = {name for name in set(upstream) & set(local) if upstream[name].read_bytes() != local[name].read_bytes()}
+        target = patches / slug
+
+        def build(as_diff: set[str], as_crlf: set[str]) -> Path:
+            """Write the layout into ``work/layout``: ``as_diff`` as diffs, ``as_crlf`` as conversions, other edits as overlay."""
+            layout = work / "layout"
+            shutil.rmtree(layout, ignore_errors=True)
+            layout.mkdir()
+            overlay = added | (edited - as_diff - as_crlf)
+            if as_crlf:
+                (layout / PATCH_CRLF_FILE).write_text("\n".join(sorted(as_crlf)) + "\n", encoding="utf-8")
+            if removed:
+                (layout / PATCH_EXCLUDE_FILE).write_text(
+                    "\n".join(_collapse_excluded(removed, set(upstream))) + "\n", encoding="utf-8"
+                )
+            if as_diff:
+                sides = work / "sides"
+                shutil.rmtree(sides, ignore_errors=True)
+                for name in sorted(as_diff):
+                    for side, files in (("a", upstream), ("b", local)):
+                        (sides / side / name).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(files[name], sides / side / name)
+                env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+                proc = subprocess.run(
+                    ["git", "-c", "core.autocrlf=false", "diff", "--no-index", "--no-prefix", "a", "b"],
+                    cwd=sides, env=env, capture_output=True, timeout=GIT_TIMEOUT_SECONDS,
+                )
+                if proc.returncode not in (0, 1):
+                    raise ValueError(f"git diff failed: {proc.stderr.decode(errors='replace').strip()}")
+                (layout / PATCH_DIFF_FILE).write_bytes(proc.stdout)
+            for name in sorted(overlay):
+                (layout / PATCH_OVERLAY_DIR / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(local[name], layout / PATCH_OVERLAY_DIR / name)
+            return layout
+
+        def replays(layout: Path) -> bool:
+            replay = work / "replay"
+            shutil.rmtree(replay, ignore_errors=True)
+            shutil.copytree(stage, replay)
+            try:
+                apply_local_patches(replay, layout)
+            except ValueError:
+                return False
+            return content_hash(replay) == entry["contentHash"]
+
+        if not (removed or added or edited):
+            if target.exists():
+                shutil.rmtree(target)
+            return f"{slug}: no local changes"
+        crlf_only = {
+            name for name in edited
+            if b"\r" not in upstream[name].read_bytes()
+            and local[name].read_bytes() == upstream[name].read_bytes().replace(b"\n", b"\r\n")
+        }
+        text_edits = {
+            name for name in edited - crlf_only
+            if b"\0" not in upstream[name].read_bytes() + local[name].read_bytes()
+        }
+        layout = build(text_edits, crlf_only)
+        if not replays(layout):
+            layout = build(set(), crlf_only)
+            if not replays(layout):
+                raise ValueError(f"{slug}: the folder does not match upstream at the locked ref plus its local changes")
+        if target.exists():
+            shutil.rmtree(target)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(layout, target)
+        kind = "with diff" if (target / PATCH_DIFF_FILE).is_file() else "no diff"
+    return f"{slug}: {len(removed)} left out, {len(edited)} edited, {len(added)} added ({kind})"
+
+
 def _add_root_option(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--content",
@@ -605,6 +1071,29 @@ def _add_root_option(parser: argparse.ArgumentParser) -> None:
         default=CONTENT_DIR,
         help="folder to check (default: content/ beside this script)",
     )
+
+
+def _add_patches_option(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--patches", type=Path, default=PATCHES_DIR, help="folder of per-skill patches (default: patches/)")
+
+
+def _run_check_upstream(root: Path, slugs: list[str], strict: bool, as_json: bool) -> int:
+    rows = check_upstream(root, slugs or None)
+    if as_json:
+        print(json.dumps([row.__dict__ for row in rows], indent=2, ensure_ascii=False))
+    else:
+        width = max((len(row.slug) for row in rows), default=4)
+        for row in rows:
+            latest = row.latest[:10] or "-"
+            detail = f"  {row.detail}" if row.detail else ""
+            print(f"{row.slug:<{width}}  {row.current[:10]}  {latest:<10}  {row.state}{detail}")
+        behind = [row.slug for row in rows if row.state == STATE_BEHIND]
+        print(f"{len(rows)} checked, {len(behind)} behind, {sum(row.state == STATE_ERROR for row in rows)} errors")
+        for slug in behind:
+            print(f"  python3 scripts/built_in_skills.py update {slug} --dry-run")
+    if any(row.state == STATE_ERROR for row in rows):
+        return 2
+    return 1 if strict and any(row.state in (STATE_BEHIND, STATE_REMOVED) for row in rows) else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -621,6 +1110,30 @@ def main(argv: list[str] | None = None) -> int:
     _add_root_option(sync_parser)
     sync_parser.add_argument("--cli", type=Path, required=True, help="path to the CLI repository (repos/cli)")
     sync_parser.add_argument("--ref", default="HEAD", help="CLI commit to copy from (default: HEAD)")
+    check_parser = commands.add_parser(
+        "check-upstream", help="list skills whose upstream path changed since the locked ref (writes nothing)"
+    )
+    _add_root_option(check_parser)
+    check_parser.add_argument("slugs", nargs="*", help="skills to check (default: every GitHub-sourced skill but hagi)")
+    check_parser.add_argument("--strict", action="store_true", help="exit 1 when any skill is behind")
+    check_parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    update_parser = commands.add_parser(
+        "update", help="replace a skill with upstream plus its patches/<slug>/ changes and refresh its lock entry"
+    )
+    _add_root_option(update_parser)
+    _add_patches_option(update_parser)
+    update_parser.add_argument("slug")
+    update_parser.add_argument("--ref", help="upstream commit, branch or tag (default: upstream HEAD)")
+    update_parser.add_argument("--dry-run", action="store_true", help="show what would change and write nothing")
+    update_parser.add_argument("--no-patches", action="store_true", help="copy upstream as is, without patches/<slug>/")
+    update_parser.add_argument("--force", action="store_true", help="write even when SKILL.md breaks the front matter rule")
+    capture_parser = commands.add_parser(
+        "capture-patches", help="write patches/<slug>/ from the folder versus upstream at the locked ref"
+    )
+    _add_root_option(capture_parser)
+    _add_patches_option(capture_parser)
+    capture_parser.add_argument("slugs", nargs="*")
+    capture_parser.add_argument("--all", action="store_true", help="every GitHub-sourced skill but hagi")
     args = parser.parse_args(argv)
 
     root: Path = args.content
@@ -646,6 +1159,33 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(f"hagi synced from {HAGI_CLI_REPOSITORY} {commit[:12]}")
         # fall through to verify, so a sync never leaves the folder in a state the release build would refuse
+
+    try:
+        if args.command == "check-upstream":
+            return _run_check_upstream(root, args.slugs, args.strict, args.json)
+        if args.command == "capture-patches":
+            slugs = sorted(s for s in _github_entries(root) if s != HAGI_SLUG) if args.all else args.slugs
+            if not slugs:
+                print("name at least one skill, or pass --all", file=sys.stderr)
+                return 2
+            for slug in slugs:
+                print(capture_patches(root, slug, args.patches))
+            return 0
+        if args.command == "update":
+            result = update_skill(root, args.slug, args.ref, args.patches, args.dry_run, not args.no_patches, args.force)
+            same = result.new_hash == result.old_hash
+            print(f"{result.slug}: {result.old_ref[:12]} -> {result.new_ref[:12]}, content {'unchanged' if same else 'changes'}")
+            for change in result.changes:
+                print(f"  {change}")
+            for note in result.notes:
+                print(f"  note: {note}")
+            if args.dry_run:
+                print(f"dry run: nothing written (new hash {result.new_hash})")
+                return 0
+            print("lock entry refreshed; review THIRD-PARTY-NOTICES.md if upstream changed its license; nothing is committed")
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError, OSError) as error:
+        print(f"{args.command} failed: {_git_error(error)}", file=sys.stderr)
+        return 2
 
     findings = verify(root)
     if findings:

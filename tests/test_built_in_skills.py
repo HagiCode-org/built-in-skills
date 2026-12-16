@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -671,6 +672,214 @@ class ImpeccablePreviewTests(unittest.TestCase):
             self.assertNotIn("four assessed bars", text, f"{command}.md still draws four bars per direction")
 
 
+class UpstreamTests(unittest.TestCase):
+    """check-upstream, update and capture-patches against local git repositories (no network)."""
+
+    SKILL_V1 = "---\nname: demo\ndescription: Demo skill.\nmetadata:\n  version: 1.0.0\n---\nUse the helper skill.\nline two\n"
+    SKILL_V2 = "---\nname: demo\ndescription: Demo skill.\nmetadata:\n  version: 1.1.0\n---\nUse the helper skill.\nline two\nline three\n"
+
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.upstream = self.tmp / "remotes" / "acme" / "skills.git"
+        self.upstream.mkdir(parents=True)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "t@example.com")
+        self.git("config", "user.name", "t")
+        self.v1 = self.commit({"skills/demo/SKILL.md": self.SKILL_V1, "skills/demo/CREATION-LOG.md": "log\n", "README.md": "r1\n"})
+        patch_env = {bis.GIT_BASE_ENV: (self.tmp / "remotes").as_uri() + "/"}
+        previous = os.environ.get(bis.GIT_BASE_ENV)
+        os.environ.update(patch_env)
+        self.addCleanup(lambda: os.environ.__setitem__(bis.GIT_BASE_ENV, previous) if previous else os.environ.pop(bis.GIT_BASE_ENV, None))
+        self.root = self.tmp / "content"
+        self.patches = self.tmp / "patches"
+        self.root.mkdir()
+        # The local copy: upstream v1 minus CREATION-LOG.md, one edited line, one added file.
+        folder = self.root / "demo"
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(self.SKILL_V1.replace("the helper skill", "helper"), encoding="utf-8")
+        (folder / "LICENSE-NOTICE.md").write_text("license\n", encoding="utf-8")
+        write_lock(self.root, {"schemaVersion": 1, "skills": [{
+            "slug": "demo", "version": "1.0.0",
+            "source": {"type": "github", "repository": "acme/skills", "ref": self.v1, "path": "skills/demo"},
+            "contentHash": bis.content_hash(folder),
+        }]})
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", *args], cwd=self.upstream, check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, files: dict[str, str | None]) -> str:
+        for name, text in files.items():
+            path = self.upstream / name
+            if text is None:
+                path.unlink()
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "c")
+        return self.git("rev-parse", "HEAD")
+
+    def capture(self) -> str:
+        return bis.capture_patches(self.root, "demo", self.patches)
+
+    def test_check_upstream_ignores_commits_outside_the_skill_path(self) -> None:
+        self.commit({"README.md": "r2\n"})
+        [row] = bis.check_upstream(self.root)
+        self.assertEqual((row.state, row.slug), (bis.STATE_UP_TO_DATE, "demo"))
+
+    def test_check_upstream_reports_a_changed_skill_path(self) -> None:
+        latest = self.commit({"skills/demo/SKILL.md": self.SKILL_V2})
+        [row] = bis.check_upstream(self.root)
+        self.assertEqual((row.state, row.latest), (bis.STATE_BEHIND, latest))
+
+    def test_check_upstream_reports_a_removed_path(self) -> None:
+        self.commit({"skills/demo/SKILL.md": None, "skills/demo/CREATION-LOG.md": None})
+        [row] = bis.check_upstream(self.root)
+        self.assertEqual(row.state, bis.STATE_REMOVED)
+
+    def test_check_upstream_reports_an_unreachable_repository_as_an_error(self) -> None:
+        lock = read_lock(self.root)
+        lock["skills"][0]["source"]["repository"] = "acme/missing"
+        write_lock(self.root, lock)
+        [row] = bis.check_upstream(self.root)
+        self.assertEqual(row.state, bis.STATE_ERROR)
+
+    def test_check_upstream_skips_hagi_unless_it_is_named(self) -> None:
+        lock = read_lock(self.root)
+        lock["skills"][0]["slug"] = "hagi"
+        write_lock(self.root, lock)
+        self.assertEqual(bis.check_upstream(self.root), [])
+        self.assertEqual([row.slug for row in bis.check_upstream(self.root, ["hagi"])], ["hagi"])
+
+    def test_capture_writes_the_layout_and_replays_to_the_locked_hash(self) -> None:
+        self.capture()
+        target = self.patches / "demo"
+        self.assertEqual((target / bis.PATCH_EXCLUDE_FILE).read_text(encoding="utf-8"), "CREATION-LOG.md\n")
+        self.assertIn("-Use the helper skill.", (target / bis.PATCH_DIFF_FILE).read_text(encoding="utf-8"))
+        self.assertEqual((target / bis.PATCH_OVERLAY_DIR / "LICENSE-NOTICE.md").read_text(encoding="utf-8"), "license\n")
+        result = bis.update_skill(self.root, "demo", self.v1, self.patches, dry_run=True)
+        self.assertEqual(result.new_hash, result.old_hash)
+        self.assertEqual(result.changes, [])
+
+    def test_capture_of_an_unchanged_copy_leaves_no_patch_folder(self) -> None:
+        shutil.rmtree(self.root / "demo")
+        shutil.copytree(self.upstream / "skills" / "demo", self.root / "demo")
+        lock = read_lock(self.root)
+        lock["skills"][0]["contentHash"] = bis.content_hash(self.root / "demo")
+        write_lock(self.root, lock)
+        self.assertIn("no local changes", self.capture())
+        self.assertFalse((self.patches / "demo").exists())
+
+    def test_capture_falls_back_to_overlay_when_a_diff_cannot_replay(self) -> None:
+        (self.root / "demo" / "SKILL.md").write_bytes(self.SKILL_V1.replace("\n", "\r\n").encode())
+        lock = read_lock(self.root)
+        lock["skills"][0]["contentHash"] = bis.content_hash(self.root / "demo")
+        write_lock(self.root, lock)
+        self.capture()
+        result = bis.update_skill(self.root, "demo", self.v1, self.patches, dry_run=True)
+        self.assertEqual(result.new_hash, result.old_hash)
+
+    def test_update_replays_the_patches_on_a_newer_upstream(self) -> None:
+        self.capture()
+        latest = self.commit({"skills/demo/SKILL.md": self.SKILL_V2, "skills/demo/extra.md": "new\n"})
+        result = bis.update_skill(self.root, "demo", None, self.patches)
+        self.assertEqual(result.new_ref, latest)
+        folder = self.root / "demo"
+        self.assertFalse((folder / "CREATION-LOG.md").exists())
+        self.assertTrue((folder / "extra.md").is_file())
+        self.assertTrue((folder / "LICENSE-NOTICE.md").is_file())
+        text = (folder / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Use helper.", text)
+        self.assertIn("line three", text)
+        entry = read_lock(self.root)["skills"][0]
+        self.assertEqual((entry["source"]["ref"], entry["version"], entry["contentHash"]), (latest, "1.1.0", bis.content_hash(folder)))
+        self.assertEqual([f for f in bis.verify(self.root) if f.slug == "demo"], [])
+
+    def test_update_takes_the_version_from_the_repository_plugin_manifest(self) -> None:
+        lock = read_lock(self.root)
+        lock["skills"][0]["version"] = "5.3.3"
+        write_lock(self.root, lock)
+        self.capture()
+        self.commit({
+            "skills/demo/SKILL.md": self.SKILL_V2.replace("version: 1.1.0", "x: y"),
+            ".claude-plugin/plugin.json": '{"version": "5.4.0"}\n',
+        })
+        result = bis.update_skill(self.root, "demo", None, self.patches)
+        self.assertIn("version 5.3.3 -> 5.4.0 (from .claude-plugin/plugin.json)", result.notes)
+        self.assertEqual(read_lock(self.root)["skills"][0]["version"], "5.4.0")
+
+    def test_update_moves_a_commit_versioned_skill_to_the_new_short_commit(self) -> None:
+        lock = read_lock(self.root)
+        lock["skills"][0]["version"] = self.v1[:7]
+        write_lock(self.root, lock)
+        self.capture()
+        latest = self.commit({"skills/demo/SKILL.md": self.SKILL_V2.replace("version: 1.1.0", "x: y"), ".claude-plugin/plugin.json": '{"version": "9.9.9"}\n'})
+        bis.update_skill(self.root, "demo", None, self.patches)
+        self.assertEqual(read_lock(self.root)["skills"][0]["version"], latest[:7])
+
+    def test_capture_records_a_crlf_conversion_and_update_replays_it(self) -> None:
+        self.commit({"skills/demo/run.cmd": "@echo off\necho one\n"})
+        v2 = self.git("rev-parse", "HEAD")
+        folder = self.root / "demo"
+        (folder / "run.cmd").write_bytes(b"@echo off\r\necho one\r\n")
+        lock = read_lock(self.root)
+        lock["skills"][0]["source"]["ref"] = v2
+        lock["skills"][0]["contentHash"] = bis.content_hash(folder)
+        write_lock(self.root, lock)
+        self.capture()
+        target = self.patches / "demo"
+        self.assertEqual((target / bis.PATCH_CRLF_FILE).read_text(encoding="utf-8"), "run.cmd\n")
+        self.assertFalse((target / bis.PATCH_OVERLAY_DIR / "run.cmd").exists())
+        self.commit({"skills/demo/run.cmd": "@echo off\necho two\n"})
+        bis.update_skill(self.root, "demo", None, self.patches)
+        self.assertEqual((folder / "run.cmd").read_bytes(), b"@echo off\r\necho two\r\n")
+
+    def test_update_dry_run_writes_nothing(self) -> None:
+        self.capture()
+        self.commit({"skills/demo/SKILL.md": self.SKILL_V2})
+        before = snapshot(self.root)
+        result = bis.update_skill(self.root, "demo", None, self.patches, dry_run=True)
+        self.assertNotEqual(result.new_hash, result.old_hash)
+        self.assertEqual(result.changes, ["M SKILL.md"])
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_update_that_cannot_apply_its_patch_changes_nothing(self) -> None:
+        self.capture()
+        self.commit({"skills/demo/SKILL.md": self.SKILL_V2.replace("Use the helper skill.", "Rewritten line.")})
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, "no longer applies"):
+            bis.update_skill(self.root, "demo", None, self.patches)
+        self.assertEqual(snapshot(self.root), before)
+
+    def test_update_refuses_a_skill_that_breaks_the_front_matter_rule(self) -> None:
+        self.commit({"skills/demo/SKILL.md": "---\nname: demo\n---\nbody\n"})
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, "front matter"):
+            bis.update_skill(self.root, "demo", None, self.patches, use_patches=False)
+        self.assertEqual(snapshot(self.root), before)
+        bis.update_skill(self.root, "demo", None, self.patches, use_patches=False, force=True)
+
+    def test_update_refuses_own_skills_and_hagi(self) -> None:
+        lock = read_lock(self.root)
+        lock["skills"][0]["source"] = {"type": "local", "path": "content/demo"}
+        write_lock(self.root, lock)
+        with self.assertRaisesRegex(ValueError, "own skill"):
+            bis.update_skill(self.root, "demo", None, self.patches)
+        lock["skills"][0]["slug"] = "hagi"
+        lock["skills"][0]["source"] = {"type": "github", "repository": "acme/skills", "ref": self.v1, "path": "skills/demo"}
+        write_lock(self.root, lock)
+        with self.assertRaisesRegex(ValueError, "sync-hagi"):
+            bis.update_skill(self.root, "hagi", None, self.patches)
+
+    def test_patches_cannot_reach_outside_the_skill_folder(self) -> None:
+        target = self.patches / "demo"
+        target.mkdir(parents=True)
+        (target / bis.PATCH_EXCLUDE_FILE).write_text("../../escape\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "outside"):
+            bis.update_skill(self.root, "demo", self.v1, self.patches, dry_run=True)
+
+
 class RealContentTests(unittest.TestCase):
     def test_real_content_verifies(self) -> None:
         content = REPO / "content"
@@ -680,10 +889,7 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "automation", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
-        hagicode = json.loads((content / bis.KITS_DIR_NAME / "hagicode" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
-        self.assertEqual(hagicode["id"], "hagicode")
-        self.assertEqual(hagicode["skills"], ["hagi", "monospecs", "repo-workflow", "create-private-repo-into-monospec"])
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
         core = json.loads((content / bis.KITS_DIR_NAME / "engineering-core" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(core["id"], "engineering-core")
         self.assertEqual(
