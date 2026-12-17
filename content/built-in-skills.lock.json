@@ -181,7 +181,7 @@
         "type": "local",
         "path": "content/create-private-repo-into-monospec"
       },
-      "contentHash": "sha256:f42507fc41a7cebd4e5a8490256e8b95a596436860b5b96ce683ee2f9b2bf10e"
+      "contentHash": "sha256:b489e1848b578fb3632009e36e853dbec7d10876d7685753036ab76af3db603a"
     },
     {
       "slug": "cro",
@@ -806,7 +806,7 @@
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:6461a04549bd3daa96f92d9aa64d6afef01d9e7fd3f176750c59286c98cc22db"
+      "contentHash": "sha256:ffa5c53e4f7c42684e1dedf926d2d6dec282e8e409afd9879ea99ff0401d7abe"
     },
     {
       "slug": "node-tooling",
@@ -1067,7 +1067,7 @@
         "type": "local",
         "path": "content/repo-workflow"
       },
-      "contentHash": "sha256:da102e87a370c95c921de717222dc2f751d7ebfbc9aff397c2cf4c462d9d82db"
+      "contentHash": "sha256:93818e3233d2bcedcb3b1dc7e5fe687eae1876a33365e538430ea7e5ab566969"
     },
     {
       "slug": "requesting-code-review",

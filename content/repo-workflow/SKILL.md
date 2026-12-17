@@ -25,7 +25,7 @@ The label is one string and is read-only for you. Setting or changing it is an e
 
 ## Terms
 
-- **local hub**: the user's own Git server (a home server, a NAS, a self-hosted Git service). It is the working remote and relays to the public host.
+- **local hub**: the user's own Git server (a self-hosted Git server). It is the working remote and relays to the public host.
 - **public host**: the shared service where the project is also published (GitHub, GitLab and the like).
 - **upstream**: somebody else's repository that a fork follows.
 - **default branch**: the branch the repository publishes from. Read it from the repository, do not assume `main`.

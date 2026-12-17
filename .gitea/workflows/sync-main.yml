@@ -1,4 +1,4 @@
-# Keeps GitHub's `main` following this repository's `main` on the NAS, and nothing else.
+# Keeps GitHub's `main` following this repository's `main` on the local Git hub, and nothing else.
 # Fast-forward only, never --force or --mirror: GitHub-only branches (gh-pages), tags and
 # releases are left alone, and a diverged GitHub main fails the run instead of being overwritten.
 # Needs the secret GH_SYNC_TOKEN (user or organization level) and a runner with label ubuntu-latest.
@@ -25,10 +25,11 @@ jobs:
           GH_SYNC_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
           NAS_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          SERVER_URL: ${{ github.server_url }}
         run: |
           set -eu
-          nas="${GITEA_INSTANCE_URL:-http://192.168.50.148:30500}"
-          nas_url="http://x-access-token:${NAS_TOKEN}@${nas#http://}/${REPO}.git"
+          nas="${GITEA_INSTANCE_URL:-$SERVER_URL}"
+          nas_url="${nas%%://*}://x-access-token:${NAS_TOKEN}@${nas#*://}/${REPO}.git"
           gh_url="https://x-access-token:${GH_SYNC_TOKEN}@github.com/${REPO}.git"
           work=$(mktemp -d); cd "$work"; git init -q --bare
           for i in 1 2 3 4; do
