@@ -22,7 +22,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
 | `marketing` | `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling` (upstream `marketingskills`) |
 | `research` | `deep-research`, `source-citation`, `fact-check`, `summarize-report` (own), `competitors` (upstream `marketingskills`) |
-| `product-management` | `prd-writing`, `user-stories`, `roadmap-prioritization`, `release-notes` (own) |
+| `product-management` | `prd-writing`, `user-stories`, `roadmap-prioritization`, `release-notes` (own), `define-hypothesis`, `define-opportunity-tree`, `discover-interview-synthesis`, `discover-journey-map` (upstream `product-on-purpose/pm-skills`) |
 | `documents` | `docx`, `pdf`, `technical-writing`, `markdown-to-docx` (own) |
 | `spreadsheet` | `xlsx`, `csv-data-cleaning`, `data-analysis-pandas`, `charts-dataviz`, `formula-recipes` (own) |
 | `presentation` | `pptx`, `slide-storytelling` (own), `theme-factory`, `epic-infographics`, `visualise` |
@@ -42,7 +42,8 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `automation` | `agent-browser`, `webapp-testing`, `e2e-playwright`, `shell-scripting`, `powershell-safe-invocation`, `github-actions` |
 | `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`) |
 | `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own) |
-| `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own) |
+| `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own), `tool-design`, `evaluation`, `multi-agent-patterns`, `harness-engineering`, `instruction-surface-security` (upstream `muratcankoylan/Agent-Skills-for-Context-Engineering`) |
+| `backend-design` | `api-and-interface-design`, `performance-optimization`, `observability-and-instrumentation`, `deprecation-and-migration` (upstream `addyosmani/agent-skills`), `architecture-patterns` (upstream `wshobson/agents`) |
 
 ## Not included, and why
 

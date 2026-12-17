@@ -6,6 +6,11 @@
   "skills": [
     "skill-creator",
     "mcp-builder",
-    "prompt-engineering"
+    "prompt-engineering",
+    "tool-design",
+    "evaluation",
+    "multi-agent-patterns",
+    "harness-engineering",
+    "instruction-surface-security"
   ]
 }

@@ -113,6 +113,10 @@
     "writer": {
       "subject": "a quill pen over a sheet with a few text lines and a small heart, for writing and editing",
       "accent": "#f472b6"
+    },
+    "backend-design": {
+      "subject": "a stack of server layers with an API plug and a pulse line, for backend design",
+      "accent": "#2dd4bf"
     }
   }
 }

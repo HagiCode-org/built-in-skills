@@ -633,6 +633,62 @@
     "xlsx": {
       "subject": "a spreadsheet grid with a highlighted cell and a total bar, for spreadsheets",
       "accent": "#34d399"
+    },
+    "define-hypothesis": {
+      "subject": "a flask beside a target with a checkmark, for testable hypotheses",
+      "accent": "#a78bfa"
+    },
+    "define-opportunity-tree": {
+      "subject": "a branching tree diagram with a goal at the top and leaf nodes below, for opportunity mapping",
+      "accent": "#a78bfa"
+    },
+    "discover-interview-synthesis": {
+      "subject": "two speech bubbles feeding a funnel that outputs a lightbulb, for interview synthesis",
+      "accent": "#a78bfa"
+    },
+    "discover-journey-map": {
+      "subject": "a winding path with three waypoint pins and a small emotion curve, for user journeys",
+      "accent": "#a78bfa"
+    },
+    "tool-design": {
+      "subject": "a wrench beside a labelled tool card with a schema bracket, for designing agent tools",
+      "accent": "#22d3ee"
+    },
+    "evaluation": {
+      "subject": "a clipboard with a checklist and a gauge dial, for evaluating agents",
+      "accent": "#22d3ee"
+    },
+    "multi-agent-patterns": {
+      "subject": "three small nodes connected to a central node, for multi-agent coordination",
+      "accent": "#22d3ee"
+    },
+    "harness-engineering": {
+      "subject": "a harness frame holding a robot head with a loop arrow, for agent harnesses",
+      "accent": "#22d3ee"
+    },
+    "instruction-surface-security": {
+      "subject": "a shield over a document with a warning mark, for instruction security",
+      "accent": "#22d3ee"
+    },
+    "api-and-interface-design": {
+      "subject": "two blocks joined by a plug and socket with curly braces, for API contracts",
+      "accent": "#2dd4bf"
+    },
+    "architecture-patterns": {
+      "subject": "layered concentric rings around a core block, for architecture patterns",
+      "accent": "#2dd4bf"
+    },
+    "performance-optimization": {
+      "subject": "a speedometer dial with an upward arrow, for performance",
+      "accent": "#2dd4bf"
+    },
+    "observability-and-instrumentation": {
+      "subject": "a magnifying glass over a line chart with a pulse, for observability",
+      "accent": "#2dd4bf"
+    },
+    "deprecation-and-migration": {
+      "subject": "a box with an arrow moving from an old block to a new block, for migration and deprecation",
+      "accent": "#2dd4bf"
     }
   }
 }

@@ -22,6 +22,17 @@
       "contentHash": "sha256:eff7253d5e2df4d7f6ef00532b0283a73a1d9da4119bca1d1e267f030af46d44"
     },
     {
+      "slug": "api-and-interface-design",
+      "version": "57d90c8",
+      "source": {
+        "type": "github",
+        "repository": "addyosmani/agent-skills",
+        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "path": "skills/api-and-interface-design"
+      },
+      "contentHash": "sha256:951420bd9902d0cb78ad7902dbb2be0972ea992f719895f989d9a8a4d4320313"
+    },
+    {
       "slug": "apple-hig",
       "version": "0.1.0",
       "source": {
@@ -29,6 +40,17 @@
         "path": "content/apple-hig"
       },
       "contentHash": "sha256:a0c35163ee5424582bdbc4d496f34ee4236e2767b7241a785ec106c3491f9471"
+    },
+    {
+      "slug": "architecture-patterns",
+      "version": "ec7a90c",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+        "path": "plugins/backend-development/skills/architecture-patterns"
+      },
+      "contentHash": "sha256:51716f68d4a042b878ae4300eddd295f5ca5f6a63e269c56c58de0d432ea2194"
     },
     {
       "slug": "aspnet-core",
@@ -255,6 +277,28 @@
       "contentHash": "sha256:be471690f5d07352cfec15ee04cf61f93b2a1eee11cb8a6d69d6419fd72228c0"
     },
     {
+      "slug": "define-hypothesis",
+      "version": "2.1.0",
+      "source": {
+        "type": "github",
+        "repository": "product-on-purpose/pm-skills",
+        "ref": "3c3f17a1ca290f05b6aca5c7be0012711756be14",
+        "path": "skills/define-hypothesis"
+      },
+      "contentHash": "sha256:97bf547efdae8259efb07979e491dad53412b53ca75fee6d71a2e50374e099f6"
+    },
+    {
+      "slug": "define-opportunity-tree",
+      "version": "2.2.0",
+      "source": {
+        "type": "github",
+        "repository": "product-on-purpose/pm-skills",
+        "ref": "3c3f17a1ca290f05b6aca5c7be0012711756be14",
+        "path": "skills/define-opportunity-tree"
+      },
+      "contentHash": "sha256:32b2971672fa1f1c1524c7db8eb2a2e14a2daacefe9a43b1b4b325ad442907b0"
+    },
+    {
       "slug": "dependency-audit",
       "version": "0.1.0",
       "source": {
@@ -264,6 +308,17 @@
       "contentHash": "sha256:89420577ddf34d7c6c5a53cde2bc7fddf88e011fa575803cabe7b0645b88980b"
     },
     {
+      "slug": "deprecation-and-migration",
+      "version": "57d90c8",
+      "source": {
+        "type": "github",
+        "repository": "addyosmani/agent-skills",
+        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "path": "skills/deprecation-and-migration"
+      },
+      "contentHash": "sha256:476ce791a60e8026255c630912b8ee51853bd1529b8cf1a4400f6d00d7491ac2"
+    },
+    {
       "slug": "design-md-authoring",
       "version": "0.1.0",
       "source": {
@@ -271,6 +326,28 @@
         "path": "content/design-md-authoring"
       },
       "contentHash": "sha256:0198862c9d6093e60982c7f51b5d319e9b1d98ff74aacc4e326a45f8e3631842"
+    },
+    {
+      "slug": "discover-interview-synthesis",
+      "version": "2.3.0",
+      "source": {
+        "type": "github",
+        "repository": "product-on-purpose/pm-skills",
+        "ref": "3c3f17a1ca290f05b6aca5c7be0012711756be14",
+        "path": "skills/discover-interview-synthesis"
+      },
+      "contentHash": "sha256:62059a280d54d6b4339e6bb553669642b88c50a5f07e331d400843e0a73c2b05"
+    },
+    {
+      "slug": "discover-journey-map",
+      "version": "1.3.0",
+      "source": {
+        "type": "github",
+        "repository": "product-on-purpose/pm-skills",
+        "ref": "3c3f17a1ca290f05b6aca5c7be0012711756be14",
+        "path": "skills/discover-journey-map"
+      },
+      "contentHash": "sha256:55fccaa0e7b1935800b7e800142e3470308707bd25585fbd260e8229406962b9"
     },
     {
       "slug": "doc-translation",
@@ -376,6 +453,17 @@
         "path": "skills/epic-infographics"
       },
       "contentHash": "sha256:2dc203a9f89af8054cd5e2c8ed376906e1665503a771de7d34ac447db3589f91"
+    },
+    {
+      "slug": "evaluation",
+      "version": "9f062ca",
+      "source": {
+        "type": "github",
+        "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "path": "skills/evaluation"
+      },
+      "contentHash": "sha256:4cc389dd133d0a0477c61007baa13e4e721374f52e744d39471ce5fe0c794846"
     },
     {
       "slug": "expo-workflow",
@@ -597,6 +685,17 @@
       "contentHash": "sha256:eca7114b6c74424258a1f726fe6a36780e0434d07304b0e71416f22352b5c8a7"
     },
     {
+      "slug": "harness-engineering",
+      "version": "9f062ca",
+      "source": {
+        "type": "github",
+        "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "path": "skills/harness-engineering"
+      },
+      "contentHash": "sha256:2bbc0805fb48be9cc3ca812742bf2a0fef590b6902dd17f4583643b6fe4d2e2e"
+    },
+    {
       "slug": "humanizer",
       "version": "5.0.0",
       "source": {
@@ -626,6 +725,17 @@
         "path": ".agents/skills/impeccable"
       },
       "contentHash": "sha256:3daf4ed6ecd2c87b00a3e46cf0a366aaa8d25af5b4299fcf49bb3580c5b31e99"
+    },
+    {
+      "slug": "instruction-surface-security",
+      "version": "9f062ca",
+      "source": {
+        "type": "github",
+        "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "path": "skills/instruction-surface-security"
+      },
+      "contentHash": "sha256:1f09dfa148b6be638974781616e1581ff1bdd0a5d55844f4f7f47a074907290f"
     },
     {
       "slug": "internal-comms",
@@ -809,6 +919,17 @@
       "contentHash": "sha256:ffa5c53e4f7c42684e1dedf926d2d6dec282e8e409afd9879ea99ff0401d7abe"
     },
     {
+      "slug": "multi-agent-patterns",
+      "version": "9f062ca",
+      "source": {
+        "type": "github",
+        "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "path": "skills/multi-agent-patterns"
+      },
+      "contentHash": "sha256:ad9420cbff0de03d0455ac24e4a05ed2b441640bdabc231bc1d61db89ae8582c"
+    },
+    {
       "slug": "node-tooling",
       "version": "0.1.0",
       "source": {
@@ -847,6 +968,17 @@
       "contentHash": "sha256:3120ba461e436082399e7464e55f642bed9868412c192e1b789f543224449c17"
     },
     {
+      "slug": "observability-and-instrumentation",
+      "version": "57d90c8",
+      "source": {
+        "type": "github",
+        "repository": "addyosmani/agent-skills",
+        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "path": "skills/observability-and-instrumentation"
+      },
+      "contentHash": "sha256:5f0e6b8caba604e63b42f82f4fd64a91cb86c93f52bc4d76ac5934c669dbbce5"
+    },
+    {
       "slug": "optimizing-ef-core-queries",
       "version": "bac6636",
       "source": {
@@ -874,6 +1006,17 @@
         "path": "content/pdf"
       },
       "contentHash": "sha256:af23fd40eb15bf7af73426b4fc2d45c364c0298cc74b2f56cdf3034dbbe6edd5"
+    },
+    {
+      "slug": "performance-optimization",
+      "version": "57d90c8",
+      "source": {
+        "type": "github",
+        "repository": "addyosmani/agent-skills",
+        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "path": "skills/performance-optimization"
+      },
+      "contentHash": "sha256:89d515d44543572e8fd9e78b7ff72ea80e3d8d9026e957370bc690e84487e9c3"
     },
     {
       "slug": "playtest-feedback",
@@ -1307,6 +1450,17 @@
         "path": "content/threat-modeling"
       },
       "contentHash": "sha256:66520fd9e3fa1def1229083f8074edd673c1887504a8c45146dbf9462e2504cc"
+    },
+    {
+      "slug": "tool-design",
+      "version": "9f062ca",
+      "source": {
+        "type": "github",
+        "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "path": "skills/tool-design"
+      },
+      "contentHash": "sha256:a8872fdff75b9618d47b2b76796f4bed591b27be0f327a7346274e4f0fd80c52"
     },
     {
       "slug": "ts-strict-config",
