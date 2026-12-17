@@ -1475,11 +1475,11 @@
     },
     {
       "slug": "visualise",
-      "version": "6018846",
+      "version": "6ffdc61",
       "source": {
         "type": "github",
         "repository": "HagiCode-org/skills-visualise",
-        "ref": "6018846517d18a13bca224f69f713d939ff4b349",
+        "ref": "6ffdc613582f0c2829594c3e56132db14bc92071",
         "path": "."
       },
       "contentHash": "sha256:fd28a9d5b748dcc1e112fe31cc96ef668d9aec711dcd043fc44d303dc90cf143"
