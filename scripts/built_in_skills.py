@@ -1,8 +1,11 @@
 """Maintenance tool for the built-in skills in ``content/``: verify the folder against its lock file, or print a hash.
 
-Standard library only, so it runs with any Python 3 interpreter and without the Build Tools repository::
+The tool itself is standard library only. ``verify`` and ``audit`` also run the release package audit of the Build
+Tools repository (``repos/hagibuild``, see "Release package audit" below), which needs that checkout beside this one
+and an interpreter that has PyYAML. Every other command needs neither::
 
     python scripts/built_in_skills.py verify
+    python scripts/built_in_skills.py audit
     python scripts/built_in_skills.py hash <slug>
     python scripts/built_in_skills.py sync-hagi --cli <path to repos/cli> [--ref <commit>]
     python scripts/built_in_skills.py check-upstream [<slug> ...] [--strict] [--json]
@@ -27,6 +30,15 @@ scalar must not contain ``: `` or `` #``, a quoted scalar must close and use leg
 close, and a key must not repeat. It is a line-based check. ``invalid-front-matter`` names the slug and each
 missing, empty or invalid item.
 
+Release package audit: the release build refuses a package that holds a credential, a secret file or runtime state
+(``repos/hagibuild/pybuild/package_audit.py``). ``verify`` and ``audit`` call that same library on the files that
+would ship (``pybuild.built_in_skills.audit_bundle``), so a skill the build would refuse is refused here first, with the
+same rule id (for example ``content.credential-key``) and the same reviewed exceptions
+(``repos/hagibuild/deployment/package-audit-allowlist.yml``). The rules are not copied into this repository. The Build
+Tools checkout is ``../hagibuild`` unless ``--hagibuild`` or the ``HAGIBUILD_DIR`` environment variable names another.
+``update`` and ``sync-hagi`` run the same audit on the staged copy before they write anything, so a credential in upstream
+never reaches ``content/`` or the lock (``--force`` does not skip it).
+
 The release build (``repos/hagibuild/pybuild/built_in_skills.py``) implements the same rules and checks.
 ``tests/test_built_in_skills.py`` pins the hash rule to a literal value and runs one shared fixture of front
 matter texts, so the two cannot drift apart silently.
@@ -49,6 +61,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CONTENT_DIR = Path(__file__).resolve().parent.parent / "content"
+HAGIBUILD_ENV = "HAGIBUILD_DIR"
+DEFAULT_HAGIBUILD_DIR = Path(__file__).resolve().parent.parent.parent / "hagibuild"
 LOCK_FILE_NAME = "built-in-skills.lock.json"
 SKILL_FILE_NAME = "SKILL.md"
 # Dot-prefixed bundle-level entries that hold per-CLI files. They are not skills, so they are checked by
@@ -549,18 +563,76 @@ def verify(root: Path = CONTENT_DIR) -> list[Finding]:
     return findings
 
 
+class BuildToolsUnavailable(ValueError):
+    """The Build Tools library that holds the release package audit cannot be loaded."""
+
+
+def _load_build_tools(hagibuild: Path | None) -> object:
+    """Import ``pybuild.built_in_skills`` from the Build Tools checkout. Raises ``BuildToolsUnavailable``."""
+    folder = Path(hagibuild or os.environ.get(HAGIBUILD_ENV) or DEFAULT_HAGIBUILD_DIR).resolve()
+    if not (folder / "pybuild" / "built_in_skills.py").is_file():
+        raise BuildToolsUnavailable(
+            f"Build Tools checkout not found at {folder}; clone repos/hagibuild beside this repository "
+            f"or pass --hagibuild / set {HAGIBUILD_ENV}"
+        )
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
+    try:
+        import pybuild.built_in_skills as library  # type: ignore[import-not-found]
+    except ImportError as error:
+        raise BuildToolsUnavailable(f"cannot import the Build Tools library from {folder}: {error} (PyYAML is required)") from error
+    if Path(library.__file__).resolve().parent.parent != folder:
+        raise BuildToolsUnavailable(f"another pybuild package is already loaded from {Path(library.__file__).resolve().parent.parent}")
+    return library
+
+
+def audit_findings(root: Path = CONTENT_DIR, hagibuild: Path | None = None) -> list[Finding]:
+    """Return every release package audit finding of the files under ``root`` that would ship. Writes nothing.
+
+    ``slug`` is the entry name as it appears inside a package and ``kind`` the audit rule id. Raises
+    ``BuildToolsUnavailable`` when the Build Tools library cannot be loaded."""
+    library = _load_build_tools(hagibuild)
+    try:
+        result = library.audit_bundle(root)
+    except library.package_audit.PackageAuditError as error:
+        raise BuildToolsUnavailable(str(error)) from error
+    return [Finding(item.entry, item.rule, "release package audit") for item in result.findings]
+
+
+def require_clean_skill_folder(folder: Path, slug: str, hagibuild: Path | None = None) -> None:
+    """Raise ``ValueError`` when the folder, about to become ``content/<slug>``, would fail the release package audit.
+
+    Run on the staged copy before anything is written, so a credential in upstream never reaches ``content/`` or
+    the lock. The message names entry paths and rule ids only, never a value. There is no override: a reviewed false
+    positive goes into ``repos/hagibuild/deployment/package-audit-allowlist.yml``. Raises ``BuildToolsUnavailable``
+    (a ``ValueError`` subclass) when the Build Tools library cannot be loaded, so nothing is written unchecked."""
+    library = _load_build_tools(hagibuild)
+    prefix = f"lib/{library.PACKAGED_RELATIVE.as_posix()}/{slug}"
+    try:
+        result = library.package_audit.audit_directory(folder, entry_prefix=prefix)
+    except library.package_audit.PackageAuditError as error:
+        raise BuildToolsUnavailable(str(error)) from error
+    if not result.passed:
+        raise ValueError(
+            f"{slug} would fail the release package audit, nothing was written:\n"
+            + library.package_audit.folder_audit_message(result)
+            + "\nFix the source, or review the entry into repos/hagibuild/deployment/package-audit-allowlist.yml"
+        )
+
+
 HAGI_SLUG = "hagi"
 HAGI_CLI_PATH = "skills/hagi"
 HAGI_CLI_REPOSITORY = "HagiCode-org/cli"
 
 
-def sync_hagi(cli_repo: Path, ref: str = "HEAD", root: Path = CONTENT_DIR) -> str:
+def sync_hagi(cli_repo: Path, ref: str = "HEAD", root: Path = CONTENT_DIR, hagibuild: Path | None = None) -> str:
     """Copy ``skills/hagi`` of ``cli_repo`` at ``ref`` into ``root/hagi`` and refresh its lock entry.
 
     The folder is read from the committed tree (``git archive``), never from the working tree, so uncommitted
     edits cannot reach the copy and the lock ``ref`` always names a commit that holds the copied bytes. Only
     ``root/hagi`` and the ``hagi`` lock entry change; every other entry and the lock file layout stay as they
-    are. Returns the full commit the copy was taken from.
+    are. The copy must pass the release package audit before anything is written (``require_clean_skill_folder``).
+    Returns the full commit the copy was taken from.
     """
     commit = subprocess.run(
         ["git", "-C", str(cli_repo), "rev-parse", "--verify", f"{ref}^{{commit}}"],
@@ -584,6 +656,7 @@ def sync_hagi(cli_repo: Path, ref: str = "HEAD", root: Path = CONTENT_DIR) -> st
         fresh = staging / HAGI_CLI_PATH
         if not (fresh / SKILL_FILE_NAME).is_file():
             raise ValueError(f"{HAGI_CLI_PATH}/{SKILL_FILE_NAME} is missing at {commit}")
+        require_clean_skill_folder(fresh, HAGI_SLUG, hagibuild)
         target = root / HAGI_SLUG
         if target.exists():
             shutil.rmtree(target)
@@ -909,12 +982,13 @@ def _new_version(entry: dict, commit: str, skill_md_text: str, gitdir: Path) -> 
 
 def update_skill(
     root: Path, slug: str, rev: str | None = None, patches: Path = PATCHES_DIR,
-    dry_run: bool = False, use_patches: bool = True, force: bool = False,
+    dry_run: bool = False, use_patches: bool = True, force: bool = False, hagibuild: Path | None = None,
 ) -> UpdateResult:
     """Replace ``root/slug`` with upstream at ``rev`` (default: upstream HEAD) plus ``patches/<slug>``, refresh the lock.
 
-    The version comes from `_new_version`. Nothing is written until the new copy exists and passes the front matter rule (unless ``force``), so a patch that
-    no longer applies leaves the folder and the lock untouched.
+    The version comes from `_new_version`. Nothing is written until the new copy exists, passes the front matter rule
+    (unless ``force``) and passes the release package audit (``force`` does not skip it), so a patch that no longer
+    applies or a credential in upstream leaves the folder and the lock untouched.
     """
     lock_path = root / LOCK_FILE_NAME
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
@@ -940,6 +1014,7 @@ def update_skill(
                 f"{SKILL_FILE_NAME} breaks the front matter rule: {'; '.join(problems)}. "
                 f"Fix it with a patch in patches/{slug}/, or rerun with --force and run capture-patches afterwards"
             )
+        require_clean_skill_folder(stage, slug, hagibuild)
         new_hash = content_hash(stage)
         changes = _diff_folders(root / slug, stage)
         version, origin = _new_version(entry, commit, text, Path(tmp) / "git")
@@ -1064,6 +1139,15 @@ def capture_patches(root: Path, slug: str, patches: Path = PATCHES_DIR) -> str:
     return f"{slug}: {len(removed)} left out, {len(edited)} edited, {len(added)} added ({kind})"
 
 
+def _add_hagibuild_option(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--hagibuild",
+        type=Path,
+        default=None,
+        help=f"Build Tools checkout that holds the release package audit (default: ${HAGIBUILD_ENV}, else ../hagibuild)",
+    )
+
+
 def _add_root_option(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--content",
@@ -1099,8 +1183,16 @@ def _run_check_upstream(root: Path, slugs: list[str], strict: bool, as_json: boo
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify content/ against its lock file, or print a skill's hash.")
     commands = parser.add_subparsers(dest="command", required=True)
-    verify_parser = commands.add_parser("verify", help="exit 1 and name each offending slug on any mismatch")
+    verify_parser = commands.add_parser(
+        "verify", help="exit 1 and name each offending slug on any mismatch, or any release package audit finding"
+    )
     _add_root_option(verify_parser)
+    _add_hagibuild_option(verify_parser)
+    audit_parser = commands.add_parser(
+        "audit", help="run only the release package audit of the Build Tools on the files that would ship"
+    )
+    _add_root_option(audit_parser)
+    _add_hagibuild_option(audit_parser)
     hash_parser = commands.add_parser("hash", help="print the sha256 content hash of one skill folder")
     _add_root_option(hash_parser)
     hash_parser.add_argument("slug", help="skill folder name, for example visualise")
@@ -1108,6 +1200,7 @@ def main(argv: list[str] | None = None) -> int:
         "sync-hagi", help="copy skills/hagi from a commit of the CLI repository and refresh its lock entry"
     )
     _add_root_option(sync_parser)
+    _add_hagibuild_option(sync_parser)
     sync_parser.add_argument("--cli", type=Path, required=True, help="path to the CLI repository (repos/cli)")
     sync_parser.add_argument("--ref", default="HEAD", help="CLI commit to copy from (default: HEAD)")
     check_parser = commands.add_parser(
@@ -1121,6 +1214,7 @@ def main(argv: list[str] | None = None) -> int:
         "update", help="replace a skill with upstream plus its patches/<slug>/ changes and refresh its lock entry"
     )
     _add_root_option(update_parser)
+    _add_hagibuild_option(update_parser)
     _add_patches_option(update_parser)
     update_parser.add_argument("slug")
     update_parser.add_argument("--ref", help="upstream commit, branch or tag (default: upstream HEAD)")
@@ -1150,7 +1244,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "sync-hagi":
         try:
-            commit = sync_hagi(args.cli, args.ref, root)
+            commit = sync_hagi(args.cli, args.ref, root, args.hagibuild)
         except (subprocess.CalledProcessError, ValueError, OSError) as error:
             detail = getattr(error, "stderr", None) or str(error)
             if isinstance(detail, bytes):
@@ -1172,7 +1266,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(capture_patches(root, slug, args.patches))
             return 0
         if args.command == "update":
-            result = update_skill(root, args.slug, args.ref, args.patches, args.dry_run, not args.no_patches, args.force)
+            result = update_skill(root, args.slug, args.ref, args.patches, args.dry_run, not args.no_patches, args.force, args.hagibuild)
             same = result.new_hash == result.old_hash
             print(f"{result.slug}: {result.old_ref[:12]} -> {result.new_ref[:12]}, content {'unchanged' if same else 'changes'}")
             for change in result.changes:
@@ -1187,14 +1281,29 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.command} failed: {_git_error(error)}", file=sys.stderr)
         return 2
 
-    findings = verify(root)
+    findings = [] if args.command == "audit" else verify(root)
+    audit_note = ""
+    try:
+        audit = audit_findings(root, args.hagibuild)
+        audit_note = " and pass the release package audit"
+    except BuildToolsUnavailable as error:
+        for finding in sorted(findings, key=lambda item: (item.slug, item.kind)):
+            detail = f" ({finding.detail})" if finding.detail else ""
+            print(f"{finding.slug}: {finding.kind}{detail}", file=sys.stderr)
+        print(f"release package audit could not run: {error}", file=sys.stderr)
+        # Findings of the checks that did run are the more specific result; without any, the missing audit is the error.
+        return 1 if findings else 2
+    findings = [*findings, *audit]
     if findings:
         for finding in sorted(findings, key=lambda item: (item.slug, item.kind)):
             detail = f" ({finding.detail})" if finding.detail else ""
             print(f"{finding.slug}: {finding.kind}{detail}", file=sys.stderr)
-        print(f"built-in skills verify failed: {len(findings)} problem(s)", file=sys.stderr)
+        print(f"built-in skills {args.command} failed: {len(findings)} problem(s)", file=sys.stderr)
         return 1
-    print(f"built-in skills verify passed: {len(_folder_slugs(root))} skill folders match the lock file")
+    if args.command == "audit":
+        print("built-in skills audit passed: the files that would ship pass the release package audit")
+    else:
+        print(f"built-in skills verify passed: {len(_folder_slugs(root))} skill folders match the lock file{audit_note}")
     return 0
 
 

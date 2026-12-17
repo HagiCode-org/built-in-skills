@@ -17,7 +17,8 @@ Nothing outside `content/` is publishable. Do not put this repository's scripts,
 ## Commands
 
 ```bash
-python3 scripts/built_in_skills.py verify          # exit 1 and name each offending slug on drift
+python3 scripts/built_in_skills.py verify          # exit 1 and name each offending slug on drift or on a release package audit finding
+python3 scripts/built_in_skills.py audit           # only the release package audit (credentials, secret files, runtime state)
 python3 scripts/built_in_skills.py hash <slug>     # print the sha256 content hash of one skill folder
 python3 scripts/built_in_skills.py sync-hagi --cli ../cli [--ref <commit>]   # recopy skills/hagi from a committed CLI ref and refresh its lock entry
 python3 scripts/built_in_skills.py check-upstream [--strict]   # which upstream copies are behind (network, writes nothing)
@@ -26,11 +27,12 @@ python3 scripts/built_in_skills.py capture-patches <slug>      # record hand edi
 python3 -m unittest discover -s tests -v           # tests for the tool and the real content
 ```
 
-Standard library only. No third-party package and no Build Tools checkout is needed.
+The tool is standard library only. `verify` and `audit` also import the release package audit from the Build Tools checkout `../hagibuild` (override with `--hagibuild <dir>` or `HAGIBUILD_DIR`), which needs PyYAML; without that checkout they exit 2 and never report a pass. The other commands need neither.
 
 ## Rules
 
 - Lock hashes come from `hash <slug>`, not by hand. Run `verify` after any change under `content/`, including any change to a kit folder. `verify` must pass before a change is ready.
+- The release build refuses a package that holds a credential, a secret file or runtime state, and `verify` runs that same check (`repos/hagibuild/pybuild/package_audit.py`, through `pybuild.built_in_skills.audit_bundle`). Do not copy its rules into this repository. A finding is named `lib/Resources/BuiltInSkills/<path>: <rule id>`. `update` and `sync-hagi` run the same audit on the staged copy before writing, so a finding stops them with nothing changed (and `--force` does not skip it); with no Build Tools checkout they stop too. Fix the file or the source; only when it is a reviewed false positive (guidance text, a placeholder) add an entry to `repos/hagibuild/deployment/package-audit-allowlist.yml`, in the Build Tools repository, never a bypass flag here.
 - A byte change of any kind is drift, including CRLF. Do not normalise line endings in skill files.
 - Do not change the hash rule, the lock format or the lock schema path. The schema lives in `repos/hagibuild/schemas/` and is shipped in release packages. The rule is also implemented in `repos/hagibuild/pybuild/built_in_skills.py`; the two must agree, and `tests/test_built_in_skills.py` pins a fixture hash to keep them in step.
 - `hagi` is copied from `repos/cli/skills/hagi/` (`HagiCode-org/cli`, path `skills/hagi`). Do not edit `content/hagi/` here; edit `repos/cli/skills/hagi/` and commit. The CLI git hooks (`post-commit`, `post-merge`, `post-rewrite`) run `python3 scripts/built_in_skills.py sync-hagi --cli ../cli`, which recopies the folder and updates its lock entry from the committed ref (run it by hand when the hook did not fire). Do not commit its result unless the user asks.

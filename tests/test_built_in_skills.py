@@ -27,6 +27,10 @@ _spec.loader.exec_module(bis)
 # Hash of the folder written by ``write_pinned_folder``, pinned to a literal. The Build Tools parity test asserts
 # the same value for the same bytes (repos/hagibuild/tests/test_built_in_skills.py), so the two implementations
 # are tied. The bytes stay as they are, so the pin does not move when the bundle fixture changes.
+# ``verify`` and ``audit`` also call the release package audit of the Build Tools checkout beside this repository.
+BUILD_TOOLS = Path(os.environ.get("HAGIBUILD_DIR") or REPO.parent / "hagibuild")
+needs_build_tools = unittest.skipUnless((BUILD_TOOLS / "pybuild" / "package_audit.py").is_file(), "Build Tools checkout not found")
+
 PINNED_FIXTURE_HASH = "sha256:b2adc38125f08a8e0ad2074234b83cdb71bbcbeabaf8ccfeb7a0442cf6af29b6"
 
 PINNED_SKILL_MD = b"---\nname: sample\n---\nbody\n"
@@ -524,6 +528,7 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(status, 1)
             self.assertIn(f"sample: {bis.KIND_HASH_DRIFT}", errors.getvalue())
 
+    @needs_build_tools
     def test_verify_command_exits_zero_on_consistent_folder(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = write_bundle(Path(tmp) / "content")
@@ -533,6 +538,76 @@ class CommandTests(unittest.TestCase):
     def test_missing_folder_exits_two(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(bis.main(["verify", "--content", str(Path(tmp) / "absent")]), 2)
+
+
+class ReleaseAuditTests(unittest.TestCase):
+    """``verify`` and ``audit`` run the Build Tools release package audit on the files that would ship."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = write_bundle(Path(tmp.name) / "content")
+
+    def run_main(self, *argv: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = bis.main([*argv, "--content", str(self.root)])
+        return status, out.getvalue(), err.getvalue()
+
+    def plant_credential(self) -> None:
+        (self.root / "sample" / "reference" / "notes.md").write_bytes(b"password: hunter2hunter2\n")
+        (self.root / "built-in-skills.lock.json").write_text(
+            json.dumps({"schemaVersion": 1, "skills": [{
+                "slug": "sample", "version": "1.0.0", "source": {"type": "local", "path": "tests/sample"},
+                "contentHash": bis.content_hash(self.root / "sample"),
+            }]}),
+            encoding="utf-8",
+        )
+
+    @needs_build_tools
+    def test_clean_bundle_passes_verify_and_audit(self) -> None:
+        for command in ("verify", "audit"):
+            with self.subTest(command=command):
+                status, out, _err = self.run_main(command)
+                self.assertEqual(status, 0)
+                self.assertIn("release package audit", out)
+
+    @needs_build_tools
+    def test_credential_fails_verify_and_audit_with_the_package_rule_id(self) -> None:
+        self.plant_credential()
+        for command in ("verify", "audit"):
+            with self.subTest(command=command):
+                status, _out, err = self.run_main(command)
+                self.assertEqual(status, 1)
+                self.assertIn("lib/Resources/BuiltInSkills/sample/reference/notes.md: content.credential-key", err)
+                self.assertNotIn("hunter2", err)
+
+    @needs_build_tools
+    def test_unshipped_entries_are_not_audited(self) -> None:
+        (self.root / ".gitattributes").write_text("password: hunter2hunter2\n", encoding="utf-8")
+        self.assertEqual(self.run_main("audit")[0], 0)
+
+    @needs_build_tools
+    def test_audit_findings_name_the_entry_and_rule(self) -> None:
+        self.plant_credential()
+        self.assertEqual(
+            [(item.slug, item.kind) for item in bis.audit_findings(self.root, BUILD_TOOLS)],
+            [("lib/Resources/BuiltInSkills/sample/reference/notes.md", "content.credential-key")],
+        )
+
+    def test_missing_build_tools_is_an_error_not_a_pass(self) -> None:
+        for command in ("verify", "audit"):
+            with self.subTest(command=command):
+                status, out, err = self.run_main(command, "--hagibuild", str(self.root / "absent"))
+                self.assertEqual(status, 2)
+                self.assertIn("could not run", err)
+                self.assertNotIn("passed", out)
+
+    def test_ordinary_findings_still_exit_one_when_build_tools_are_missing(self) -> None:
+        (self.root / "sample" / "reference" / "notes.md").write_bytes(b"changed\n")
+        status, _out, err = self.run_main("verify", "--hagibuild", str(self.root / "absent"))
+        self.assertEqual(status, 1)
+        self.assertIn(f"sample: {bis.KIND_HASH_DRIFT}", err)
 
 
 class SyncHagiTests(unittest.TestCase):
@@ -563,6 +638,7 @@ class SyncHagiTests(unittest.TestCase):
         write_lock(root, lock)
         return root
 
+    @needs_build_tools
     def test_copies_committed_bytes_and_refreshes_lock_entry(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_name:
             tmp = Path(tmp_name)
@@ -578,6 +654,31 @@ class SyncHagiTests(unittest.TestCase):
             self.assertEqual(entries["hagi"]["contentHash"], bis.content_hash(root / "hagi"))
             self.assertEqual(entries["other"]["contentHash"], "sha256:" + "0" * 64)
 
+    @needs_build_tools
+    def test_credential_in_the_committed_copy_is_refused_before_anything_is_written(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_name:
+            tmp = Path(tmp_name)
+            cli, root = self.make_cli(tmp), self.make_content(tmp)
+            (cli / "skills" / "hagi" / "references" / "a.md").write_bytes(b"password: hunter2hunter2\n")
+            self.git(cli, "add", ".")
+            self.git(cli, "commit", "-q", "-m", "leak")
+            before = snapshot(root)
+            with self.assertRaises(ValueError) as ctx:
+                bis.sync_hagi(cli, "HEAD", root)
+            self.assertIn("lib/Resources/BuiltInSkills/hagi/references/a.md [content.credential-key]", str(ctx.exception))
+            self.assertNotIn("hunter2", str(ctx.exception))
+            self.assertEqual(snapshot(root), before)
+
+    def test_missing_build_tools_stops_sync_before_anything_is_written(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_name:
+            tmp = Path(tmp_name)
+            cli, root = self.make_cli(tmp), self.make_content(tmp)
+            before = snapshot(root)
+            with self.assertRaises(bis.BuildToolsUnavailable):
+                bis.sync_hagi(cli, "HEAD", root, hagibuild=tmp / "absent")
+            self.assertEqual(snapshot(root), before)
+
+    @needs_build_tools
     def test_removes_files_deleted_upstream_and_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_name:
             tmp = Path(tmp_name)
@@ -752,6 +853,7 @@ class UpstreamTests(unittest.TestCase):
         self.assertEqual(bis.check_upstream(self.root), [])
         self.assertEqual([row.slug for row in bis.check_upstream(self.root, ["hagi"])], ["hagi"])
 
+    @needs_build_tools
     def test_capture_writes_the_layout_and_replays_to_the_locked_hash(self) -> None:
         self.capture()
         target = self.patches / "demo"
@@ -771,6 +873,7 @@ class UpstreamTests(unittest.TestCase):
         self.assertIn("no local changes", self.capture())
         self.assertFalse((self.patches / "demo").exists())
 
+    @needs_build_tools
     def test_capture_falls_back_to_overlay_when_a_diff_cannot_replay(self) -> None:
         (self.root / "demo" / "SKILL.md").write_bytes(self.SKILL_V1.replace("\n", "\r\n").encode())
         lock = read_lock(self.root)
@@ -780,6 +883,7 @@ class UpstreamTests(unittest.TestCase):
         result = bis.update_skill(self.root, "demo", self.v1, self.patches, dry_run=True)
         self.assertEqual(result.new_hash, result.old_hash)
 
+    @needs_build_tools
     def test_update_replays_the_patches_on_a_newer_upstream(self) -> None:
         self.capture()
         latest = self.commit({"skills/demo/SKILL.md": self.SKILL_V2, "skills/demo/extra.md": "new\n"})
@@ -796,6 +900,7 @@ class UpstreamTests(unittest.TestCase):
         self.assertEqual((entry["source"]["ref"], entry["version"], entry["contentHash"]), (latest, "1.1.0", bis.content_hash(folder)))
         self.assertEqual([f for f in bis.verify(self.root) if f.slug == "demo"], [])
 
+    @needs_build_tools
     def test_update_takes_the_version_from_the_repository_plugin_manifest(self) -> None:
         lock = read_lock(self.root)
         lock["skills"][0]["version"] = "5.3.3"
@@ -809,6 +914,7 @@ class UpstreamTests(unittest.TestCase):
         self.assertIn("version 5.3.3 -> 5.4.0 (from .claude-plugin/plugin.json)", result.notes)
         self.assertEqual(read_lock(self.root)["skills"][0]["version"], "5.4.0")
 
+    @needs_build_tools
     def test_update_moves_a_commit_versioned_skill_to_the_new_short_commit(self) -> None:
         lock = read_lock(self.root)
         lock["skills"][0]["version"] = self.v1[:7]
@@ -818,6 +924,7 @@ class UpstreamTests(unittest.TestCase):
         bis.update_skill(self.root, "demo", None, self.patches)
         self.assertEqual(read_lock(self.root)["skills"][0]["version"], latest[:7])
 
+    @needs_build_tools
     def test_capture_records_a_crlf_conversion_and_update_replays_it(self) -> None:
         self.commit({"skills/demo/run.cmd": "@echo off\necho one\n"})
         v2 = self.git("rev-parse", "HEAD")
@@ -835,6 +942,7 @@ class UpstreamTests(unittest.TestCase):
         bis.update_skill(self.root, "demo", None, self.patches)
         self.assertEqual((folder / "run.cmd").read_bytes(), b"@echo off\r\necho two\r\n")
 
+    @needs_build_tools
     def test_update_dry_run_writes_nothing(self) -> None:
         self.capture()
         self.commit({"skills/demo/SKILL.md": self.SKILL_V2})
@@ -852,6 +960,7 @@ class UpstreamTests(unittest.TestCase):
             bis.update_skill(self.root, "demo", None, self.patches)
         self.assertEqual(snapshot(self.root), before)
 
+    @needs_build_tools
     def test_update_refuses_a_skill_that_breaks_the_front_matter_rule(self) -> None:
         self.commit({"skills/demo/SKILL.md": "---\nname: demo\n---\nbody\n"})
         before = snapshot(self.root)
@@ -859,6 +968,25 @@ class UpstreamTests(unittest.TestCase):
             bis.update_skill(self.root, "demo", None, self.patches, use_patches=False)
         self.assertEqual(snapshot(self.root), before)
         bis.update_skill(self.root, "demo", None, self.patches, use_patches=False, force=True)
+
+    @needs_build_tools
+    def test_update_refuses_a_credential_in_upstream_even_with_force(self) -> None:
+        self.commit({"skills/demo/references/setup.md": "password: hunter2hunter2\n"})
+        before = snapshot(self.root)
+        for dry_run in (True, False):
+            with self.subTest(dry_run=dry_run):
+                with self.assertRaises(ValueError) as ctx:
+                    bis.update_skill(self.root, "demo", None, self.patches, dry_run=dry_run, use_patches=False, force=True)
+                self.assertIn("lib/Resources/BuiltInSkills/demo/references/setup.md [content.credential-key]", str(ctx.exception))
+                self.assertNotIn("hunter2", str(ctx.exception))
+                self.assertEqual(snapshot(self.root), before)
+
+    def test_missing_build_tools_stops_update_before_anything_is_written(self) -> None:
+        self.commit({"skills/demo/SKILL.md": self.SKILL_V2})
+        before = snapshot(self.root)
+        with self.assertRaises(bis.BuildToolsUnavailable):
+            bis.update_skill(self.root, "demo", None, self.patches, use_patches=False, hagibuild=self.tmp / "absent")
+        self.assertEqual(snapshot(self.root), before)
 
     def test_update_refuses_own_skills_and_hagi(self) -> None:
         lock = read_lock(self.root)
@@ -946,6 +1074,7 @@ class RealContentTests(unittest.TestCase):
         locked = {entry["slug"] for entry in read_lock(content)["skills"]}
         self.assertNotIn(bis.KITS_DIR_NAME, locked)
 
+    @needs_build_tools
     def test_real_content_verify_command_exits_zero_and_writes_nothing(self) -> None:
         content = REPO / "content"
         before = snapshot(content)
