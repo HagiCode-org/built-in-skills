@@ -661,10 +661,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "ab26f34540833f2933ec7fa93e5348999df0f16f",
+        "ref": "6ef1ce55fd03d0b70e4b26ce9851196ef5397206",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:2c816849eb7581ebc3aefc37e08ef6775d1e061785d7d7f7b0765d29ebadbc59"
+      "contentHash": "sha256:8d485b69c44e1c3b0053dd803c47973e5f1c45bb910f35702af15b33df4fe36e"
     },
     {
       "slug": "hagi18n",
