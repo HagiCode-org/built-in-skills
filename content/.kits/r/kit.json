@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "r",
+  "name": "R",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "r-idioms-tidyverse",
+    "r-data-visualization",
+    "r-packages-renv",
+    "r-testing-testthat"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "scala",
+  "name": "Scala",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "scala-idioms",
+    "scala-functional-concurrency",
+    "scala-build-sbt-mill",
+    "scala-testing"
+  ]
+}

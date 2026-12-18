@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "swift",
+  "name": "Swift",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "swift-idioms",
+    "swift-concurrency",
+    "swift-swiftui-patterns",
+    "swift-testing",
+    "swift-package-manager"
+  ]
+}

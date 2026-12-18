@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "php",
+  "name": "PHP",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "php-modern-idioms",
+    "php-laravel-symfony",
+    "php-static-analysis",
+    "php-testing",
+    "php-composer-packaging"
+  ]
+}

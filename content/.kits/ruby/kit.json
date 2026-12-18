@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "ruby",
+  "name": "Ruby",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "ruby-idioms",
+    "ruby-rails-patterns",
+    "ruby-concurrency",
+    "ruby-testing",
+    "ruby-bundler-gems"
+  ]
+}

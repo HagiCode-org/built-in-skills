@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "kotlin",
+  "name": "Kotlin",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "kotlin-idioms",
+    "kotlin-coroutines",
+    "kotlin-kmp-gradle",
+    "kotlin-testing",
+    "kotlin-backend-ktor-spring"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "dart",
+  "name": "Dart",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "dart-idioms",
+    "dart-async-isolates",
+    "dart-flutter-patterns",
+    "dart-testing",
+    "dart-pub-packaging"
+  ]
+}

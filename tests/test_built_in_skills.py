@@ -1017,7 +1017,7 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "design-languages", "designer", "devops", "documents", "dotnet", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "localization", "lua", "marketing", "mobile", "presentation", "product-management", "python", "research", "rust", "security", "spreadsheet", "testing-qa", "typescript", "unity", "writer"])
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "writer", "zig"])
         core = json.loads((content / bis.KITS_DIR_NAME / "engineering-core" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(core["id"], "engineering-core")
         self.assertEqual(
@@ -1130,7 +1130,7 @@ class RealContentTests(unittest.TestCase):
             self.assertTrue(any(f.kind == bis.KIND_KIT_FILE_INVALID and f.slug == ".kits/bad-kit" for f in findings))
 
     def test_programming_language_kits_declare_tag(self) -> None:
-        for kit_id in ("dotnet", "rust", "typescript", "python", "go", "lua"):
+        for kit_id in ("dotnet", "rust", "typescript", "python", "go", "lua", "java", "cpp", "kotlin", "swift", "php", "ruby", "dart", "sql", "zig", "elixir", "scala", "solidity", "shader-gpu", "r"):
             data = json.loads((REPO / "content" / ".kits" / kit_id / "kit.json").read_text(encoding="utf-8"))
             self.assertIn("programming-language", data.get("tags", []), f"{kit_id} should carry programming-language tag")
 

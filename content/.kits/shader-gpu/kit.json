@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "shader-gpu",
+  "name": "Shader & GPU",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "shader-hlsl-glsl-wgsl",
+    "gpu-compute-cuda",
+    "shader-performance-profiling",
+    "shader-cross-platform"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "cpp",
+  "name": "C / C++",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "cpp-modern-idioms",
+    "cpp-memory-safety",
+    "cpp-concurrency",
+    "cpp-cmake-packaging",
+    "cpp-testing"
+  ]
+}

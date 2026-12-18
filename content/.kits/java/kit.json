@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "java",
+  "name": "Java",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "java-idioms",
+    "java-concurrency",
+    "java-spring-patterns",
+    "java-testing",
+    "java-build-maven-gradle"
+  ]
+}

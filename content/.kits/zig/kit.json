@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "zig",
+  "name": "Zig",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "zig-idioms",
+    "zig-allocators-memory",
+    "zig-build-system",
+    "zig-testing"
+  ]
+}

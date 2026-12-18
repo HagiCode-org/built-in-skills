@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "sql",
+  "name": "SQL",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "sql-query-patterns",
+    "sql-indexing-tuning",
+    "sql-schema-migrations",
+    "sql-transactions-locking",
+    "sql-testing-validation"
+  ]
+}

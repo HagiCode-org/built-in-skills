@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "solidity",
+  "name": "Solidity",
+  "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
+  "skills": [
+    "solidity-idioms",
+    "solidity-security",
+    "solidity-gas-optimization",
+    "solidity-testing-foundry"
+  ]
+}
