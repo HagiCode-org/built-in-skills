@@ -3,6 +3,28 @@
   "id": "testing-qa",
   "name": "Testing and QA",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "playwright",
+      "e2e",
+      "cypress",
+      "selenium",
+      "flaky",
+      "端到端",
+      "回归测试",
+      "测试用例",
+      "测试策略"
+    ],
+    "phrases": [
+      "end to end",
+      "test plan",
+      "test strategy",
+      "regression test",
+      "自动化测试",
+      "测试计划"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "webapp-testing",
     "agent-browser",

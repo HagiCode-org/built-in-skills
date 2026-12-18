@@ -3,6 +3,30 @@
   "id": "agent-builder",
   "name": "Agent Builder",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "mcp",
+      "subagent",
+      "subagents",
+      "智能体",
+      "工具设计"
+    ],
+    "phrases": [
+      "mcp server",
+      "multi-agent",
+      "tool design",
+      "system prompt",
+      "context engineering",
+      "agent skill",
+      "write a skill",
+      "create a skill",
+      "编写技能",
+      "多智能体",
+      "提示词工程",
+      "上下文工程"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "skill-creator",
     "mcp-builder",

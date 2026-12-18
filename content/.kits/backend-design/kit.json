@@ -3,6 +3,31 @@
   "id": "backend-design",
   "name": "Backend Design",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "openapi",
+      "observability",
+      "idempotent",
+      "idempotency",
+      "opentelemetry",
+      "幂等",
+      "可观测",
+      "限流",
+      "熔断",
+      "降级",
+      "接口设计"
+    ],
+    "phrases": [
+      "api design",
+      "rate limit",
+      "circuit breaker",
+      "distributed tracing",
+      "backward compatibility",
+      "向后兼容",
+      "服务拆分"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "api-and-interface-design",
     "architecture-patterns",

@@ -3,6 +3,32 @@
   "id": "writer",
   "name": "Writer",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "copywriting",
+      "copyedit",
+      "proofread",
+      "headline",
+      "tagline",
+      "newsletter",
+      "humanize",
+      "文案",
+      "润色",
+      "改写",
+      "校对",
+      "文风"
+    ],
+    "phrases": [
+      "blog post",
+      "press release",
+      "internal comms",
+      "sound more natural",
+      "rewrite this",
+      "去ai味",
+      "写一篇文章"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "humanizer",
     "copywriting",

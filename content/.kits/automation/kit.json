@@ -3,6 +3,25 @@
   "id": "automation",
   "name": "Automation",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "puppeteer",
+      "headless",
+      "scraping",
+      "爬虫",
+      "定时任务"
+    ],
+    "phrases": [
+      "browser automation",
+      "web scraping",
+      "headless browser",
+      "scheduled task",
+      "workflow automation",
+      "浏览器自动化",
+      "自动化流程"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "agent-browser",
     "webapp-testing",

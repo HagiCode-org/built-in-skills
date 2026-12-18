@@ -3,6 +3,32 @@
   "id": "marketing",
   "name": "Marketing",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "seo",
+      "cro",
+      "backlink",
+      "funnel",
+      "positioning",
+      "营销",
+      "推广",
+      "增长",
+      "转化率",
+      "落地页",
+      "获客"
+    ],
+    "phrases": [
+      "go to market",
+      "product launch",
+      "content strategy",
+      "conversion rate",
+      "landing page",
+      "搜索引擎优化",
+      "竞品分析",
+      "产品发布"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "content-strategy",
     "seo-audit",

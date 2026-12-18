@@ -3,6 +3,24 @@
   "id": "game-modding",
   "name": "Game Modding",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "harmony",
+      "bepinex",
+      "modding",
+      "模组",
+      "创意工坊"
+    ],
+    "phrases": [
+      "steam workshop",
+      "mod loader",
+      "harmony patch",
+      "mod compatibility",
+      "模组开发",
+      "游戏模组"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "mod-research-prior-art",
     "harmony-patching",

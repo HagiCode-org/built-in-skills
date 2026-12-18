@@ -3,6 +3,24 @@
   "id": "design-languages",
   "name": "Design Languages",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "hig",
+      "m3",
+      "设计语言",
+      "品牌规范"
+    ],
+    "phrases": [
+      "material design",
+      "design tokens",
+      "apple hig",
+      "fluent design",
+      "design.md",
+      "brand guidelines",
+      "human interface guidelines"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "design-md-authoring",
     "material-design",

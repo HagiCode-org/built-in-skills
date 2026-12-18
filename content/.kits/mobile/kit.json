@@ -3,6 +3,25 @@
   "id": "mobile",
   "name": "Mobile",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "expo",
+      "android",
+      "ios",
+      "移动端",
+      "小程序",
+      "真机"
+    ],
+    "phrases": [
+      "react native",
+      "mobile app",
+      "app store",
+      "play store",
+      "push notification",
+      "移动应用"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "vercel-react-native-skills",
     "expo-workflow",

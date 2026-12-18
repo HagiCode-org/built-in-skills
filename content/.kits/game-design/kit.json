@@ -3,6 +3,28 @@
   "id": "game-design",
   "name": "Game Design",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "gameplay",
+      "playtest",
+      "gdd",
+      "玩法",
+      "关卡设计",
+      "数值平衡",
+      "游戏策划",
+      "新手引导"
+    ],
+    "phrases": [
+      "game design",
+      "level design",
+      "core loop",
+      "game design document",
+      "progression curve",
+      "游戏设计",
+      "成长曲线"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "game-design-document",
     "gameplay-loops-and-balance",

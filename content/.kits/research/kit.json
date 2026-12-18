@@ -3,6 +3,36 @@
   "id": "research",
   "name": "Research",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "citation",
+      "citations",
+      "bibliography",
+      "literature",
+      "fact-check",
+      "调研",
+      "文献",
+      "引用",
+      "综述",
+      "事实核查"
+    ],
+    "phrases": [
+      "deep research",
+      "fact check",
+      "literature review",
+      "source citation",
+      "market research",
+      "summarize report",
+      "竞品调研",
+      "研究报告"
+    ],
+    "scenarios": [
+      "hagitask.research-investigation",
+      "autotask.research-investigation",
+      "hagitask.last30days"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "deep-research",
     "source-citation",

@@ -3,6 +3,30 @@
   "id": "designer",
   "name": "Designer",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "typography",
+      "wireframe",
+      "mockup",
+      "figma",
+      "视觉设计",
+      "交互设计",
+      "排版",
+      "配色",
+      "原型图",
+      "设计稿"
+    ],
+    "phrases": [
+      "design system",
+      "color palette",
+      "visual hierarchy",
+      "ui design",
+      "ux design",
+      "设计规范",
+      "视觉层级"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "impeccable",
     "frontend-design",

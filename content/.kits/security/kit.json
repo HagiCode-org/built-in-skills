@@ -3,6 +3,33 @@
   "id": "security",
   "name": "Security",
   "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "vulnerability",
+      "vulnerabilities",
+      "cve",
+      "owasp",
+      "sast",
+      "xss",
+      "csrf",
+      "pentest",
+      "漏洞",
+      "威胁建模",
+      "安全审查",
+      "安全审计",
+      "密钥泄露"
+    ],
+    "phrases": [
+      "threat model",
+      "threat modeling",
+      "security review",
+      "dependency audit",
+      "secret scanning",
+      "sql injection",
+      "secrets hygiene"
+    ],
+    "minHits": 2
+  },
   "skills": [
     "security-review",
     "threat-modeling",
