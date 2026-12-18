@@ -3,6 +3,9 @@
   "id": "lua",
   "name": "Lua",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "lua-idioms",
     "luajit-ffi-performance",

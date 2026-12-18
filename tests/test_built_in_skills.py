@@ -1105,6 +1105,35 @@ class RealContentTests(unittest.TestCase):
                 f"{entry['slug']} has none of LICENSE, LICENSE.txt and LICENSE-NOTICE.md",
             )
 
+    def test_kit_tags_validation_accepts_valid_and_rejects_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill_dir = root / "alpha"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text("---\nname: alpha\ndescription: alpha\n---\n", encoding="utf-8")
+
+            kit_ok = root / ".kits" / "ok-kit"
+            kit_ok.mkdir(parents=True)
+            (kit_ok / "kit.json").write_text(
+                json.dumps({"schemaVersion": 1, "id": "ok-kit", "name": "OK", "tags": ["programming-language"], "skills": ["alpha"]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(bis.kit_findings(root), [])
+
+            kit_bad = root / ".kits" / "bad-kit"
+            kit_bad.mkdir(parents=True)
+            (kit_bad / "kit.json").write_text(
+                json.dumps({"schemaVersion": 1, "id": "bad-kit", "name": "Bad", "tags": ["Invalid Tag", "dup", "dup"], "skills": ["alpha"]}),
+                encoding="utf-8",
+            )
+            findings = bis.kit_findings(root)
+            self.assertTrue(any(f.kind == bis.KIND_KIT_FILE_INVALID and f.slug == ".kits/bad-kit" for f in findings))
+
+    def test_programming_language_kits_declare_tag(self) -> None:
+        for kit_id in ("dotnet", "rust", "typescript", "python", "go", "lua"):
+            data = json.loads((REPO / "content" / ".kits" / kit_id / "kit.json").read_text(encoding="utf-8"))
+            self.assertIn("programming-language", data.get("tags", []), f"{kit_id} should carry programming-language tag")
+
 
 if __name__ == "__main__":
     unittest.main()

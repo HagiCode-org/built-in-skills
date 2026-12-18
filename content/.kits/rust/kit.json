@@ -3,6 +3,9 @@
   "id": "rust",
   "name": "Rust",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "rust-ownership-lifetimes",
     "rust-error-handling",

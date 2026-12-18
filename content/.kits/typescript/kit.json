@@ -3,6 +3,9 @@
   "id": "typescript",
   "name": "TypeScript",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "ts-strict-config",
     "ts-type-patterns",

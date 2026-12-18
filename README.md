@@ -46,6 +46,7 @@ A Skill Kit is a named, read-only set of built-in skills that the server release
 - `id`: lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), at most 64 characters. It must equal the folder name.
 - `name`: a non-empty display name.
 - `icon`: optional, the fixed value `"icon.avif"`. See "Kit icons".
+- `tags`: optional, a list of unique lowercase kebab-case strings characterizing the kit (for example `["programming-language"]`).
 - `skills`: the ordered member slugs. Each slug must have a skill folder under `content/`.
 
 The kit folder is the kit's isolated area. A kit exists exactly when its folder does, so adding a kit means adding one folder with its `kit.json`. No script, build or server change is needed. The kit folder never holds skill files: skill folders stay flat under `content/`, so no skill is copied, moved or hashed again.

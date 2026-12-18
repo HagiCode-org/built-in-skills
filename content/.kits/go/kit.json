@@ -3,6 +3,9 @@
   "id": "go",
   "name": "Go",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "go-idioms",
     "go-error-handling",

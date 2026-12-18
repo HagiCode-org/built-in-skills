@@ -3,6 +3,9 @@
   "id": "python",
   "name": "Python",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "py-idioms",
     "py-error-handling",

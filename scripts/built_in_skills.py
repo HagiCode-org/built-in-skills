@@ -435,6 +435,26 @@ def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]
     if "icon" in data:
         findings.extend(_kit_icon_findings(folder, label, data["icon"], shown))
 
+    if "tags" in data:
+        tags = data["tags"]
+        if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
+            findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: tags must be a list of tag strings"))
+        else:
+            seen_tags: set[str] = set()
+            for tag in tags:
+                if not _KIT_ID_PATTERN.match(tag) or len(tag) > KIT_ID_MAX_LENGTH:
+                    findings.append(
+                        Finding(
+                            label,
+                            KIND_KIT_FILE_INVALID,
+                            f"kit id {shown}: tag {tag!r} is not lowercase kebab-case of at most {KIT_ID_MAX_LENGTH} characters",
+                        )
+                    )
+                elif tag in seen_tags:
+                    findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: tag {tag!r} is listed twice"))
+                else:
+                    seen_tags.add(tag)
+
     skills = data.get("skills")
     if not isinstance(skills, list) or not all(isinstance(slug, str) for slug in skills):
         findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: skills must be a list of skill slugs"))

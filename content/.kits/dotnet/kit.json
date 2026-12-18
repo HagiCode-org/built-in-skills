@@ -3,6 +3,9 @@
   "id": "dotnet",
   "name": ".NET",
   "icon": "icon.avif",
+  "tags": [
+    "programming-language"
+  ],
   "skills": [
     "dotnet-idioms",
     "aspnet-core",
