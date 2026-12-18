@@ -197,6 +197,51 @@
       "contentHash": "sha256:ca7ae5c0177b74f043737ae31a51e7b4bcbbf3434a60170839bfa3aa4c8485f0"
     },
     {
+      "slug": "cpp-cmake-packaging",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cpp-cmake-packaging"
+      },
+      "contentHash": "sha256:932c0f414a02eabe147df459028be2175740816e856e3375fc22b849bbecd393"
+    },
+    {
+      "slug": "cpp-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cpp-concurrency"
+      },
+      "contentHash": "sha256:b0be39a3ec0bceba1d57f5fe126b1579f25677eb343baec18ed0bdbabcdefa6f"
+    },
+    {
+      "slug": "cpp-memory-safety",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cpp-memory-safety"
+      },
+      "contentHash": "sha256:b5841c3f6e0ae45e6a03db09ee837c6b43c28d4c599e6e43197a7c772599d0a7"
+    },
+    {
+      "slug": "cpp-modern-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cpp-modern-idioms"
+      },
+      "contentHash": "sha256:35931ad7c0eecdf5b83d8f62ad517fcf7cbb85f44628a29888d97d64f17751d5"
+    },
+    {
+      "slug": "cpp-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/cpp-testing"
+      },
+      "contentHash": "sha256:19cc997831bbdc114a2b9d606173e581f49e79fd47891f8c9507cd4bf31da7c1"
+    },
+    {
       "slug": "create-private-repo-into-monospec",
       "version": "0.1.0",
       "source": {
@@ -257,6 +302,51 @@
         "path": "content/csv-data-cleaning"
       },
       "contentHash": "sha256:aecf1516cba043d9a6b4d7f016ba94f386c70a3ffcb5e74bdcc9df4534aa782f"
+    },
+    {
+      "slug": "dart-async-isolates",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dart-async-isolates"
+      },
+      "contentHash": "sha256:4e2fe8a0aa5de6c6d55492dc6cd7f49dd0adf739c532b83bba589ec0470b97ca"
+    },
+    {
+      "slug": "dart-flutter-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dart-flutter-patterns"
+      },
+      "contentHash": "sha256:f0dc07f0d9f14b472070c4d5468a0475994dedd238995c2accdc16c85bcff5ee"
+    },
+    {
+      "slug": "dart-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dart-idioms"
+      },
+      "contentHash": "sha256:65a261557ae4ab759e334dc6a3a0e99b760fba3dc4c20a9331b943d712298972"
+    },
+    {
+      "slug": "dart-pub-packaging",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dart-pub-packaging"
+      },
+      "contentHash": "sha256:eb1ec1f6dfa3ddb9ebc6a3e053c092a6f4719943847d988e568fe94c7b1b76b1"
+    },
+    {
+      "slug": "dart-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/dart-testing"
+      },
+      "contentHash": "sha256:936d92a8603a4d848f8a3dbc434e28653b829cfdc27d753526c4269c1196b009"
     },
     {
       "slug": "data-analysis-pandas",
@@ -431,6 +521,42 @@
         "path": "content/ef-core"
       },
       "contentHash": "sha256:dfe393d9883e0080b69bc092eceb224fdac0a5f5bdc9b03907d0b639d3fdd80e"
+    },
+    {
+      "slug": "elixir-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/elixir-idioms"
+      },
+      "contentHash": "sha256:99f8a1329e9ecb4da92413f608b47f9864a3e1b8f2c6074030b4fc0400cf1e2d"
+    },
+    {
+      "slug": "elixir-otp-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/elixir-otp-concurrency"
+      },
+      "contentHash": "sha256:7398c1d091544a24cbeff13f1fb77423a32d552cb8cdbbb52a1fd3042b47dd78"
+    },
+    {
+      "slug": "elixir-phoenix-ecto",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/elixir-phoenix-ecto"
+      },
+      "contentHash": "sha256:050250e4cfb6bdf2549d235c247e7bb5a2c5e556757f8fed82287b8791bc929a"
+    },
+    {
+      "slug": "elixir-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/elixir-testing"
+      },
+      "contentHash": "sha256:54e9c02ba38a7ed74e3d2b259e6dbe06a5055345f3a125ad0a0781794ffaf9ac"
     },
     {
       "slug": "emil-design-eng",
@@ -656,6 +782,15 @@
       "contentHash": "sha256:2408cee1930f16279f242508e8cf28dbbccf441b503aaf79e750eea0aa2580a3"
     },
     {
+      "slug": "gpu-compute-cuda",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/gpu-compute-cuda"
+      },
+      "contentHash": "sha256:188447cbca54ead9618bdc07b6c15284ea6d73329820ba4788c46d20ae6dec67"
+    },
+    {
       "slug": "hagi",
       "version": "0.1.1",
       "source": {
@@ -747,6 +882,96 @@
         "path": "skills/internal-comms"
       },
       "contentHash": "sha256:1397795c48814e094bf47cc5361bb758c645a48c959ed89186ed8d2d2a7ca63c"
+    },
+    {
+      "slug": "java-build-maven-gradle",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/java-build-maven-gradle"
+      },
+      "contentHash": "sha256:33d67d1a8776333e18a416b28a956b2a62b1643b19a6ee6f5c991f76dbf843f9"
+    },
+    {
+      "slug": "java-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/java-concurrency"
+      },
+      "contentHash": "sha256:4ef7d92ea7afc316ec1a62b1442fc3d1dc7e01f555b7dd860be657a8756e09bf"
+    },
+    {
+      "slug": "java-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/java-idioms"
+      },
+      "contentHash": "sha256:726cad1e7137db5676ebcd58b0f639ca083bd2a0bca3ab865164a7fd2a80e28a"
+    },
+    {
+      "slug": "java-spring-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/java-spring-patterns"
+      },
+      "contentHash": "sha256:ce433b289325b81f2afda005df666b1bffb2ceb42b24bd048f0bb2ef832ab793"
+    },
+    {
+      "slug": "java-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/java-testing"
+      },
+      "contentHash": "sha256:f094d0c79a13d1dc0eb6b75fdd42ce1447f2b944012edd8afcb66f3079b2c333"
+    },
+    {
+      "slug": "kotlin-backend-ktor-spring",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/kotlin-backend-ktor-spring"
+      },
+      "contentHash": "sha256:1198acd7e85ba676de6ebce9fdc3eefab767a4f456ce5f8dd2790c997c38b252"
+    },
+    {
+      "slug": "kotlin-coroutines",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/kotlin-coroutines"
+      },
+      "contentHash": "sha256:2aedeeef4337342a29a23e4bcf78f141d4b948237d9e9915ee7c8ba5ea78ab00"
+    },
+    {
+      "slug": "kotlin-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/kotlin-idioms"
+      },
+      "contentHash": "sha256:b0b1ab42990b96f7296f1ec12282e6b2f2737860f6e859dad53e7e72eedd2a94"
+    },
+    {
+      "slug": "kotlin-kmp-gradle",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/kotlin-kmp-gradle"
+      },
+      "contentHash": "sha256:affcf992e77217f9aa5c6bd644b43ec41ba783dbc47e86a334149cb9af54f738"
+    },
+    {
+      "slug": "kotlin-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/kotlin-testing"
+      },
+      "contentHash": "sha256:095f019d58d50240a4e14936a0cb3ce6a2f8f155fd1468f5e54ee379b646688c"
     },
     {
       "slug": "launch",
@@ -1019,6 +1244,51 @@
       "contentHash": "sha256:89d515d44543572e8fd9e78b7ff72ea80e3d8d9026e957370bc690e84487e9c3"
     },
     {
+      "slug": "php-composer-packaging",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/php-composer-packaging"
+      },
+      "contentHash": "sha256:747e276f090744456e39b97391a447ef5eccffa6e2a058b84c0aca45bb9eaea8"
+    },
+    {
+      "slug": "php-laravel-symfony",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/php-laravel-symfony"
+      },
+      "contentHash": "sha256:5bf23f7bc408544b79e26a034fab185d19258dd0800d8d9364b59f4aab3f645c"
+    },
+    {
+      "slug": "php-modern-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/php-modern-idioms"
+      },
+      "contentHash": "sha256:fc4f5a9b8c6751be515192a2e2192fdaaf84e29bb2ad1aac4433cf4204695772"
+    },
+    {
+      "slug": "php-static-analysis",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/php-static-analysis"
+      },
+      "contentHash": "sha256:103677266f41efcd30293a18f9a8e130ad581cd8a22d716718cf4ca755085bee"
+    },
+    {
+      "slug": "php-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/php-testing"
+      },
+      "contentHash": "sha256:279963369ad7696f1851bdc49747a55a884412deb098e3f9bd8880a20f956997"
+    },
+    {
       "slug": "playtest-feedback",
       "version": "0.1.0",
       "source": {
@@ -1195,6 +1465,42 @@
       "contentHash": "sha256:191e4cd033cae3a5b9d93d0bb9567e51d398ee31635b130e9f1e87fd40fbb499"
     },
     {
+      "slug": "r-data-visualization",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/r-data-visualization"
+      },
+      "contentHash": "sha256:a12c0bb7bb759ed69a6ab452f6ad1f9359fbe1e3f2a0fef0643a4b9d03458118"
+    },
+    {
+      "slug": "r-idioms-tidyverse",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/r-idioms-tidyverse"
+      },
+      "contentHash": "sha256:91cb6333480845fb629089734bf7a048e9ab0237b43df0893e2f0050c0cc406b"
+    },
+    {
+      "slug": "r-packages-renv",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/r-packages-renv"
+      },
+      "contentHash": "sha256:92a92fac08578b23ed9c4a4c52074c0c068860cc115a0200ec4e2341ce39979e"
+    },
+    {
+      "slug": "r-testing-testthat",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/r-testing-testthat"
+      },
+      "contentHash": "sha256:4e8d4e9f0c2da1cb5d21b2806e6683a10467ee7939b3bb2310cd3812f047df13"
+    },
+    {
       "slug": "release-notes",
       "version": "0.1.0",
       "source": {
@@ -1244,6 +1550,51 @@
       "contentHash": "sha256:9509d0a87862e8a091544a340433c80b100c50bd9ccd272b0c062144c2ffa9a5"
     },
     {
+      "slug": "ruby-bundler-gems",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ruby-bundler-gems"
+      },
+      "contentHash": "sha256:3a4e8388bb1ec7b40baf77655baca0fa2b1416b92a1ca7e8ff0085c5324caf17"
+    },
+    {
+      "slug": "ruby-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ruby-concurrency"
+      },
+      "contentHash": "sha256:35d05fb496f22539574c7321bf5a4f79e034666cfbf1a61d81fffba5ed68458d"
+    },
+    {
+      "slug": "ruby-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ruby-idioms"
+      },
+      "contentHash": "sha256:2a7465166d8ba1203771af3271b7ec17d6ed3fb8d842e1c448fbdcd7f7c9a447"
+    },
+    {
+      "slug": "ruby-rails-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ruby-rails-patterns"
+      },
+      "contentHash": "sha256:be156cf824b6b40a50ce11f6830b3eb6c0ead7a6f3fd0720f36cbe2c81e493c9"
+    },
+    {
+      "slug": "ruby-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/ruby-testing"
+      },
+      "contentHash": "sha256:480dcfdf2ec7826b181b5d80a683cc3604f8071546259b5f8b28ba798d48a038"
+    },
+    {
       "slug": "rust-async-tokio",
       "version": "0.1.0",
       "source": {
@@ -1289,6 +1640,42 @@
       "contentHash": "sha256:af31b47bc4499d9f8406a8fc1e9f8ded6424c2a26e2dc9af072418df1d3847c7"
     },
     {
+      "slug": "scala-build-sbt-mill",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/scala-build-sbt-mill"
+      },
+      "contentHash": "sha256:2573679b7e6df3babd60e90e2c72df64998b8aded3dde82f7c09de0a7b090dcb"
+    },
+    {
+      "slug": "scala-functional-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/scala-functional-concurrency"
+      },
+      "contentHash": "sha256:12d3cf97afe1fa8373a40708d07ed1c8932a49b73646716749aebefbbc2e4c9e"
+    },
+    {
+      "slug": "scala-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/scala-idioms"
+      },
+      "contentHash": "sha256:f84406f8cf598645c08f3bcdf7b9c45a8102521a3636f56b342530df7c2679e2"
+    },
+    {
+      "slug": "scala-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/scala-testing"
+      },
+      "contentHash": "sha256:b26bcb4133f75f2d956b5d77c8c3717d08218216aabdc0d2dfbaab9dbc4dbdb2"
+    },
+    {
       "slug": "secrets-hygiene",
       "version": "0.1.0",
       "source": {
@@ -1316,6 +1703,33 @@
         "path": "skills/seo-audit"
       },
       "contentHash": "sha256:ab4945f1ed7edd492f247c9234f5fa2e11f3e5d864d36236a98fb294b348f5f8"
+    },
+    {
+      "slug": "shader-cross-platform",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/shader-cross-platform"
+      },
+      "contentHash": "sha256:f77046685035e28ca16d28101f5227964357fafcb9efc788e3c9e9cdcfed7967"
+    },
+    {
+      "slug": "shader-hlsl-glsl-wgsl",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/shader-hlsl-glsl-wgsl"
+      },
+      "contentHash": "sha256:abc80ff633a2595fa1d91b48c5a97866f32d4daf4a4e0cc80ac767a7a80d06d0"
+    },
+    {
+      "slug": "shader-performance-profiling",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/shader-performance-profiling"
+      },
+      "contentHash": "sha256:9a0ebc4e875d999f78459abb57838f3dbecda928642b4e2e10dce98697359a04"
     },
     {
       "slug": "shell-scripting",
@@ -1347,6 +1761,42 @@
       "contentHash": "sha256:11576b5640b1242a29061bdf50359d9a014cfddaed71b844a3beac56af56b35b"
     },
     {
+      "slug": "solidity-gas-optimization",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/solidity-gas-optimization"
+      },
+      "contentHash": "sha256:8b4581d5c923d88cccc7470060f0f4cce34e3dbf125589b88a855010611f829f"
+    },
+    {
+      "slug": "solidity-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/solidity-idioms"
+      },
+      "contentHash": "sha256:31d4857c2a5d89e9b8d5e36ca2f95f42bd009638b740851e4cd3ae882d6b7903"
+    },
+    {
+      "slug": "solidity-security",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/solidity-security"
+      },
+      "contentHash": "sha256:76feff04de18793f0e3ff714aeef529bd16df59ae3e234b70117bbd2fa535147"
+    },
+    {
+      "slug": "solidity-testing-foundry",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/solidity-testing-foundry"
+      },
+      "contentHash": "sha256:301c51b8de5ded8dbda444725ec93620c16743aadf30c3859e8c9665891d9da9"
+    },
+    {
       "slug": "source-citation",
       "version": "0.1.0",
       "source": {
@@ -1354,6 +1804,51 @@
         "path": "content/source-citation"
       },
       "contentHash": "sha256:6caa73026635d849769b36452f6a08126aedcabb32e34940a9281aa2ac41d688"
+    },
+    {
+      "slug": "sql-indexing-tuning",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/sql-indexing-tuning"
+      },
+      "contentHash": "sha256:ee06e62a156bc9a4b0119b5f3b9cdcd11428b9a9d6ff5d35e1979371ddf581bb"
+    },
+    {
+      "slug": "sql-query-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/sql-query-patterns"
+      },
+      "contentHash": "sha256:03b93384354181fde9b15ecb604884c1ed7a2702b3d25783183b3c9e34e79892"
+    },
+    {
+      "slug": "sql-schema-migrations",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/sql-schema-migrations"
+      },
+      "contentHash": "sha256:7de1528a234b94b5e05da5137b8f20637478e0b903c0292a93ebdb6263946169"
+    },
+    {
+      "slug": "sql-testing-validation",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/sql-testing-validation"
+      },
+      "contentHash": "sha256:f2fedec6a56fa4c8ed8d42d4129282b2804cff2d2ea7e3bd929d8f1e52cefeed"
+    },
+    {
+      "slug": "sql-transactions-locking",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/sql-transactions-locking"
+      },
+      "contentHash": "sha256:151f08ad34e9cb540229454ca41adb5c0d5b61c5888770439646286928b86195"
     },
     {
       "slug": "steam-workshop-publish",
@@ -1372,6 +1867,51 @@
         "path": "content/summarize-report"
       },
       "contentHash": "sha256:f9f6cf3197dc5940a2737071968276944077b03130a427044b315e129badf548"
+    },
+    {
+      "slug": "swift-concurrency",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/swift-concurrency"
+      },
+      "contentHash": "sha256:082515a3d7d885f9cbce2181d961292deaa97bfa1d7c729d0869777cb23bdc83"
+    },
+    {
+      "slug": "swift-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/swift-idioms"
+      },
+      "contentHash": "sha256:f97a4d8c66c7ca571e5f3702db970c7d133a7d3a1b72e22b6e260791f4d7cefb"
+    },
+    {
+      "slug": "swift-package-manager",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/swift-package-manager"
+      },
+      "contentHash": "sha256:172c6ca685a5a29cd161368c47884ec43533cb01b984cb9001dcfe600b40852e"
+    },
+    {
+      "slug": "swift-swiftui-patterns",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/swift-swiftui-patterns"
+      },
+      "contentHash": "sha256:8cbc1872c3e449d4b608c47e73f6628ad7281df5e94e17d77697995451b41f6b"
+    },
+    {
+      "slug": "swift-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/swift-testing"
+      },
+      "contentHash": "sha256:549a930dd45cf20dfafa9634dff588e70561cc9838624abbc6e267a82d2c3ffd"
     },
     {
       "slug": "systematic-debugging",
@@ -1688,6 +2228,42 @@
         "path": "content/xlsx"
       },
       "contentHash": "sha256:a6e93e2a1a7588a7d29a84b743cf3e91bf18f332074348cdc02f166dea7c93e4"
+    },
+    {
+      "slug": "zig-allocators-memory",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/zig-allocators-memory"
+      },
+      "contentHash": "sha256:79953b4cd739be41342152463510f2b4fd40de818a03944eff5ecc32a1c93a6f"
+    },
+    {
+      "slug": "zig-build-system",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/zig-build-system"
+      },
+      "contentHash": "sha256:c62042f61364e5c79f15a2be779618db90953d7834a521719be914790a3402a8"
+    },
+    {
+      "slug": "zig-idioms",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/zig-idioms"
+      },
+      "contentHash": "sha256:91083dc16bb8d70d674c40a8afaad5031bac1ac3d90b793c0a0fa1769a890b71"
+    },
+    {
+      "slug": "zig-testing",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/zig-testing"
+      },
+      "contentHash": "sha256:427faefa6bb8b061dc88ce837b11dce33490523307703b3fb83132940b6e842b"
     }
   ]
 }
