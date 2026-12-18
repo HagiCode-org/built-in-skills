@@ -74,6 +74,8 @@ A kit may carry an icon so that it is easy to recognise in the client. The serve
 - The file is a square 256x256 AVIF of at most 30 KiB. `verify` reports `kit-icon-missing` (declared, no file) and `kit-icon-invalid` (wrong name, not an AVIF, wrong size or too heavy).
 - Icons are drawn by the Codex CLI's built-in image tool. The shared style and one `subject` and `accent` per kit are in `art/kit-icons.json`; `art/` is not publishable and is never packaged. Render with the `monospec-repo-icons` skill's `render-icons.mjs --manifest art/kit-icons.json --out <dir>`, look at every result, then copy `<dir>/<kit-id>.avif` to `content/.kits/<kit-id>/icon.avif` and add the `icon` line to `kit.json`. Re-render with `--force` only for the icon that is wrong; a style change means re-rendering all of them.
 
+- The Core Skill Kit (`default`) is not a folder here, so its icon is not in `content/`. `art/kit-icons.json` holds its subject under the key `default`, and the rendered AVIF ships inside the server as `repos/hagicode-core/src/PCode.Application/Resources/core-kit-icon.avif` (embedded resource, served on the Core kit by `SkillKitService`). To redraw it, render that key and replace that file.
+
 ### Skill icons
 
 Every built-in skill may carry a picture, so it is easy to recognise in the client's skill lists, previews and the Hero loadout. The server passes the file to the web client unchanged, so the client draws no picture of its own, and a skill without a picture shows the first letters of its name.
