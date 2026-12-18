@@ -39,6 +39,7 @@ The tool is standard library only. `verify` and `audit` also import the release 
 - `visualise` comes from `HagiCode-org/skills-visualise`. Do not edit its files here without updating its lock entry from a committed ref in that repository. Do not edit or commit in `repos/skills-visualise` from this repository.
 - A skill copied from another project needs its upstream license file in its folder (and a `NOTICE` file when upstream has one) and a row in `THIRD-PARTY-NOTICES.md`. When upstream has no license file, add a `LICENSE-NOTICE.md` instead and invent no copyright line. `tests/test_built_in_skills.py` fails when a lock source is missing from `THIRD-PARTY-NOTICES.md`.
 - Upstream copies (lock `source.type` `github`, except `hagi`) are changed with `update`, not by hand. After a hand edit of one, run `capture-patches <slug>` so the edit survives the next update. `update` never commits.
+- CI: `.gitea/workflows/sync-main.yml` (the only workflow here) pushes `main` to GitHub on each push to `main` and every 30 minutes. It is fast-forward only and never force-pushes; it needs the `GH_SYNC_TOKEN` secret. Do not change it unless the user asks.
 - Do not commit or push unless the user asks.
 
 See `README.md` for the layout, the hash rule and the update workflow.
