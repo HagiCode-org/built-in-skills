@@ -689,6 +689,262 @@
     "deprecation-and-migration": {
       "subject": "a box with an arrow moving from an old block to a new block, for migration and deprecation",
       "accent": "#2dd4bf"
+    },
+    "java-idioms": {
+      "subject": "a clean geometric symbol for Java idioms",
+      "accent": "#fb923c"
+    },
+    "java-concurrency": {
+      "subject": "a clean geometric symbol for Java concurrency",
+      "accent": "#fb923c"
+    },
+    "java-spring-patterns": {
+      "subject": "a clean geometric symbol for Java Spring Boot patterns",
+      "accent": "#fb923c"
+    },
+    "java-testing": {
+      "subject": "a clean geometric symbol for Java testing",
+      "accent": "#fb923c"
+    },
+    "java-build-maven-gradle": {
+      "subject": "a clean geometric symbol for Java build with Maven and Gradle",
+      "accent": "#fb923c"
+    },
+    "cpp-modern-idioms": {
+      "subject": "a clean geometric symbol for Modern C++ idioms",
+      "accent": "#60a5fa"
+    },
+    "cpp-memory-safety": {
+      "subject": "a clean geometric symbol for C and C++ memory safety",
+      "accent": "#60a5fa"
+    },
+    "cpp-concurrency": {
+      "subject": "a clean geometric symbol for C++ concurrency",
+      "accent": "#60a5fa"
+    },
+    "cpp-cmake-packaging": {
+      "subject": "a clean geometric symbol for C++ CMake and packaging",
+      "accent": "#60a5fa"
+    },
+    "cpp-testing": {
+      "subject": "a clean geometric symbol for C++ testing",
+      "accent": "#60a5fa"
+    },
+    "kotlin-idioms": {
+      "subject": "a clean geometric symbol for Kotlin idioms",
+      "accent": "#a78bfa"
+    },
+    "kotlin-coroutines": {
+      "subject": "a clean geometric symbol for Kotlin coroutines",
+      "accent": "#a78bfa"
+    },
+    "kotlin-kmp-gradle": {
+      "subject": "a clean geometric symbol for Kotlin Gradle and Multiplatform",
+      "accent": "#a78bfa"
+    },
+    "kotlin-testing": {
+      "subject": "a clean geometric symbol for Kotlin testing",
+      "accent": "#a78bfa"
+    },
+    "kotlin-backend-ktor-spring": {
+      "subject": "a clean geometric symbol for Kotlin backend with Ktor and Spring",
+      "accent": "#a78bfa"
+    },
+    "swift-idioms": {
+      "subject": "a clean geometric symbol for Swift idioms",
+      "accent": "#fb923c"
+    },
+    "swift-concurrency": {
+      "subject": "a clean geometric symbol for Swift concurrency",
+      "accent": "#fb923c"
+    },
+    "swift-swiftui-patterns": {
+      "subject": "a clean geometric symbol for SwiftUI patterns",
+      "accent": "#fb923c"
+    },
+    "swift-testing": {
+      "subject": "a clean geometric symbol for Swift testing",
+      "accent": "#fb923c"
+    },
+    "swift-package-manager": {
+      "subject": "a clean geometric symbol for Swift Package Manager",
+      "accent": "#fb923c"
+    },
+    "php-modern-idioms": {
+      "subject": "a clean geometric symbol for Modern PHP idioms",
+      "accent": "#818cf8"
+    },
+    "php-laravel-symfony": {
+      "subject": "a clean geometric symbol for PHP Laravel and Symfony patterns",
+      "accent": "#818cf8"
+    },
+    "php-static-analysis": {
+      "subject": "a clean geometric symbol for PHP static analysis",
+      "accent": "#818cf8"
+    },
+    "php-testing": {
+      "subject": "a clean geometric symbol for PHP testing",
+      "accent": "#818cf8"
+    },
+    "php-composer-packaging": {
+      "subject": "a clean geometric symbol for PHP Composer packaging",
+      "accent": "#818cf8"
+    },
+    "ruby-idioms": {
+      "subject": "a clean geometric symbol for Ruby idioms",
+      "accent": "#f43f5e"
+    },
+    "ruby-rails-patterns": {
+      "subject": "a clean geometric symbol for Ruby on Rails patterns",
+      "accent": "#f43f5e"
+    },
+    "ruby-concurrency": {
+      "subject": "a clean geometric symbol for Ruby concurrency",
+      "accent": "#f43f5e"
+    },
+    "ruby-testing": {
+      "subject": "a clean geometric symbol for Ruby testing",
+      "accent": "#f43f5e"
+    },
+    "ruby-bundler-gems": {
+      "subject": "a clean geometric symbol for Ruby Bundler and gems",
+      "accent": "#f43f5e"
+    },
+    "dart-idioms": {
+      "subject": "a clean geometric symbol for Dart idioms",
+      "accent": "#38bdf8"
+    },
+    "dart-async-isolates": {
+      "subject": "a clean geometric symbol for Dart async and isolates",
+      "accent": "#38bdf8"
+    },
+    "dart-flutter-patterns": {
+      "subject": "a clean geometric symbol for Dart and Flutter patterns",
+      "accent": "#38bdf8"
+    },
+    "dart-testing": {
+      "subject": "a clean geometric symbol for Dart and Flutter testing",
+      "accent": "#38bdf8"
+    },
+    "dart-pub-packaging": {
+      "subject": "a clean geometric symbol for Dart pub and packaging",
+      "accent": "#38bdf8"
+    },
+    "sql-query-patterns": {
+      "subject": "a clean geometric symbol for SQL query patterns",
+      "accent": "#22d3ee"
+    },
+    "sql-indexing-tuning": {
+      "subject": "a clean geometric symbol for SQL indexing and tuning",
+      "accent": "#22d3ee"
+    },
+    "sql-schema-migrations": {
+      "subject": "a clean geometric symbol for SQL schema migrations",
+      "accent": "#22d3ee"
+    },
+    "sql-transactions-locking": {
+      "subject": "a clean geometric symbol for SQL transactions and locking",
+      "accent": "#22d3ee"
+    },
+    "sql-testing-validation": {
+      "subject": "a clean geometric symbol for SQL testing and validation",
+      "accent": "#22d3ee"
+    },
+    "zig-idioms": {
+      "subject": "a clean geometric symbol for Zig idioms",
+      "accent": "#fbbf24"
+    },
+    "zig-allocators-memory": {
+      "subject": "a clean geometric symbol for Zig allocators and memory",
+      "accent": "#fbbf24"
+    },
+    "zig-build-system": {
+      "subject": "a clean geometric symbol for Zig build system",
+      "accent": "#fbbf24"
+    },
+    "zig-testing": {
+      "subject": "a clean geometric symbol for Zig testing",
+      "accent": "#fbbf24"
+    },
+    "elixir-idioms": {
+      "subject": "a clean geometric symbol for Elixir idioms",
+      "accent": "#c084fc"
+    },
+    "elixir-otp-concurrency": {
+      "subject": "a clean geometric symbol for Elixir OTP concurrency",
+      "accent": "#c084fc"
+    },
+    "elixir-phoenix-ecto": {
+      "subject": "a clean geometric symbol for Elixir Phoenix and Ecto",
+      "accent": "#c084fc"
+    },
+    "elixir-testing": {
+      "subject": "a clean geometric symbol for Elixir testing",
+      "accent": "#c084fc"
+    },
+    "scala-idioms": {
+      "subject": "a clean geometric symbol for Scala idioms",
+      "accent": "#ef4444"
+    },
+    "scala-functional-concurrency": {
+      "subject": "a clean geometric symbol for Scala functional concurrency",
+      "accent": "#ef4444"
+    },
+    "scala-build-sbt-mill": {
+      "subject": "a clean geometric symbol for Scala builds with sbt and Mill",
+      "accent": "#ef4444"
+    },
+    "scala-testing": {
+      "subject": "a clean geometric symbol for Scala testing",
+      "accent": "#ef4444"
+    },
+    "solidity-idioms": {
+      "subject": "a clean geometric symbol for Solidity idioms",
+      "accent": "#a78bfa"
+    },
+    "solidity-security": {
+      "subject": "a clean geometric symbol for Solidity security",
+      "accent": "#a78bfa"
+    },
+    "solidity-gas-optimization": {
+      "subject": "a clean geometric symbol for Solidity gas optimization",
+      "accent": "#a78bfa"
+    },
+    "solidity-testing-foundry": {
+      "subject": "a clean geometric symbol for Solidity testing with Foundry",
+      "accent": "#a78bfa"
+    },
+    "shader-hlsl-glsl-wgsl": {
+      "subject": "a clean geometric symbol for Shader idioms (HLSL, GLSL, WGSL)",
+      "accent": "#34d399"
+    },
+    "gpu-compute-cuda": {
+      "subject": "a clean geometric symbol for GPU compute and CUDA",
+      "accent": "#34d399"
+    },
+    "shader-performance-profiling": {
+      "subject": "a clean geometric symbol for Shader performance and profiling",
+      "accent": "#34d399"
+    },
+    "shader-cross-platform": {
+      "subject": "a clean geometric symbol for Cross-platform shader conventions",
+      "accent": "#34d399"
+    },
+    "r-idioms-tidyverse": {
+      "subject": "a clean geometric symbol for R idioms and tidyverse",
+      "accent": "#60a5fa"
+    },
+    "r-data-visualization": {
+      "subject": "a clean geometric symbol for R data visualization with ggplot2",
+      "accent": "#60a5fa"
+    },
+    "r-packages-renv": {
+      "subject": "a clean geometric symbol for R packages and renv",
+      "accent": "#60a5fa"
+    },
+    "r-testing-testthat": {
+      "subject": "a clean geometric symbol for R testing with testthat",
+      "accent": "#60a5fa"
     }
   }
 }

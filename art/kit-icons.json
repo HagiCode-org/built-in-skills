@@ -117,6 +117,62 @@
     "backend-design": {
       "subject": "a stack of server layers with an API plug and a pulse line, for backend design",
       "accent": "#2dd4bf"
+    },
+    "java": {
+      "subject": "a stylized coffee cup with two rising steam curves and a small code bracket, for Java development",
+      "accent": "#fb923c"
+    },
+    "cpp": {
+      "subject": "two interlocking hexagonal brackets with a small plus sign inside, for C and C++ systems programming",
+      "accent": "#60a5fa"
+    },
+    "kotlin": {
+      "subject": "a bold geometric ribbon folded into an angular K shape, for Kotlin development",
+      "accent": "#a78bfa"
+    },
+    "swift": {
+      "subject": "a sleek geometric bird wing soaring upward in two clean curves, for Swift development",
+      "accent": "#fb923c"
+    },
+    "php": {
+      "subject": "a rounded oval badge with angle brackets and a vertical bar, for PHP web development",
+      "accent": "#818cf8"
+    },
+    "ruby": {
+      "subject": "a faceted geometric gemstone cut in bold clean lines, for Ruby development",
+      "accent": "#f43f5e"
+    },
+    "dart": {
+      "subject": "two crisp angled paper-plane chevrons forming a dart tip, for Dart and Flutter development",
+      "accent": "#38bdf8"
+    },
+    "sql": {
+      "subject": "three stacked database cylinder rings with a magnifying glass, for SQL queries and schema design",
+      "accent": "#22d3ee"
+    },
+    "zig": {
+      "subject": "a sharp geometric Z lightning bolt framed by two corner brackets, for Zig systems programming",
+      "accent": "#fbbf24"
+    },
+    "elixir": {
+      "subject": "a geometric droplet with an inner spark, for Elixir and BEAM development",
+      "accent": "#c084fc"
+    },
+    "scala": {
+      "subject": "three stacked diagonal ribbon bars forming a spiral staircase, for Scala development",
+      "accent": "#ef4444"
+    },
+    "solidity": {
+      "subject": "a faceted octahedron crystal split by a clean horizontal line, for Solidity smart contracts",
+      "accent": "#a78bfa"
+    },
+    "shader-gpu": {
+      "subject": "a glowing 3D isometric cube wireframe with a diagonal light beam, for shaders and GPU compute",
+      "accent": "#34d399"
+    },
+    "r": {
+      "subject": "a bold geometric R curve inside an elliptical data ring, for R statistical computing",
+      "accent": "#60a5fa"
     }
   }
 }
