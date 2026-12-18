@@ -7,7 +7,7 @@
 //       [--glossary glossary.json]           enables the soft glossary checks: preferred renderings used (glossary),
 //                                            one rendering shared by several source terms present in the text (term-collision)
 //       [--min-cjk-ratio 0.2]                soft check; use for Chinese/Japanese/Korean targets only
-//       [--cjk-punctuation]                  hard check: no ASCII , . : ; ! ? ( ) right next to CJK text, or between an inline
+//       [--cjk-punctuation]                  hard check: no ASCII , . : ; ! ? ( ) right next to Han/kana text (Hangul is excluded: Korean uses ASCII punctuation), or between an inline
 //                                            code span and following CJK text (full-width expected)
 //
 // Prints JSON {ok, hard:[{check,message}], soft:[{check,message}]}.
@@ -233,7 +233,7 @@ const prose = (x) => x.rest
   .replace(/\]\([^)]*\)/g, "]")
   .replace(/<[^>]+>/g, " ");
 if (opt["cjk-punctuation"]) {
-  const CJK = "\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af";
+  const CJK = "\\u3040-\\u30ff\\u3400-\\u9fff"; // kana + Han only: Hangul (Korean) uses ASCII punctuation
   const withCode = b.rest.replace(/\u0000FENCE\u0000/g, " ").replace(/\]\([^)]*\)/g, "]").replace(/<[^>]+>/g, " ");
   const bad = [...withCode.matchAll(new RegExp(`[${CJK}][,.:;!?]|[${CJK}]\\(|\\)[${CJK}]|\\u0000CODE\\u0000[,;:!?](?=\\s*[${CJK}])`, "g"))];
   if (bad.length) {

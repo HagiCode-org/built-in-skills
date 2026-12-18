@@ -40,7 +40,7 @@
 node SD/scripts/check-translation.mjs <源文档> LD/drafts/<doc> \
   --translatable <frontmatterTranslatable,逗号分隔> \
   --glossary LD/glossary/glossary.json \
-  [--min-cjk-ratio 0.2 --cjk-punctuation]   # profile 里该语言 cjk: true 时两项都加上
+  [--min-cjk-ratio 0.2 --cjk-punctuation]   # profile 里该语言 cjk: true 时两项都加上(标点校验只看汉字与假名,不含韩文:韩语用半角标点)
 ```
 
 在**仓库根目录**运行即可(任务流程里用 `tr.mjs check --job …`,效果相同;校验器会依次从当前目录、译文所在目录、源文所在目录解析 `github-slugger`;全都解析不到时只给 `anchor-check-skipped` 软标记,务必留意它)。

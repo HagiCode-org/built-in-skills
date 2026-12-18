@@ -446,7 +446,7 @@
         "type": "local",
         "path": "content/doc-translation"
       },
-      "contentHash": "sha256:dd3e26f14c6d0572a72fbc0f602b307105283b447a9c15ec9b0b3682c11f79ba"
+      "contentHash": "sha256:934fe784d51abbf6872b66e7b3cbc74d36127be1e2605ccb3a89f5539244147c"
     },
     {
       "slug": "docker",
