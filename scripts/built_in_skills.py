@@ -366,6 +366,67 @@ def _declared_kit_icon(kit_file: Path) -> object:
     return data.get("icon") if isinstance(data, dict) else None
 
 
+KIT_MATCH_KEYS = frozenset({"terms", "phrases", "notTerms", "scenarios", "phases", "minHits"})
+KIT_MATCH_MAX_ENTRIES = 80
+KIT_MATCH_MAX_LENGTH = 64
+KIT_MATCH_MIN_HITS_MAX = 10
+# What the server's prompt tokenizer can produce as one token: an ASCII word, or 2 to 4 Chinese characters.
+_KIT_MATCH_TERM_PATTERN = re.compile(r"^(?:[a-z0-9][a-z0-9\-\.]*|[\u3400-\u9fff]{2,4})$")
+# Scenario keys and proposal phases are lowercase labels the server attaches to a session (never message text).
+_KIT_MATCH_KEY_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+
+def _kit_match_findings(label: str, match: object, shown: str) -> list[Finding]:
+    """Validate the optional ``match`` block of a kit.json: bilingual prompt rules for kits that have no file signature."""
+
+    def bad(message: str) -> list[Finding]:
+        return [Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: match {message}")]
+
+    if not isinstance(match, dict):
+        return bad("must be an object")
+    findings: list[Finding] = []
+    unknown = sorted(set(match) - KIT_MATCH_KEYS)
+    if unknown:
+        findings.extend(bad(f"has unknown keys {unknown}"))
+    counts: dict[str, int] = {}
+    for key in ("terms", "phrases", "notTerms", "scenarios", "phases"):
+        if key not in match:
+            counts[key] = 0
+            continue
+        entries = match[key]
+        if not isinstance(entries, list) or not all(isinstance(entry, str) for entry in entries):
+            findings.extend(bad(f"{key} must be a list of strings"))
+            counts[key] = 0
+            continue
+        if len(entries) > KIT_MATCH_MAX_ENTRIES:
+            findings.extend(bad(f"{key} lists more than {KIT_MATCH_MAX_ENTRIES} entries"))
+        seen: set[str] = set()
+        for entry in entries:
+            if not entry or entry != entry.strip() or entry != entry.lower() or len(entry) > KIT_MATCH_MAX_LENGTH:
+                findings.extend(bad(f"{key} entry {entry!r} must be non-empty, trimmed, lowercase and at most {KIT_MATCH_MAX_LENGTH} characters"))
+            elif key == "terms" and not _KIT_MATCH_TERM_PATTERN.match(entry):
+                findings.extend(bad(f"terms entry {entry!r} must be one ASCII word or 2 to 4 Chinese characters (use phrases for anything longer)"))
+            elif key in ("scenarios", "phases") and not _KIT_MATCH_KEY_PATTERN.match(entry):
+                findings.extend(bad(f"{key} entry {entry!r} must be a lowercase label of letters, digits, '.', '_' or '-'"))
+            elif key == "phrases" and len(entry) < 2:
+                findings.extend(bad(f"phrases entry {entry!r} is too short"))
+            elif entry in seen:
+                findings.extend(bad(f"{key} entry {entry!r} is listed twice"))
+            else:
+                seen.add(entry)
+        counts[key] = len(entries)
+    # Each of scenarios and phases can add at most one hit, however many labels it lists.
+    positive = counts["terms"] + counts["phrases"] + (1 if counts["scenarios"] else 0) + (1 if counts["phases"] else 0)
+    if positive == 0:
+        findings.extend(bad("needs at least one entry in terms, phrases, scenarios or phases"))
+    min_hits = match.get("minHits", 2)
+    if isinstance(min_hits, bool) or not isinstance(min_hits, int) or not 1 <= min_hits <= KIT_MATCH_MIN_HITS_MAX:
+        findings.extend(bad(f"minHits must be an integer from 1 to {KIT_MATCH_MIN_HITS_MAX}"))
+    elif positive and min_hits > positive:
+        findings.extend(bad(f"minHits {min_hits} is more than the {positive} hits reachable from terms, phrases, scenarios and phases"))
+    return findings
+
+
 def _kit_icon_findings(folder: Path, label: str, icon: object, shown: str) -> list[Finding]:
     """Check the icon a kit declares: the fixed file name, the file, the AVIF format, the size and the weight."""
     if icon != KIT_ICON_FILE_NAME:
@@ -454,6 +515,9 @@ def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]
                     findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: tag {tag!r} is listed twice"))
                 else:
                     seen_tags.add(tag)
+
+    if "match" in data:
+        findings.extend(_kit_match_findings(label, data["match"], shown))
 
     skills = data.get("skills")
     if not isinstance(skills, list) or not all(isinstance(slug, str) for slug in skills):

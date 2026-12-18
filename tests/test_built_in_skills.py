@@ -1129,6 +1129,42 @@ class RealContentTests(unittest.TestCase):
             findings = bis.kit_findings(root)
             self.assertTrue(any(f.kind == bis.KIND_KIT_FILE_INVALID and f.slug == ".kits/bad-kit" for f in findings))
 
+    def test_kit_match_validation_accepts_valid_and_rejects_invalid(self) -> None:
+        def findings_for(match: object) -> list:
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "alpha").mkdir(parents=True)
+                (root / "alpha" / "SKILL.md").write_text("---\nname: alpha\ndescription: alpha\n---\n", encoding="utf-8")
+                kit = root / ".kits" / "m-kit"
+                kit.mkdir(parents=True)
+                (kit / "kit.json").write_text(
+                    json.dumps({"schemaVersion": 1, "id": "m-kit", "name": "M", "match": match, "skills": ["alpha"]}),
+                    encoding="utf-8",
+                )
+                return [f for f in bis.kit_findings(root) if f.kind == bis.KIND_KIT_FILE_INVALID]
+
+        self.assertEqual(findings_for({"terms": ["prd", "需求文档"], "phrases": ["user story", "用户故事"], "notTerms": ["kubernetes"], "minHits": 2}), [])
+        self.assertEqual(findings_for({"terms": ["prd", "roadmap"]}), [])
+        self.assertEqual(findings_for({"terms": ["prd"], "scenarios": ["hagitask.research-investigation"], "phases": ["generate"], "minHits": 3}), [])
+        self.assertEqual(findings_for({"scenarios": ["preset.normal-session"], "minHits": 1}), [])
+        for bad in (
+            "text",
+            {},
+            {"terms": ["Prd"]},
+            {"terms": ["two words"]},
+            {"terms": ["需"]},
+            {"terms": ["prd", "prd"]},
+            {"terms": ["prd"], "minHits": 0},
+            {"terms": ["prd"], "minHits": 2},
+            {"terms": ["prd"], "minHits": True},
+            {"terms": ["prd"], "other": 1},
+            {"phrases": "user story"},
+            {"terms": ["prd"], "scenarios": ["Has Space"]},
+            {"terms": ["prd"], "phases": "generate"},
+            {"scenarios": ["a", "b"], "minHits": 2},
+        ):
+            self.assertTrue(findings_for(bad), f"expected a finding for {bad!r}")
+
     def test_programming_language_kits_declare_tag(self) -> None:
         for kit_id in ("dotnet", "rust", "typescript", "python", "go", "lua", "java", "cpp", "kotlin", "swift", "php", "ruby", "dart", "sql", "zig", "elixir", "scala", "solidity", "shader-gpu", "r"):
             data = json.loads((REPO / "content" / ".kits" / kit_id / "kit.json").read_text(encoding="utf-8"))
