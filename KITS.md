@@ -35,6 +35,20 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `python` | `py-idioms`, `py-error-handling`, `py-concurrency`, `py-testing`, `py-packaging`, `py-performance` (own) |
 | `go` | `go-idioms`, `go-error-handling`, `go-concurrency`, `go-testing`, `go-modules-packaging`, `go-performance` (own) |
 | `lua` | `lua-idioms`, `luajit-ffi-performance`, `lua-embedding`, `lua-sandboxing`, `lua-testing-busted` (own), `roblox-luau` (upstream `awesome-gamedev-agent-skills`, Luau) |
+| `java` | `java-idioms`, `java-concurrency`, `java-spring-patterns`, `java-testing`, `java-build-maven-gradle` (own) |
+| `cpp` | `cpp-modern-idioms`, `cpp-memory-safety`, `cpp-concurrency`, `cpp-cmake-packaging`, `cpp-testing` (own) |
+| `kotlin` | `kotlin-idioms`, `kotlin-coroutines`, `kotlin-kmp-gradle`, `kotlin-testing`, `kotlin-backend-ktor-spring` (own) |
+| `swift` | `swift-idioms`, `swift-concurrency`, `swift-swiftui-patterns`, `swift-testing`, `swift-package-manager` (own) |
+| `php` | `php-modern-idioms`, `php-laravel-symfony`, `php-static-analysis`, `php-testing`, `php-composer-packaging` (own) |
+| `ruby` | `ruby-idioms`, `ruby-rails-patterns`, `ruby-concurrency`, `ruby-testing`, `ruby-bundler-gems` (own) |
+| `dart` | `dart-idioms`, `dart-async-isolates`, `dart-flutter-patterns`, `dart-testing`, `dart-pub-packaging` (own) |
+| `sql` | `sql-query-patterns`, `sql-indexing-tuning`, `sql-schema-migrations`, `sql-transactions-locking`, `sql-testing-validation` (own) |
+| `zig` | `zig-idioms`, `zig-allocators-memory`, `zig-build-system`, `zig-testing` (own) |
+| `elixir` | `elixir-idioms`, `elixir-otp-concurrency`, `elixir-phoenix-ecto`, `elixir-testing` (own) |
+| `scala` | `scala-idioms`, `scala-functional-concurrency`, `scala-build-sbt-mill`, `scala-testing` (own) |
+| `solidity` | `solidity-idioms`, `solidity-security`, `solidity-gas-optimization`, `solidity-testing-foundry` (own) |
+| `shader-gpu` | `shader-hlsl-glsl-wgsl`, `gpu-compute-cuda`, `shader-performance-profiling`, `shader-cross-platform` (own) |
+| `r` | `r-idioms-tidyverse`, `r-data-visualization`, `r-packages-renv`, `r-testing-testthat` (own) |
 | `unity` | `unity-csharp-patterns`, `unity-architecture`, `unity-editor-tooling`, `unity-performance`, `unity-ui-toolkit-ugui`, `unity-testing`, `unity-assets-inspection` (own), `locus-unity-bridge` (upstream, Windows only) |
 | `godot` | `gdscript-patterns`, `csharp-godot`, `csharp-signals`, `component-system`, `godot-ui`, `export-pipeline`, `godot-testing` (upstream `jame581/GodotPrompter`) |
 | `game-modding` | `mod-research-prior-art`, `harmony-patching`, `bepinex-plugin`, `unity-mod-runtime-rules`, `mod-packaging-and-release`, `steam-workshop-publish`, `mod-compat-and-dependencies`, `mod-debug-hooks` (own), `unity-modding` (upstream `josiahsiegel/claude-plugin-marketplace`) |
