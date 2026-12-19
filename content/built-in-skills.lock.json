@@ -418,6 +418,17 @@
       "contentHash": "sha256:0198862c9d6093e60982c7f51b5d319e9b1d98ff74aacc4e326a45f8e3631842"
     },
     {
+      "slug": "design-mobile-apps",
+      "version": "f47b51b",
+      "source": {
+        "type": "github",
+        "repository": "designed-by-ai/skills",
+        "ref": "f47b51b1bccec1eb6394709edd0230db0c32863f",
+        "path": "skills/design-mobile-apps"
+      },
+      "contentHash": "sha256:8c5e5f5aeb741bb92ea18cc3c888be51ed619c37565fc7d454d5fe85ef536a89"
+    },
+    {
       "slug": "discover-interview-synthesis",
       "version": "2.3.0",
       "source": {
@@ -840,6 +851,39 @@
         "path": "."
       },
       "contentHash": "sha256:fbd86e7e04032b6f2c0482db1b231eaddb51db689da562a6302d7d4861bbd691"
+    },
+    {
+      "slug": "hyperframes",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/hyperframes"
+      },
+      "contentHash": "sha256:7cc5d76068eef67fd2135ae48f6d744b1351db68c4700cf7d5829f76086f98da"
+    },
+    {
+      "slug": "hyperframes-cli",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/hyperframes-cli"
+      },
+      "contentHash": "sha256:5d5b9bc89458133ca594000aac4a26ec6594406e39430ce4f69b844379548169"
+    },
+    {
+      "slug": "hyperframes-registry",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/hyperframes-registry"
+      },
+      "contentHash": "sha256:486208f5ed878cbad36a8e925a28ceaf55deb1bb858559b97e952a354fe58b2a"
     },
     {
       "slug": "i18n-review",
@@ -1501,6 +1545,17 @@
       "contentHash": "sha256:4e8d4e9f0c2da1cb5d21b2806e6683a10467ee7939b3bb2310cd3812f047df13"
     },
     {
+      "slug": "reddit-automation",
+      "version": "90c852b",
+      "source": {
+        "type": "github",
+        "repository": "flowkit-labs/skills",
+        "ref": "90c852bee7aaf90a914b0ac066264a12690ed8ac",
+        "path": "reddit-automation"
+      },
+      "contentHash": "sha256:6adb23f94d99c683db60f3ed4f1245b43b3669b1e936ce3a077cbc4107de1ad9"
+    },
+    {
       "slug": "release-notes",
       "version": "0.1.0",
       "source": {
@@ -1508,6 +1563,17 @@
         "path": "content/release-notes"
       },
       "contentHash": "sha256:b8879ad86db983a03c804dfa0cb28227b42d0453c75687a5771d1f6a8e391083"
+    },
+    {
+      "slug": "remotion-to-hyperframes",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/remotion-to-hyperframes"
+      },
+      "contentHash": "sha256:fc06ec13ff4ecd018480a1a72fb7b1a37463c3f53040c85e834649f5d06a7b12"
     },
     {
       "slug": "repo-workflow",
@@ -1528,6 +1594,17 @@
         "path": "skills/requesting-code-review"
       },
       "contentHash": "sha256:c85b29b0eb93dc419893428bb59469316d9bd5e756b12d2c418c8fa696216082"
+    },
+    {
+      "slug": "reverse-any-video",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/reverse-any-video"
+      },
+      "contentHash": "sha256:c4a5141c376e4981d8f58c7d36033df167dc1405633749b12cd368bab6cf7451"
     },
     {
       "slug": "roadmap-prioritization",
@@ -1761,6 +1838,17 @@
       "contentHash": "sha256:11576b5640b1242a29061bdf50359d9a014cfddaed71b844a3beac56af56b35b"
     },
     {
+      "slug": "slideshow",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/slideshow"
+      },
+      "contentHash": "sha256:5e452b727e40b74af45ca38b0c1ec88a655fa97fffaa1ea5a94b10474606896f"
+    },
+    {
       "slug": "solidity-gas-optimization",
       "version": "0.1.0",
       "source": {
@@ -1858,6 +1946,17 @@
         "path": "content/steam-workshop-publish"
       },
       "contentHash": "sha256:6d5b284571bfc4629c89d27007e0d3b9945e6b9b045f10cd85e1b760e4a2a197"
+    },
+    {
+      "slug": "style-sampling",
+      "version": "fe27149",
+      "source": {
+        "type": "github",
+        "repository": "heygen-com/hyperframes",
+        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "path": "skills/style-sampling"
+      },
+      "contentHash": "sha256:7f77e7d97540042044f4847ee68ea9ed45688430cdf92701e0f9e6cc21fe4d4e"
     },
     {
       "slug": "summarize-report",
