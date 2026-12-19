@@ -38,6 +38,10 @@
       "subject": "a sheet of paper with a folded corner and three text lines, for document files",
       "accent": "#60a5fa"
     },
+    "hagicode-extend": {
+      "subject": "a git branch graph with a signpost arrow beside a small plug-in puzzle piece, for HagiCode extensions such as the repository workflow",
+      "accent": "#a78bfa"
+    },
     "engineering-core": {
       "subject": "a bug under a magnifying glass with a check mark, for debugging and verification",
       "accent": "#a78bfa"
