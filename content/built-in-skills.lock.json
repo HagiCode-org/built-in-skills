@@ -796,10 +796,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "e77306f5ed6e9c0c20f7b745558866ae40149c1c",
+        "ref": "00eac240a262ca330fd45f35625ff971939408f7",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:63ec36299ebc548bd6e5a7ff25ed160d0f58d7d463e8aa0a7df5a8b918cce555"
+      "contentHash": "sha256:35790ce8cabc8cf5bd46a6cd319f046520885ecea20de3beb167f699db91f148"
     },
     {
       "slug": "hagi18n",
@@ -1136,12 +1136,12 @@
     },
     {
       "slug": "monospecs",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": {
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:58c6699ff313e50c19352392388b907c5abe3dbaba08b068cdd132e9ed263b08"
+      "contentHash": "sha256:75c1107f6b9459578b41c843f89ab108fc38e86a88bfdd156cceeeacc5867e39"
     },
     {
       "slug": "multi-agent-patterns",
@@ -1511,12 +1511,12 @@
     },
     {
       "slug": "repo-workflow",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "source": {
         "type": "local",
         "path": "content/repo-workflow"
       },
-      "contentHash": "sha256:93818e3233d2bcedcb3b1dc7e5fe687eae1876a33365e538430ea7e5ab566969"
+      "contentHash": "sha256:819121d47d2ab7b689de8b16790188dbc40a8f1580a38190d89ca6a29ee6d9d8"
     },
     {
       "slug": "requesting-code-review",

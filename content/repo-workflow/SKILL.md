@@ -1,18 +1,23 @@
 ---
 name: repo-workflow
-description: "Use before the first edit of a file in any repository of a MonoSpecs project (a repository listed in `.hagicode/monospecs.yaml`), and again before committing, pushing, creating a branch, opening a pull request or syncing a remote there, by Super Commit or by plain git. Reads the repository's workflow form (`metadata.workflow`) and gives the process for that form: where to push, what never to do, which forms allow no edit at all. Triggers on edit, modify, change code, start a task, commit, push, pull request, branch, git workflow, workflow form, 修改, 改代码, 开始任务, 提交, 提交代码, 提交并推送, 推送到远端, 提交前, 推送前, 工作流形态."
+description: "Use before the first edit of a file in any repository of a MonoSpecs project (a repository listed in `.hagicode/monospecs.yaml`), and again before committing, pushing, creating a branch, opening a pull request or syncing a remote there, by Super Commit or by plain git. Reads the repository's workflow form (its `workflow` setting for the `hagicode-extend` kit) and gives the process for that form: where to push, what never to do, which forms allow no edit at all. Triggers on edit, modify, change code, start a task, commit, push, pull request, branch, git workflow, workflow form, 修改, 改代码, 开始任务, 提交, 提交代码, 提交并推送, 推送到远端, 提交前, 推送前, 工作流形态."
 ---
 
 # Repo workflow
 
-Each repository in `.hagicode/monospecs.yaml` can carry a **workflow form**: how the user works with that repository's Git. Check it before you first change a file in a repository, not only when you commit: some forms allow no edit, or no edit on the shared branch, and by commit time the change already exists. Following the form means you follow the user's real process instead of guessing from the Git state.
+Each repository can carry a **workflow form**: how the user works with that repository's Git. A repository declares it in its own `.hagicode/project.yaml`, and each repository speaks only for itself, so two repositories in one session can have two different forms:
+
+```yaml
+skillKits:
+  - hagicode-extend: { workflow: local-hub-source }
+``` Check it before you first change a file in a repository, not only when you commit: some forms allow no edit, or no edit on the shared branch, and by commit time the change already exists. Following the form means you follow the user's real process instead of guessing from the Git state.
 
 ## Before the first edit, and again before you commit or push
 
-1. Read the repository's `metadata.workflow` in `.hagicode/monospecs.yaml`.
+1. Read the repository's `workflow` setting from the `<kit_scope kit="hagicode-extend">` list in the system message: one line per repository, such as `- repos/web: workflow=local-hub-source`. Use the line of the repository you are about to change, and repeat the check for each repository when a task changes several. When the session gives no such list (an older server), read the repository's `metadata.workflow` in `.hagicode/monospecs.yaml` instead.
 2. Find its form in the table below. Never do what the "Never" column lists, edits included. At the end of the task follow the "Commit and push" column.
 3. Compare the form with the Git state (`git remote -v`, the current branch). Stop and ask the user, without editing, committing or pushing, when:
-   - the repository has no `metadata.workflow`;
+   - the repository is not listed or has no `workflow` setting (and, with an older server, no `metadata.workflow`);
    - the name is not in the table;
    - the Git state contradicts the form, for example the form says commits go to `origin` and the clone has no `origin`, or the form needs an `upstream` remote and there is none.
 4. Read-only work (status, log, diff, fetch) never needs this check.
@@ -21,7 +26,7 @@ How the user prepares a working copy for a task (a separate working tree, a new 
 
 A request from the user that names a branch, remote or flow explicitly wins over the form, but tell the user when it differs from what the form says. If the user has a skill of their own that describes their Git workflow (host names, extra steps, exceptions), read it as well. It adds to this table; where the two disagree, the user's skill wins.
 
-The label is one string and is read-only for you. Setting or changing it is an edit of `.hagicode/monospecs.yaml`: use the `monospecs` skill, and only when the user asked. The names below are the whole set. Do not invent a name and do not map one name to another.
+The setting is one string and is read-only for you. Setting or changing it is an edit of the repository's `.hagicode/project.yaml` (or, for the older label, of `.hagicode/monospecs.yaml` with the `monospecs` skill), and only when the user asked. The names below are the whole set. Do not invent a name and do not map one name to another.
 
 ## Terms
 

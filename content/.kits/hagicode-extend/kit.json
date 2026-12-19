@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "hagicode-extend",
   "name": "HagiCode Extend",
+  "icon": "icon.avif",
   "skills": [
     "repo-workflow"
   ],
-  "directive": "<repository_workflow>\nSome repositories listed in `.hagicode/monospecs.yaml` carry a `metadata.workflow` label that names how the user works with that repository's Git.\nBefore you edit a file in such a repository, and again before you commit, push or open a pull request there, read its label and follow the built-in `repo-workflow` skill (`hagi:repo-workflow`) for that form. Do this even when the request does not mention Git.\nA Git workflow skill of the user's own is read as well; where it differs, it wins. Read-only work (status, log, diff, fetch) needs no check.\nIf the skill is not available, ask the user before you edit a repository whose label you cannot interpret.\n</repository_workflow>"
+  "directive": "<repository_workflow>\nRepositories in this session that declare the `hagicode-extend` kit are listed in the `kit_scope` block below, each with its own `workflow` setting: how the user works with that repository's Git. Repositories can have different forms, so read the line of the repository you are working in.\nBefore you edit a file in a listed repository, and again before you commit, push or open a pull request there, follow the built-in `repo-workflow` skill (`hagi:repo-workflow`) for that repository's form. Do this even when the request does not mention Git.\nA Git workflow skill of the user's own is read as well; where it differs, it wins. Read-only work (status, log, diff, fetch) needs no check.\nIf the skill is not available, or a repository you are about to change is not listed or has no `workflow` setting, ask the user before you edit it.\n</repository_workflow>"
 }
