@@ -1,6 +1,6 @@
 # Skill Kit catalog
 
-The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". The server also has one fixed, read-only Core Skill Kit (`default`) that every Hero loads before the kits it is bound to. Its members are set in the server, not in a folder here: `hagi`, `monospecs`, `repo-workflow`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`. A skill that is in no kit and not in the core kit is loaded only by a Hero whose bound kit lists it.
+The Skill Kits that ship with the built-in skill set. A kit is a folder under `content/.kits/` and may list only skills that exist under `content/`. The rules for kits are in `README.md`, section "Skill Kits". The server also has one fixed, read-only Core Skill Kit (`default`) that every Hero loads before the kits it is bound to. Its members are set in the server, not in a folder here: `hagi`, `monospecs`, `create-private-repo-into-monospec`, `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review`, `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `visualise`, `impeccable` and `humanizer`. A skill that is in no kit and not in the core kit is loaded only by a Hero whose bound kit lists it.
 
 Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the rules are in `README.md`, section "Kit icons". Every kit has an icon.
 
@@ -17,6 +17,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | --- | --- |
 | `designer` | `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise`, `epic-infographics` |
 | `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own) |
+| `hagicode-extend` | `repo-workflow` (own) |
 | `engineering-core` | `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` (upstream `obra/superpowers`), `ponytail`, `ponytail-review` |
 | `writer` | `humanizer`, `copywriting`, `copy-editing` (upstream `marketingskills`), `internal-comms` (upstream `anthropics/skills`), `chinese-writing-style` (own) |
 | `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
