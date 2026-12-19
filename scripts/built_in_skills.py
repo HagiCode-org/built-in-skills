@@ -366,6 +366,18 @@ def _declared_kit_icon(kit_file: Path) -> object:
     return data.get("icon") if isinstance(data, dict) else None
 
 
+KIT_DIRECTIVE_MAX_LENGTH = 4000
+
+
+def _kit_directive_findings(label: str, directive: object, shown: str) -> list[Finding]:
+    """Validate the optional ``directive`` of a kit.json: the text the server adds to the system message when the kit is declared."""
+    if not isinstance(directive, str) or not directive.strip():
+        return [Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: directive must be a non-empty string")]
+    if len(directive) > KIT_DIRECTIVE_MAX_LENGTH:
+        return [Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: directive is {len(directive)} characters, over the {KIT_DIRECTIVE_MAX_LENGTH} character limit")]
+    return []
+
+
 KIT_MATCH_KEYS = frozenset({"terms", "phrases", "notTerms", "scenarios", "phases", "minHits"})
 KIT_MATCH_MAX_ENTRIES = 80
 KIT_MATCH_MAX_LENGTH = 64
@@ -515,6 +527,9 @@ def _kit_folder_findings(folder: Path, skill_slugs: set[str], seen_ids: set[str]
                     findings.append(Finding(label, KIND_KIT_FILE_INVALID, f"kit id {shown}: tag {tag!r} is listed twice"))
                 else:
                     seen_tags.add(tag)
+
+    if "directive" in data:
+        findings.extend(_kit_directive_findings(label, data["directive"], shown))
 
     if "match" in data:
         findings.extend(_kit_match_findings(label, data["match"], shown))

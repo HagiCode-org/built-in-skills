@@ -1017,13 +1017,20 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "writer", "zig"])
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode-extend", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "writer", "zig"])
         core = json.loads((content / bis.KITS_DIR_NAME / "engineering-core" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(core["id"], "engineering-core")
         self.assertEqual(
             core["skills"],
             ["systematic-debugging", "verification-before-completion", "brainstorming", "writing-plans", "test-driven-development", "requesting-code-review", "ponytail", "ponytail-review"],
         )
+        extend = json.loads((content / bis.KITS_DIR_NAME / "hagicode-extend" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(extend["id"], "hagicode-extend")
+        self.assertEqual(extend["name"], "HagiCode Extend")
+        self.assertEqual(extend["skills"], ["repo-workflow"])
+        self.assertIn("hagi:repo-workflow", extend["directive"])
+        self.assertTrue(extend["directive"].startswith("<repository_workflow>"))
+        self.assertTrue(extend["directive"].endswith("</repository_workflow>"))
         kit = json.loads((content / bis.KITS_DIR_NAME / "designer" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(kit["id"], "designer")
         self.assertEqual(kit["name"], "Designer")
@@ -1163,6 +1170,25 @@ class RealContentTests(unittest.TestCase):
             {"terms": ["prd"], "phases": "generate"},
             {"scenarios": ["a", "b"], "minHits": 2},
         ):
+            self.assertTrue(findings_for(bad), f"expected a finding for {bad!r}")
+
+    def test_kit_directive_validation_accepts_text_and_rejects_the_rest(self) -> None:
+        def findings_for(directive: object) -> list:
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "alpha").mkdir(parents=True)
+                (root / "alpha" / "SKILL.md").write_text("---\nname: alpha\ndescription: alpha\n---\n", encoding="utf-8")
+                kit = root / ".kits" / "d-kit"
+                kit.mkdir(parents=True)
+                (kit / "kit.json").write_text(
+                    json.dumps({"schemaVersion": 1, "id": "d-kit", "name": "D", "directive": directive, "skills": ["alpha"]}),
+                    encoding="utf-8",
+                )
+                return [f for f in bis.kit_findings(root) if f.kind == bis.KIND_KIT_FILE_INVALID]
+
+        self.assertEqual(findings_for("Read `alpha` before you edit a file here."), [])
+        self.assertEqual(findings_for("x" * bis.KIT_DIRECTIVE_MAX_LENGTH), [])
+        for bad in ("", "   ", 3, ["text"], None, "x" * (bis.KIT_DIRECTIVE_MAX_LENGTH + 1)):
             self.assertTrue(findings_for(bad), f"expected a finding for {bad!r}")
 
     def test_programming_language_kits_declare_tag(self) -> None:
