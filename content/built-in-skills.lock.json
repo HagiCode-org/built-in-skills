@@ -1185,7 +1185,7 @@
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:75c1107f6b9459578b41c843f89ab108fc38e86a88bfdd156cceeeacc5867e39"
+      "contentHash": "sha256:b50187e375f60879b801c3350ed6436adbf2f8f6a24de2dc744372c667696c2f"
     },
     {
       "slug": "multi-agent-patterns",
@@ -1574,6 +1574,15 @@
         "path": "skills/remotion-to-hyperframes"
       },
       "contentHash": "sha256:fc06ec13ff4ecd018480a1a72fb7b1a37463c3f53040c85e834649f5d06a7b12"
+    },
+    {
+      "slug": "repo-kit-binding",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/repo-kit-binding"
+      },
+      "contentHash": "sha256:ee4c8abcb77124490adb932d1a8a50699db7f6f492d9833c025a040ec5a15881"
     },
     {
       "slug": "repo-workflow",

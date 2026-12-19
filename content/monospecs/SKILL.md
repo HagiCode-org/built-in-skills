@@ -19,6 +19,7 @@ description: Use when the user wants to initialize, inspect, validate or change 
 | Remove an entry | `hagi monospecs remove <path>` (the checkout stays) |
 | Reorder by activity | `hagi monospecs activity --json`, then `reorder` and `set --collapse-to-more` (see below) |
 | Declare Skill Kits, name or icon of a repository | `hagi project-file set --root repos/<name> ...` |
+| Review which Skill Kits a repository should bind, and bind them | load the `repo-kit-binding` skill (Core Skill Kit); it scans the repository, proposes Kits and applies them after confirmation |
 
 Use `--dry-run` first when unsure.
 

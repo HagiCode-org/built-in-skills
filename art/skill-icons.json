@@ -438,6 +438,10 @@
       "subject": "a scroll with a version tag and a bullet list, for release notes",
       "accent": "#a78bfa"
     },
+    "repo-kit-binding": {
+      "subject": "a repository folder with three puzzle-piece skill kit badges snapping onto it and a check mark, for binding skill kits to a repository",
+      "accent": "#a78bfa"
+    },
     "repo-workflow": {
       "subject": "a git branch graph with a signpost arrow, for choosing the right git workflow",
       "accent": "#a78bfa"
