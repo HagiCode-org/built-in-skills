@@ -796,10 +796,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "f29515a4c2757483e4eb7603adcf87cd4e7c1d31",
+        "ref": "e77306f5ed6e9c0c20f7b745558866ae40149c1c",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:02d024804d688b0e79ab86aaee4e81025b94a22160f5260bfd05a5979a751271"
+      "contentHash": "sha256:63ec36299ebc548bd6e5a7ff25ed160d0f58d7d463e8aa0a7df5a8b918cce555"
     },
     {
       "slug": "hagi18n",
