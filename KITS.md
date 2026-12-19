@@ -18,7 +18,6 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `designer` | `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise`, `epic-infographics` |
 | `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own) |
 | `hagicode-extend` | `repo-workflow` (own) |
-| `engineering-core` | `systematic-debugging`, `verification-before-completion`, `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` (upstream `obra/superpowers`), `ponytail`, `ponytail-review` |
 | `writer` | `humanizer`, `copywriting`, `copy-editing` (upstream `marketingskills`), `internal-comms` (upstream `anthropics/skills`), `chinese-writing-style` (own) |
 | `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
 | `marketing` | `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling` (upstream `marketingskills`), `reddit-automation` (upstream `flowkit-labs/skills`) |
