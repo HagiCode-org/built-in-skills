@@ -42,10 +42,6 @@
       "subject": "a git branch graph with a signpost arrow beside a small plug-in puzzle piece, for HagiCode extensions such as the repository workflow",
       "accent": "#a78bfa"
     },
-    "engineering-core": {
-      "subject": "a bug under a magnifying glass with a check mark, for debugging and verification",
-      "accent": "#a78bfa"
-    },
     "frontend": {
       "subject": "a browser window with a layout grid of blocks and a small cursor, for web front-end development",
       "accent": "#22d3ee"

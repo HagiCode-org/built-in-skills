@@ -1017,13 +1017,7 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "engineering-core", "frontend", "game-design", "game-modding", "go", "godot", "hagicode-extend", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "video-motion", "writer", "zig"])
-        core = json.loads((content / bis.KITS_DIR_NAME / "engineering-core" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
-        self.assertEqual(core["id"], "engineering-core")
-        self.assertEqual(
-            core["skills"],
-            ["systematic-debugging", "verification-before-completion", "brainstorming", "writing-plans", "test-driven-development", "requesting-code-review", "ponytail", "ponytail-review"],
-        )
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "frontend", "game-design", "game-modding", "go", "godot", "hagicode-extend", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "video-motion", "writer", "zig"])
         extend = json.loads((content / bis.KITS_DIR_NAME / "hagicode-extend" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(extend["id"], "hagicode-extend")
         self.assertEqual(extend["name"], "HagiCode Extend")
