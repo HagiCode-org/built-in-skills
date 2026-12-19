@@ -88,6 +88,44 @@ Every built-in skill may carry a picture, so it is easy to recognise in the clie
 
 Pictures for skills a user adds are not built in. A user skill shows an `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` (at most 128 KiB) that the user puts in the skill folder; the server reads it, nothing is packaged.
 
+### Creating your own Skill Kit
+
+Agents are guided by `references/skills-and-kits.md` of the built-in `hagi` skill (source: `repos/cli/skills/hagi/references/skills-and-kits.md`; `hagi` is in the Core Skill Kit and so loads for every Hero). It covers writing a skill, registering a skill base, custom and scan kits, binding kits and pictures; this section is the maintainer reference it follows.
+
+There are three ways to get a Skill Kit of your own. Which one fits depends on whether the kit ships with the server release or belongs to one user.
+
+| Way | Where it lives | Use it when |
+| --- | --- | --- |
+| Built-in kit (this repository) | `content/.kits/<kit-id>/` | The kit should ship with every server release. Go through a release. |
+| Custom kit | The personal data vault, `skill-kits/<id>/` (the server owns this folder) | One user wants a named set of base skills. Create it with `hagi skills kit create --name "<name>"`, then fill it with `hagi skills kit base-skills set\|add\|remove`. A custom kit has no picture. |
+| Scan kit | The personal data vault, `skill-kits/scan-<baseId>/` (kit files only; the scanned folder stays where it is) | A skill base (a folder of skills the user added) should show a description, a picture and a README. |
+
+To add a built-in kit:
+
+1. Pick an `id`: lowercase kebab-case, at most 64 characters, not `default`, and not used by another kit.
+2. Create `content/.kits/<id>/kit.json` (`schemaVersion` 1, `id`, `name`, ordered `skills`; optional `icon`, `tags`, `match`). Every slug in `skills` must already have a folder under `content/`. Do not copy skill files into the kit folder.
+3. Add the picture (below), add the `icon` line to `kit.json`, and add the kit's `subject` and `accent` to `art/kit-icons.json` so it can be redrawn.
+4. Add a row to `KITS.md`.
+5. Run `python3 scripts/built_in_skills.py verify` and `python3 -m unittest discover -s tests -v`. No script, build or server change is needed.
+
+### Where pictures are stored
+
+| Picture | File | Spec | Who reads it |
+| --- | --- | --- | --- |
+| Built-in kit | `content/.kits/<kit-id>/icon.avif`, declared by `"icon": "icon.avif"` in `kit.json` | 256x256 AVIF, at most 30 KiB; checked by `verify` | The server, from the release package (`Resources/BuiltInSkills/.kits/`) |
+| Core Skill Kit (`default`) | `repos/hagicode-core/src/PCode.Application/Resources/core-kit-icon.avif`, an embedded resource (not in `content/`) | Same as a kit icon | The server, from its own assembly |
+| Built-in skill | `content/.icons/<slug>.avif`, outside the skill folder so the content hash and upstream copies stay untouched | 256x256 AVIF, at most 30 KiB; checked by `verify` | The server, from `Resources/BuiltInSkills/.icons/` |
+| Scan kit | `icon.avif` in the kit's folder in the personal data vault, saved as a kit file next to `kit.json` and `README.md` | A valid AVIF, at most 30 KiB; the server checks the format and size, not the 256x256 size, so draw it at 256x256 anyway | The server, from the vault |
+| User skill | `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` in the user's skill folder | At most 128 KiB, and the bytes must match the extension | The server, from the skill folder |
+
+Rules that hold for every row:
+
+- The server passes the file to the web client unchanged as a `data:` URI. It never draws, converts or resizes a picture, and the client draws no icon of its own.
+- A picture that cannot be used is logged and dropped. A kit or skill is never hidden because of its picture; without one the client shows the first letters of the name.
+- A symbolic link is never followed.
+- Built-in pictures are drawn from `art/kit-icons.json` and `art/skill-icons.json` (the render steps are in "Kit icons" and "Skill icons"). `art/` is never packaged.
+- Only the files in the table are read. Do not put pictures inside a built-in skill folder, because any byte change there is drift.
+
 ## Upstream tracking and updates
 
 A skill whose lock `source.type` is `github` is a copy of `<repository>/<path>` at `ref`, plus local changes. Three commands (standard library and `git` only; they fetch from `https://github.com/<repository>.git`) keep those copies current:
