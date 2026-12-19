@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "video-motion",
+  "name": "Video Motion",
+  "icon": "icon.avif",
+  "match": {
+    "terms": [
+      "hyperframes",
+      "remotion",
+      "lottie",
+      "动效",
+      "视频制作",
+      "片头",
+      "字幕动画"
+    ],
+    "phrases": [
+      "motion graphics",
+      "explainer video",
+      "launch video",
+      "render a video",
+      "html to video",
+      "make a video",
+      "制作视频",
+      "动态图形",
+      "宣传片"
+    ],
+    "minHits": 2
+  },
+  "skills": [
+    "hyperframes",
+    "hyperframes-cli",
+    "hyperframes-registry",
+    "remotion-to-hyperframes",
+    "reverse-any-video",
+    "slideshow",
+    "style-sampling"
+  ]
+}

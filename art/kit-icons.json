@@ -181,6 +181,10 @@
     "r": {
       "subject": "a bold geometric R curve inside an elliptical data ring, for R statistical computing",
       "accent": "#60a5fa"
+    },
+    "video-motion": {
+      "subject": "a film clapperboard whose top bar sweeps into a curved motion trail with a small play triangle, for programmatic video and motion graphics",
+      "accent": "#a78bfa"
     }
   }
 }
