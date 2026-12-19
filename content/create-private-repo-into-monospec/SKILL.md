@@ -1,12 +1,12 @@
 ---
 name: create-private-repo-into-monospec
-description: "Use when the user asks to create a GitHub repository (private by default, or public with a license), add a README, clone it under repos/ of the current mono repository and register it in .hagicode/monospecs.yaml, or rename such a repo. Triggers - 创建私有仓库, 公开仓库, 许可证, 默认分支, 重命名仓库, Mono Spec, 加入 monospec, 根仓库, create private repo, public repo, license, MIT, Apache-2.0, default branch main, rename repo, monospecs. Complements the built-in monospecs skill, which only edits the yaml file and never creates or clones a repository."
+description: "Use when the user asks to create a GitHub repository (private by default, or public with a license), add a README, clone it under repos/ of the current mono repository and register it in .hagicode/monospecs.yaml, or rename such a repo. Triggers - 创建私有仓库, 公开仓库, 许可证, 默认分支, 重命名仓库, Mono Spec, 加入 monospec, 根仓库, create private repo, public repo, license, MIT, Apache-2.0, default branch main, rename repo, monospecs. Complements the built-in monospecs skill, which only registers existing repositories through hagi monospecs and never creates or clones a repository."
 metadata:
-  version: 2
+  version: 3
 ---
 # Create a repo and register it in MonoSpecs
 
-The built-in `monospecs` skill only edits `.hagicode/monospecs.yaml` from URLs that already exist. This skill covers the whole chain: create the remote repository, seed a README, clone it under `repos/`, register it. Read the built-in `monospecs` skill first for the file shape and validation rules; do not restate them here.
+The built-in `monospecs` skill only registers repositories (through `hagi monospecs`) from URLs that already exist. This skill covers the whole chain: create the remote repository, seed a README, clone it under `repos/`, register it. Read the built-in `monospecs` skill first for the `hagi monospecs` commands and the rules for the file; do not restate them here.
 
 "Mono Spec" in these requests means the local `.hagicode/monospecs.yaml` of the current mono repository, never an external spec repository. Do not search GitHub for a "spec" repo and do not clone one.
 
@@ -30,8 +30,8 @@ The built-in `monospecs` skill only edits `.hagicode/monospecs.yaml` from URLs t
 2. Make `main` the default branch before the first commit: if the local branch is `master`, run `git branch -M main`. Seed the README in the user's language: a title, one line of purpose, a directory convention where relevant. Keep it short and invent no scope. Commit it as `docs: add README`. Follow the user's git-style skill for trailers; the Hagicode co-author trailer appears exactly once and no other co-author is added.
 3. Push in the same run: `git push -u origin main`. Origin must have `main` at once (see Default branch).
 4. Clone into `<project-root>/repos/<name>` using the GitHub HTTPS URL that goes into the yaml. Do not clone from or record a private mirror URL; if the machine has a `.hagicode/monospecs.local.yaml`, the clone script applies the rewrite itself.
-5. Append one entry to `.hagicode/monospecs.yaml` in the shape of its neighbours: `path`, next free `code` (only if siblings use codes), `url` ending in `.git` and always the public GitHub HTTPS URL (`https://github.com/<owner>/<name>.git`), never a private mirror or LAN address (a mirror is reached only through the git-ignored `.hagicode/monospecs.local.yaml` `urlPrefixRewrite`; do not edit that file's rule into the committed yaml), `displayName`, a fitting `icon`, `tags`, `metadata.github` with the real `visibility`, the description and `topics: []`, and `ui.collapseToMore: false`. Mirror extra keys the neighbours carry. Edit minimally; keep comments and other entries.
-6. Validate: the yaml parses; every `path` and `url` is unique; the clone exists and contains the README; `git check-ignore -v repos/<name>` shows the rule (see Mono-root placement).
+5. Register the repository with `hagi monospecs add https://github.com/<owner>/<name>.git`, run from the mono root (or with `--root <project-root>`): never edit `.hagicode/monospecs.yaml` by hand. Pass what the entry needs in the same call: `--code <next free code>` (only if siblings use codes), `--icon <fitting icon path>`, `--tag` for each tag, `--workflow <form>` when the user named one, `--github-visibility <public|private>` (the real visibility), `--github-description`, `--github-homepage` and `--github-topic`, and `--collapse-to-more false`. The URL is always the public GitHub HTTPS URL; the command refuses a private mirror or LAN address, and a mirror is reached only through the git-ignored `.hagicode/monospecs.local.yaml` `urlPrefixRewrite`. The display name defaults to the repository name; pass `--display-name` for the user's wording. Mirror the extra keys the neighbours carry with `hagi monospecs set <path> ...` where an option exists, and check the result with `hagi monospecs show --json`. The command keeps comments and other entries.
+6. Validate: `hagi monospecs validate` exits 0; every `path` and `url` is unique; the clone exists and contains the README; `git check-ignore -v repos/<name>` shows the rule (see Mono-root placement).
 7. If the mono has a clone script (for example `scripts/clone-repos.mjs`) that reads the yaml, read it to confirm no extra registration is needed. Do not edit it unasked.
 
 ## Default branch

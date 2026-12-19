@@ -243,12 +243,12 @@
     },
     {
       "slug": "create-private-repo-into-monospec",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "type": "local",
         "path": "content/create-private-repo-into-monospec"
       },
-      "contentHash": "sha256:b489e1848b578fb3632009e36e853dbec7d10876d7685753036ab76af3db603a"
+      "contentHash": "sha256:04db08806a42538937d6abf177aa17c1058a5a3818a9347fd3ec662fb214b24d"
     },
     {
       "slug": "cro",
@@ -796,10 +796,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "6ef1ce55fd03d0b70e4b26ce9851196ef5397206",
+        "ref": "f29515a4c2757483e4eb7603adcf87cd4e7c1d31",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:8d485b69c44e1c3b0053dd803c47973e5f1c45bb910f35702af15b33df4fe36e"
+      "contentHash": "sha256:02d024804d688b0e79ab86aaee4e81025b94a22160f5260bfd05a5979a751271"
     },
     {
       "slug": "hagi18n",
@@ -1136,12 +1136,12 @@
     },
     {
       "slug": "monospecs",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "source": {
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:ffa5c53e4f7c42684e1dedf926d2d6dec282e8e409afd9879ea99ff0401d7abe"
+      "contentHash": "sha256:58c6699ff313e50c19352392388b907c5abe3dbaba08b068cdd132e9ed263b08"
     },
     {
       "slug": "multi-agent-patterns",
