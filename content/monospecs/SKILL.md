@@ -17,6 +17,7 @@ description: Use when the user wants to initialize, inspect, validate or change 
 | Add repositories from URLs | `hagi monospecs add <url...>` (does not clone) |
 | Change one entry, set the workflow label, collapse it | `hagi monospecs set <path> ...` |
 | Remove an entry | `hagi monospecs remove <path>` (the checkout stays) |
+| Make the backend read the saved `monospecs.yaml` (refresh its cache) | `hagi project monospecs reload --id <project-id>` (see "Refresh the backend cache") |
 | Reorder by activity | `hagi monospecs activity --json`, then `reorder` and `set --collapse-to-more` (see below) |
 | Declare Skill Kits, name or icon of a repository | `hagi project-file set --root repos/<name> ...` |
 | Review which Skill Kits a repository should bind, and bind them | load the `repo-kit-binding` skill (Core Skill Kit); it scans the repository, proposes Kits and applies them after confirmation |
@@ -31,6 +32,20 @@ Use `--dry-run` first when unsure.
 - **Do not commit, push or publish unless the user asks.** Before any commit in a MonoSpecs repository, check its workflow form (the `hagicode-extend` setting in its `project.yaml`) with `repo-workflow`.
 - **Do not guess.** If a value (the repository name from a URL, the path) cannot be inferred reliably, stop and ask. Keep the edit minimal; do not sort or reformat entries you were not asked to touch.
 - **Adding an entry does not clone it.** Tell the user the clone step (`node scripts/clone-repos.mjs` in the monorepo, or `hagi project monospecs clone`), or run it only when asked.
+
+## Refresh the backend cache
+
+`hagi monospecs ...` writes the file and nothing else. The backend keeps its own copy of the MonoSpecs configuration and the Git state of each repository, so after a successful change to `.hagicode/monospecs.yaml` (`init`, `add`, `set`, `remove`, reorder, `collapseToMore`, workflow label) refresh it:
+
+```bash
+hagi project list --json                              # find the id of the project whose root is this monorepo
+hagi project monospecs reload --id <project-id>       # reread monospecs.yaml on the backend host and refresh Git state
+```
+
+- The output heading is `MonoSpecs configuration reloaded.`. `reload` writes no file, runs no commit and changes no repository.
+- It needs a reachable backend (`--base-url`, `HAGI_API_BASE_URL` or the local config file). When none is reachable, report that the reload did not run and that the file is already saved; do not edit the file to work around it.
+- Skip it after `--dry-run`, after a refused write (exit `30`), and when only a repository's `.hagicode/project.yaml` changed (`hagi project-file`), because `reload` rereads `monospecs.yaml` only.
+- If `project list` shows more than one project for this monorepo, ask the user which id to use instead of guessing.
 
 ## Reorder by activity
 
