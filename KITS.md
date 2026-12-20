@@ -22,7 +22,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
 | `marketing` | `content-strategy`, `seo-audit`, `cro`, `product-marketing`, `launch`, `competitor-profiling` (upstream `marketingskills`), `reddit-automation` (upstream `flowkit-labs/skills`) |
 | `research` | `deep-research`, `source-citation`, `fact-check`, `summarize-report` (own), `competitors` (upstream `marketingskills`) |
-| `product-management` | `prd-writing`, `user-stories`, `roadmap-prioritization`, `release-notes` (own), `define-hypothesis`, `define-opportunity-tree`, `discover-interview-synthesis`, `discover-journey-map` (upstream `product-on-purpose/pm-skills`) |
+| `product-management` | `prd-writing`, `user-stories`, `roadmap-prioritization`, `release-notes` (own), `define-hypothesis`, `define-opportunity-tree`, `discover-interview-synthesis`, `discover-journey-map` (upstream `product-on-purpose/pm-skills`), `product-lens` (own) |
 | `documents` | `docx`, `pdf`, `technical-writing`, `markdown-to-docx` (own) |
 | `spreadsheet` | `xlsx`, `csv-data-cleaning`, `data-analysis-pandas`, `charts-dataviz`, `formula-recipes` (own) |
 | `presentation` | `pptx`, `slide-storytelling` (own), `theme-factory`, `epic-infographics`, `visualise` |
