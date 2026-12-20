@@ -402,6 +402,10 @@
       "subject": "a document page with a checklist and a target dot, for product requirement documents",
       "accent": "#a78bfa"
     },
+    "product-lens": {
+      "subject": "a magnifying glass over a split screen and server stack joined into one product card, for reviewing code from the product side",
+      "accent": "#a78bfa"
+    },
     "product-marketing": {
       "subject": "a megaphone with a product box and a heart, for product marketing",
       "accent": "#fb923c"

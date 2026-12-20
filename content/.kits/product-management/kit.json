@@ -18,7 +18,13 @@
       "路线图",
       "优先级",
       "产品需求",
-      "用户访谈"
+      "用户访谈",
+      "产品方向",
+      "产品视角",
+      "产品角度",
+      "产品思考",
+      "功能特性",
+      "功能盘点"
     ],
     "phrases": [
       "user story",
@@ -30,7 +36,12 @@
       "release notes",
       "验收标准",
       "发布说明",
-      "用户旅程"
+      "用户旅程",
+      "product direction",
+      "product strategy",
+      "product lens",
+      "product perspective",
+      "feature set"
     ],
     "phases": [
       "generate"
@@ -45,6 +56,7 @@
     "define-hypothesis",
     "define-opportunity-tree",
     "discover-interview-synthesis",
-    "discover-journey-map"
+    "discover-journey-map",
+    "product-lens"
   ]
 }
