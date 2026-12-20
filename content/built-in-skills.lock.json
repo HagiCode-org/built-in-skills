@@ -807,10 +807,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "cc2f39b942defeacd6e151f4370a3a26c86447c7",
+        "ref": "03a2d88d166d2a4c7d31f6b45ef4e2f5077fb6e4",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:b20ce60c525739768db32bff85ff788b733b5979c74438a279a8b2a7dc60abc5"
+      "contentHash": "sha256:d8e6918957f4e144e1159ee33c4cabe8eec0201347acfe20afc690cdb62e8862"
     },
     {
       "slug": "hagi18n",
@@ -1185,7 +1185,7 @@
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:b50187e375f60879b801c3350ed6436adbf2f8f6a24de2dc744372c667696c2f"
+      "contentHash": "sha256:91bd766e507bcca85f00e17d37ef3d1d11f009b331aa4bb6ccde34df68dcb523"
     },
     {
       "slug": "multi-agent-patterns",
@@ -1433,6 +1433,15 @@
         "path": "content/prd-writing"
       },
       "contentHash": "sha256:4fa86356c53ca3fc192fcac98c729ba5866b9d80596dbedfae6578511ad3abdd"
+    },
+    {
+      "slug": "product-lens",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/product-lens"
+      },
+      "contentHash": "sha256:ae9c15a1a282984e5b4560d0b3fe8a241732c255a66f4951b7b59fa676c8bfc1"
     },
     {
       "slug": "product-marketing",
