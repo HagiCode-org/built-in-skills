@@ -807,10 +807,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "d4b643a2905fe426be4eb01c891ae9baf075981f",
+        "ref": "e7f82fa377be79af833e4803178048da366f7381",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:b2b73544596960684c6a44b77cd1c867261fa963fb0d3fdd99302f2b385b9b72"
+      "contentHash": "sha256:4f46b3ffbd1830bdb1b56b78f7f1b90dd4f69cf8ee1f883aea3ef4dfead49c97"
     },
     {
       "slug": "hagi18n",
