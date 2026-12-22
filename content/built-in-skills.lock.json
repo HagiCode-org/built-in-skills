@@ -843,14 +843,14 @@
     },
     {
       "slug": "humanizer",
-      "version": "5.0.0",
+      "version": "5.0.2",
       "source": {
         "type": "github",
         "repository": "blader/humanizer",
-        "ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
         "path": "."
       },
-      "contentHash": "sha256:fbd86e7e04032b6f2c0482db1b231eaddb51db689da562a6302d7d4861bbd691"
+      "contentHash": "sha256:78075afda75fac3b35e961e50e6f81eb277196073d7d3623f1bbd5fdbe64dfc1"
     },
     {
       "slug": "hyperframes",
