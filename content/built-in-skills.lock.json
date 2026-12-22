@@ -1615,14 +1615,14 @@
     },
     {
       "slug": "reverse-any-video",
-      "version": "fe27149",
+      "version": "78f4432",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
         "path": "skills/reverse-any-video"
       },
-      "contentHash": "sha256:c4a5141c376e4981d8f58c7d36033df167dc1405633749b12cd368bab6cf7451"
+      "contentHash": "sha256:622da0950d560dc1d9592de909b7d53939f4342f8365153e276241f4cf09efa1"
     },
     {
       "slug": "roadmap-prioritization",
