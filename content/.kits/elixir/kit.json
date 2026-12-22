@@ -7,9 +7,11 @@
     "programming-language"
   ],
   "skills": [
-    "elixir-idioms",
-    "elixir-otp-concurrency",
-    "elixir-phoenix-ecto",
+    "elixir",
+    "otp",
+    "phoenix",
+    "ecto",
+    "oban",
     "elixir-testing"
   ]
 }

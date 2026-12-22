@@ -7,10 +7,17 @@
     "programming-language"
   ],
   "skills": [
-    "cpp-modern-idioms",
-    "cpp-memory-safety",
+    "cpp-pro",
+    "modern-c-cpp-standards",
+    "cpp-templates",
+    "cpp-modules",
+    "memory-safe-c-cpp",
+    "sanitizers",
     "cpp-concurrency",
-    "cpp-cmake-packaging",
-    "cpp-testing"
+    "cmake",
+    "conan-vcpkg",
+    "static-analysis",
+    "cpp-testing",
+    "fuzzing"
   ]
 }

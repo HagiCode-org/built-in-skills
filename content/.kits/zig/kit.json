@@ -9,7 +9,12 @@
   "skills": [
     "zig-idioms",
     "zig-allocators-memory",
+    "zig-comptime",
     "zig-build-system",
-    "zig-testing"
+    "zig-testing",
+    "zig-cinterop",
+    "zig-cross",
+    "zig-debugging",
+    "zig-compiler"
   ]
 }

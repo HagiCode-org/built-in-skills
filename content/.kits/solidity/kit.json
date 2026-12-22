@@ -9,7 +9,9 @@
   "skills": [
     "solidity-idioms",
     "solidity-security",
+    "solidity-auditor",
     "solidity-gas-optimization",
-    "solidity-testing-foundry"
+    "solidity-testing-foundry",
+    "web3-testing"
   ]
 }

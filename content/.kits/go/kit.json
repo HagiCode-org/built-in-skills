@@ -7,11 +7,19 @@
     "programming-language"
   ],
   "skills": [
-    "go-idioms",
-    "go-error-handling",
-    "go-concurrency",
-    "go-testing",
-    "go-modules-packaging",
-    "go-performance"
+    "golang-code-style",
+    "golang-naming",
+    "golang-error-handling",
+    "golang-concurrency",
+    "golang-context",
+    "golang-testing",
+    "golang-dependency-management",
+    "golang-project-layout",
+    "golang-performance",
+    "golang-benchmark",
+    "golang-lint",
+    "golang-modernize",
+    "golang-safety",
+    "golang-security"
   ]
 }

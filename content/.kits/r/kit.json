@@ -7,9 +7,13 @@
     "programming-language"
   ],
   "skills": [
-    "r-idioms-tidyverse",
+    "r-tidyverse-style",
     "r-data-visualization",
+    "r-package-development",
     "r-packages-renv",
-    "r-testing-testthat"
+    "r-testthat",
+    "r-lifecycle",
+    "r-cran-extrachecks",
+    "r-cli"
   ]
 }

@@ -7,9 +7,10 @@
     "programming-language"
   ],
   "skills": [
-    "swift-idioms",
+    "swift-expert",
     "swift-concurrency",
-    "swift-swiftui-patterns",
+    "swiftui-expert-skill",
+    "swiftui-pro",
     "swift-testing",
     "swift-package-manager"
   ]

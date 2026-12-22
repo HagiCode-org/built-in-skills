@@ -8,6 +8,7 @@
   ],
   "skills": [
     "shader-hlsl-glsl-wgsl",
+    "shader-programming",
     "gpu-compute-cuda",
     "shader-performance-profiling",
     "shader-cross-platform"

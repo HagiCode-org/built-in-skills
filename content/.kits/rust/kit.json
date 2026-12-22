@@ -7,11 +7,11 @@
     "programming-language"
   ],
   "skills": [
-    "rust-ownership-lifetimes",
-    "rust-error-handling",
-    "rust-async-tokio",
+    "rust-engineer",
+    "rust-async-patterns",
+    "rust-unsafe",
+    "rust-ffi",
     "cargo-workspaces",
-    "rust-clippy-unsafe-ffi",
     "rust-testing-benchmarks"
   ]
 }

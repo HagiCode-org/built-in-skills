@@ -7,8 +7,10 @@
     "programming-language"
   ],
   "skills": [
-    "sql-query-patterns",
-    "sql-indexing-tuning",
+    "sql-pro",
+    "sql-optimization-patterns",
+    "postgres-pro",
+    "postgresql-table-design",
     "sql-schema-migrations",
     "sql-transactions-locking",
     "sql-testing-validation"

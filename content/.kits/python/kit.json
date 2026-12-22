@@ -7,11 +7,16 @@
     "programming-language"
   ],
   "skills": [
-    "py-idioms",
-    "py-error-handling",
-    "py-concurrency",
-    "py-testing",
-    "py-packaging",
-    "py-performance"
+    "python-code-style",
+    "python-type-safety",
+    "python-anti-patterns",
+    "python-design-patterns",
+    "python-error-handling",
+    "async-python-patterns",
+    "python-testing-patterns",
+    "python-project-structure",
+    "python-packaging",
+    "uv-package-manager",
+    "python-performance-optimization"
   ]
 }

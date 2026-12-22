@@ -7,9 +7,13 @@
     "programming-language"
   ],
   "skills": [
+    "typescript-pro",
     "ts-strict-config",
-    "ts-type-patterns",
+    "typescript-advanced-types",
+    "modern-javascript-patterns",
+    "nodejs-backend-patterns",
     "node-tooling",
+    "javascript-testing-patterns",
     "vitest-testing",
     "npm-publishing"
   ]

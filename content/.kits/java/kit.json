@@ -8,8 +8,9 @@
   ],
   "skills": [
     "java-idioms",
+    "java-architect",
     "java-concurrency",
-    "java-spring-patterns",
+    "spring-boot-engineer",
     "java-testing",
     "java-build-maven-gradle"
   ]
