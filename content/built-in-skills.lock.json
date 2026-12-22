@@ -12,14 +12,14 @@
     },
     {
       "slug": "agent-browser",
-      "version": "8e9f220",
+      "version": "4afc37c",
       "source": {
         "type": "github",
         "repository": "vercel-labs/agent-browser",
-        "ref": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+        "ref": "4afc37cda839e2b6c6811c8967cfea98e8193492",
         "path": "skills/agent-browser"
       },
-      "contentHash": "sha256:eff7253d5e2df4d7f6ef00532b0283a73a1d9da4119bca1d1e267f030af46d44"
+      "contentHash": "sha256:b744eb9af3f67e748f9bfaf9da481780cd9904dd089ccb80ac660e29fae91872"
     },
     {
       "slug": "api-and-interface-design",
