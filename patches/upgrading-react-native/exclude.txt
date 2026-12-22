@@ -1,0 +1,2 @@
+# Codex agent manifest, not part of the skill
+agents/

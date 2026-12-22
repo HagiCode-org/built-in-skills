@@ -1,0 +1,15 @@
+diff --git a/references/security-compliance.md b/references/security-compliance.md
+index dd5dbe6..9097d0a 100644
+--- a/references/security-compliance.md
++++ b/references/security-compliance.md
+@@ -39,8 +39,8 @@ conftest test tfplan.json --policy policy/
+ # macOS
+ brew install trivy
+ 
+-# Linux
+-curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
++# Linux: use your distribution's package or a release binary, see
++# https://trivy.dev/latest/getting-started/installation/
+ 
+ # In CI
+ - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0

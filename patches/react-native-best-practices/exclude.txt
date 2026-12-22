@@ -1,0 +1,5 @@
+# Codex agent manifest and Kiro power entry, not part of the skill
+agents/
+POWER.md
+# documentation screenshots (6.4 MB); the text stands without them
+references/images/
