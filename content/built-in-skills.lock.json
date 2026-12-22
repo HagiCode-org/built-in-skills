@@ -62,6 +62,17 @@
       "contentHash": "sha256:cd4088d03b9e1177e37f8fc265fcf7d1571148dea0f88b7492251ae53f928965"
     },
     {
+      "slug": "async-python-patterns",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/async-python-patterns"
+      },
+      "contentHash": "sha256:f500a4080bf065a191d481582da6fde05f0564f82c9624c18edb431fb0379ac5"
+    },
+    {
       "slug": "bepinex-plugin",
       "version": "0.1.0",
       "source": {
@@ -120,6 +131,17 @@
       "contentHash": "sha256:4148fa49396863a94974d2f5cd0c2676212b35bd2e0e5f4f3bd16e4b4ac7ff85"
     },
     {
+      "slug": "cmake",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/build-systems/cmake"
+      },
+      "contentHash": "sha256:07ccb8ed4a3075cd516a9276bf38eb5f27af76aad3b3336da467fd2ac590777b"
+    },
+    {
       "slug": "competitor-profiling",
       "version": "2.1.9",
       "source": {
@@ -151,6 +173,17 @@
         "path": "skills/component-system"
       },
       "contentHash": "sha256:0791feeb0a4f60ed03d13263c10b3a078ba582c992b606a979bf4b272d0eb6b7"
+    },
+    {
+      "slug": "conan-vcpkg",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/build-systems/conan-vcpkg"
+      },
+      "contentHash": "sha256:860c7d2265e74e8309da4f54ba15551d97ce823d711e17ef254b5d1799b896fd"
     },
     {
       "slug": "content-strategy",
@@ -197,15 +230,6 @@
       "contentHash": "sha256:ca7ae5c0177b74f043737ae31a51e7b4bcbbf3434a60170839bfa3aa4c8485f0"
     },
     {
-      "slug": "cpp-cmake-packaging",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/cpp-cmake-packaging"
-      },
-      "contentHash": "sha256:932c0f414a02eabe147df459028be2175740816e856e3375fc22b849bbecd393"
-    },
-    {
       "slug": "cpp-concurrency",
       "version": "0.1.0",
       "source": {
@@ -215,22 +239,37 @@
       "contentHash": "sha256:b0be39a3ec0bceba1d57f5fe126b1579f25677eb343baec18ed0bdbabcdefa6f"
     },
     {
-      "slug": "cpp-memory-safety",
-      "version": "0.1.0",
+      "slug": "cpp-modules",
+      "version": "92ded2d",
       "source": {
-        "type": "local",
-        "path": "content/cpp-memory-safety"
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/compilers/cpp-modules"
       },
-      "contentHash": "sha256:b5841c3f6e0ae45e6a03db09ee837c6b43c28d4c599e6e43197a7c772599d0a7"
+      "contentHash": "sha256:5cb0258aac8b9759ce9e393957011cea80c444bc2ce254f9ffc524611f324e40"
     },
     {
-      "slug": "cpp-modern-idioms",
-      "version": "0.1.0",
+      "slug": "cpp-pro",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/cpp-modern-idioms"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/cpp-pro"
       },
-      "contentHash": "sha256:35931ad7c0eecdf5b83d8f62ad517fcf7cbb85f44628a29888d97d64f17751d5"
+      "contentHash": "sha256:2171ea3ffe92e9052fc8b380f6a656c64e09a44179af7d884effbdaa70b496af"
+    },
+    {
+      "slug": "cpp-templates",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/compilers/cpp-templates"
+      },
+      "contentHash": "sha256:25ad47a0044fde1583cb5917c5d3a0fdafccf7e48ba7319fdc7ee6a2201d5b1d"
     },
     {
       "slug": "cpp-testing",
@@ -304,6 +343,17 @@
       "contentHash": "sha256:aecf1516cba043d9a6b4d7f016ba94f386c70a3ffcb5e74bdcc9df4534aa782f"
     },
     {
+      "slug": "dart-add-unit-test",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-add-unit-test"
+      },
+      "contentHash": "sha256:afa5d7b8959c9b5c9697bc18721937483678f9745022a68a76419f8a7af0fa92"
+    },
+    {
       "slug": "dart-async-isolates",
       "version": "0.1.0",
       "source": {
@@ -313,13 +363,48 @@
       "contentHash": "sha256:4e2fe8a0aa5de6c6d55492dc6cd7f49dd0adf739c532b83bba589ec0470b97ca"
     },
     {
-      "slug": "dart-flutter-patterns",
-      "version": "0.1.0",
+      "slug": "dart-build-cli-app",
+      "version": "f8b0bb9",
       "source": {
-        "type": "local",
-        "path": "content/dart-flutter-patterns"
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-build-cli-app"
       },
-      "contentHash": "sha256:f0dc07f0d9f14b472070c4d5468a0475994dedd238995c2accdc16c85bcff5ee"
+      "contentHash": "sha256:d8bbb0bfc1f5984e4a661a504721a391fc1ddf55b3ad407d54d98ae87daf483f"
+    },
+    {
+      "slug": "dart-collect-coverage",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-collect-coverage"
+      },
+      "contentHash": "sha256:752f3d0a12d07e53f99b24b4c4fb2a36d63dd3a22d277f5ecad0402c5a5cfb49"
+    },
+    {
+      "slug": "dart-fix-runtime-errors",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-fix-runtime-errors"
+      },
+      "contentHash": "sha256:8a2e4af63bef88ea1cb42c0fb8cbb531e956c17e3eb270ed6c97126d257211a9"
+    },
+    {
+      "slug": "dart-generate-test-mocks",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-generate-test-mocks"
+      },
+      "contentHash": "sha256:ce668e3b56caef5cab6d21129f5c486e64a5e6a38c3a0717206b8cf51ee4233c"
     },
     {
       "slug": "dart-idioms",
@@ -331,6 +416,17 @@
       "contentHash": "sha256:65a261557ae4ab759e334dc6a3a0e99b760fba3dc4c20a9331b943d712298972"
     },
     {
+      "slug": "dart-migrate-to-checks-package",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-migrate-to-checks-package"
+      },
+      "contentHash": "sha256:107ef785bb5f68eb6af4c9ef9f72660b29276be3789c240cd06658c8c787aa5c"
+    },
+    {
       "slug": "dart-pub-packaging",
       "version": "0.1.0",
       "source": {
@@ -340,13 +436,103 @@
       "contentHash": "sha256:eb1ec1f6dfa3ddb9ebc6a3e053c092a6f4719943847d988e568fe94c7b1b76b1"
     },
     {
-      "slug": "dart-testing",
-      "version": "0.1.0",
+      "slug": "dart-resolve-package-conflicts",
+      "version": "f8b0bb9",
       "source": {
-        "type": "local",
-        "path": "content/dart-testing"
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-resolve-package-conflicts"
       },
-      "contentHash": "sha256:936d92a8603a4d848f8a3dbc434e28653b829cfdc27d753526c4269c1196b009"
+      "contentHash": "sha256:a197261bc4972c2ff97ef001cc9f4be22a0b91dd8ea413f5fc326d8e8c6af6d6"
+    },
+    {
+      "slug": "dart-run-static-analysis",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-run-static-analysis"
+      },
+      "contentHash": "sha256:40edad91ebb6281552d743c22a7c8b3d23fbda27e13564e2c8fd5c73431a5b5d"
+    },
+    {
+      "slug": "dart-setup-ffi-assets",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-setup-ffi-assets"
+      },
+      "contentHash": "sha256:dd5a4cb3096b5968a4558c1ede330c73d0f4831c0bdb806b131cb9beb73c86e9"
+    },
+    {
+      "slug": "dart-use-doc-examples",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-use-doc-examples"
+      },
+      "contentHash": "sha256:463379c059fc568eb67522d48000c69e3f19345b8081880a5d40a26e4b469381"
+    },
+    {
+      "slug": "dart-use-ffigen",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-use-ffigen"
+      },
+      "contentHash": "sha256:b1998df5087f7e37c1463bcb734fc6bc8d10671cd28c1edef4e7228f907840b8"
+    },
+    {
+      "slug": "dart-use-path-package",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-use-path-package"
+      },
+      "contentHash": "sha256:b90dae1937d557a75d0e4631d635b4bd21b3280a0c72e2bdaabe30e79c72c6a2"
+    },
+    {
+      "slug": "dart-use-pattern-matching",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-use-pattern-matching"
+      },
+      "contentHash": "sha256:2066a0ed852dbb449fe9de15347393a6364ba4cf457d56d53f0bbcba0892f47d"
+    },
+    {
+      "slug": "dart-use-primary-constructors",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-use-primary-constructors"
+      },
+      "contentHash": "sha256:d4639326a03ce2aa0a27003eb84f3c2cc5a091180304faf6c414ae61fafcce35"
+    },
+    {
+      "slug": "dart-write-documentation",
+      "version": "f8b0bb9",
+      "source": {
+        "type": "github",
+        "repository": "dart-lang/skills",
+        "ref": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+        "path": "skills/dart-write-documentation"
+      },
+      "contentHash": "sha256:02bd7ac48d17fa1d2bcd894149c1ba0b7b9d5f8cbaf96e9a9a32316a34fb6fab"
     },
     {
       "slug": "data-analysis-pandas",
@@ -525,6 +711,17 @@
       "contentHash": "sha256:89aca59c1dd8ae4e2022147b31946dcb05b1a619a2f0165dd38a8429841d1874"
     },
     {
+      "slug": "ecto",
+      "version": "ac3a5a1",
+      "source": {
+        "type": "github",
+        "repository": "georgeguimaraes/elixir-agent-tools",
+        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "path": "plugins/elixir-dev/skills/ecto"
+      },
+      "contentHash": "sha256:02468a23f5386be5f332e1514aea9986e22ec71b10de6d29e8e0f7597943cad2"
+    },
+    {
       "slug": "ef-core",
       "version": "0.1.0",
       "source": {
@@ -534,31 +731,15 @@
       "contentHash": "sha256:dfe393d9883e0080b69bc092eceb224fdac0a5f5bdc9b03907d0b639d3fdd80e"
     },
     {
-      "slug": "elixir-idioms",
-      "version": "0.1.0",
+      "slug": "elixir",
+      "version": "ac3a5a1",
       "source": {
-        "type": "local",
-        "path": "content/elixir-idioms"
+        "type": "github",
+        "repository": "georgeguimaraes/elixir-agent-tools",
+        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "path": "plugins/elixir-dev/skills/elixir"
       },
-      "contentHash": "sha256:99f8a1329e9ecb4da92413f608b47f9864a3e1b8f2c6074030b4fc0400cf1e2d"
-    },
-    {
-      "slug": "elixir-otp-concurrency",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/elixir-otp-concurrency"
-      },
-      "contentHash": "sha256:7398c1d091544a24cbeff13f1fb77423a32d552cb8cdbbb52a1fd3042b47dd78"
-    },
-    {
-      "slug": "elixir-phoenix-ecto",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/elixir-phoenix-ecto"
-      },
-      "contentHash": "sha256:050250e4cfb6bdf2549d235c247e7bb5a2c5e556757f8fed82287b8791bc929a"
+      "contentHash": "sha256:98635537e46f2f61aef3ce3412a2a4c75653dab2f93462aca967ef2c8dcf5b67"
     },
     {
       "slug": "elixir-testing",
@@ -641,6 +822,116 @@
       "contentHash": "sha256:eae133461063f10d57a454f562ff70c8bf0f7ad20f5d9c2c5e33ea2b5f0b0f87"
     },
     {
+      "slug": "flutter-add-integration-test",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-add-integration-test"
+      },
+      "contentHash": "sha256:4fa649f3dee57e7b54a8ab2c593142c81f8e0b7d1a735229df54916a7d5379a0"
+    },
+    {
+      "slug": "flutter-add-widget-preview",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-add-widget-preview"
+      },
+      "contentHash": "sha256:47b87c8aa75df4ba54fa41977ede77c7099bb74574a579a925b30a58738a209a"
+    },
+    {
+      "slug": "flutter-add-widget-test",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-add-widget-test"
+      },
+      "contentHash": "sha256:20946633445b00f076c9e5920615fa76b0f838c394b3d9a751f43b9d1bb0bf6c"
+    },
+    {
+      "slug": "flutter-apply-architecture-best-practices",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-apply-architecture-best-practices"
+      },
+      "contentHash": "sha256:89893a218ca0189f7751d8772c632d8bfb99499de4d50987b88ff3ab11f68755"
+    },
+    {
+      "slug": "flutter-build-responsive-layout",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-build-responsive-layout"
+      },
+      "contentHash": "sha256:b1bffcab21f49acb03166b2517b0a4f1c2effb82c36f83644a70d92a036f013e"
+    },
+    {
+      "slug": "flutter-fix-layout-issues",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-fix-layout-issues"
+      },
+      "contentHash": "sha256:6e4d501fc338e49fcab2424888a34401126eb16907a00a303de3ab638a1e1e05"
+    },
+    {
+      "slug": "flutter-implement-json-serialization",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-implement-json-serialization"
+      },
+      "contentHash": "sha256:6758cd80342103f9cd8b236e1caecb47b630fbe4a33592bc00b1c1e3efb815a2"
+    },
+    {
+      "slug": "flutter-setup-declarative-routing",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-setup-declarative-routing"
+      },
+      "contentHash": "sha256:3682c93095e5835753f54c179f2b6dc88d3a01745cad4152c179cb3ec101156c"
+    },
+    {
+      "slug": "flutter-setup-localization",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-setup-localization"
+      },
+      "contentHash": "sha256:bc47f63bbaf92739e65f5a56ad1b7e8c2e1fa59a71fa80d118f574e54e158b92"
+    },
+    {
+      "slug": "flutter-use-http-package",
+      "version": "4525385",
+      "source": {
+        "type": "github",
+        "repository": "flutter/agent-plugins",
+        "ref": "4525385100af3536abbe04230bcf2fea265ae56d",
+        "path": "skills/flutter-use-http-package"
+      },
+      "contentHash": "sha256:006cff68f5799c6abe0aee03acb9d1b1e34b5fcc8cf59fb1c0eebc7e11d171a6"
+    },
+    {
       "slug": "formula-recipes",
       "version": "0.1.0",
       "source": {
@@ -659,6 +950,17 @@
         "path": "skills/frontend-design"
       },
       "contentHash": "sha256:9d150d072ee9e93620fb5968d695475eebd32bbfa6d5d9cfd5dd0de74670fbda"
+    },
+    {
+      "slug": "fuzzing",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/runtimes/fuzzing"
+      },
+      "contentHash": "sha256:0f3260980657632f73ac5ed078bc9b647775f801107966f38407203154dde053"
     },
     {
       "slug": "game-design-document",
@@ -717,60 +1019,6 @@
       "contentHash": "sha256:a3e580c10763dea37622d9411fec03a121b29849c96a0adae16f6eacd17568e7"
     },
     {
-      "slug": "go-concurrency",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-concurrency"
-      },
-      "contentHash": "sha256:1554d0afc3554997b83aaf283b842abed64aaa6db8c9a42ddb337e346ab9d481"
-    },
-    {
-      "slug": "go-error-handling",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-error-handling"
-      },
-      "contentHash": "sha256:69a27d01e4cb4e64ba242af91d27ae49f0b30af92760df4470e41c1b7188442b"
-    },
-    {
-      "slug": "go-idioms",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-idioms"
-      },
-      "contentHash": "sha256:e20072b3f341c29fb03c5f1931a9adda936cfea7dc2d8db6049d14a2808f6f1c"
-    },
-    {
-      "slug": "go-modules-packaging",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-modules-packaging"
-      },
-      "contentHash": "sha256:46e0f06a714f062fbb1708b60afa84935f62ea03b2f70c6d04e23a7f212e3238"
-    },
-    {
-      "slug": "go-performance",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-performance"
-      },
-      "contentHash": "sha256:347ce3ab57265cb127a6d35eecca138b58eb928de98f02e34e0a3e9ebb0337aa"
-    },
-    {
-      "slug": "go-testing",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/go-testing"
-      },
-      "contentHash": "sha256:f7efbb356eef68a0097e0474f62615d266444d1c23cdb8c2a8aed929b4636d18"
-    },
-    {
       "slug": "godot-testing",
       "version": "27fb5b2",
       "source": {
@@ -793,6 +1041,160 @@
       "contentHash": "sha256:2408cee1930f16279f242508e8cf28dbbccf441b503aaf79e750eea0aa2580a3"
     },
     {
+      "slug": "golang-benchmark",
+      "version": "1.3.2",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-benchmark"
+      },
+      "contentHash": "sha256:28dcdb575316b57d51e48db0a6e17d36ce70a518debeaf730d439023266414e6"
+    },
+    {
+      "slug": "golang-code-style",
+      "version": "1.3.0",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-code-style"
+      },
+      "contentHash": "sha256:8be14738674c01ea772a5b8072f6b87dd97548669faacca3da5da53e30cb6f5f"
+    },
+    {
+      "slug": "golang-concurrency",
+      "version": "1.2.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-concurrency"
+      },
+      "contentHash": "sha256:a32f1b9ee02a74722acffe87d2236d99f481c8c4770a9cd521dc3a8614e5cb8b"
+    },
+    {
+      "slug": "golang-context",
+      "version": "1.3.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-context"
+      },
+      "contentHash": "sha256:dcf5d8f87671e6384535d8642d006b4f79e28f9d6acd7b1551cbe73be67ded80"
+    },
+    {
+      "slug": "golang-dependency-management",
+      "version": "1.3.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-dependency-management"
+      },
+      "contentHash": "sha256:29f8679df2eb7d50e47e47ed989ced162f2303b97d3ec62e4a9929cf107288ec"
+    },
+    {
+      "slug": "golang-error-handling",
+      "version": "1.3.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-error-handling"
+      },
+      "contentHash": "sha256:7f54d0d65eb010ee237f95fb52322486c4f16854c14a75a126ebc5a36519a787"
+    },
+    {
+      "slug": "golang-lint",
+      "version": "1.4.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-lint"
+      },
+      "contentHash": "sha256:acfb91f04876dd4e62b1a5d3eb319bd88fd0694a1a9006902feff7c678b0a120"
+    },
+    {
+      "slug": "golang-modernize",
+      "version": "1.5.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-modernize"
+      },
+      "contentHash": "sha256:faa10a8a06ddd835ec8ab170c325cb64f8918f01514492a5762c153bbd390591"
+    },
+    {
+      "slug": "golang-naming",
+      "version": "1.2.1",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-naming"
+      },
+      "contentHash": "sha256:d19e3f6e8a1aa885dd62f6dcd572d142bfd2f7e8702affff4a6cb6b271a89f5b"
+    },
+    {
+      "slug": "golang-performance",
+      "version": "1.3.2",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-performance"
+      },
+      "contentHash": "sha256:8ba627c1107984bd6c95067982f09849f02ee3da7f210656981b9efe1e460eb6"
+    },
+    {
+      "slug": "golang-project-layout",
+      "version": "1.4.2",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-project-layout"
+      },
+      "contentHash": "sha256:1c8839f2b9c8faad9acafe098541c6775a27748e096036749a06f36186663e7e"
+    },
+    {
+      "slug": "golang-safety",
+      "version": "1.3.2",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-safety"
+      },
+      "contentHash": "sha256:15e71125ea7a3b65a327d8bb56989f43c113823ba140c827fe7eaa9d33162b2e"
+    },
+    {
+      "slug": "golang-security",
+      "version": "1.2.2",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-security"
+      },
+      "contentHash": "sha256:f605f5e3210dcf0210055795c018ded3a4e62edc9b28fb368531e03e5be644fd"
+    },
+    {
+      "slug": "golang-testing",
+      "version": "1.4.0",
+      "source": {
+        "type": "github",
+        "repository": "samber/cc-skills-golang",
+        "ref": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+        "path": "skills/golang-testing"
+      },
+      "contentHash": "sha256:6b54ae0d7abb9b83a94ee78409b4f143ff46cecf9f36d4db4950378abc190ff0"
+    },
+    {
       "slug": "gpu-compute-cuda",
       "version": "0.1.0",
       "source": {
@@ -807,10 +1209,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "8a8253935604d4e6e285b29e95529300cd261c4e",
+        "ref": "c052aa22b9154a778ac391bcb4ce76ae00cca0f7",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:895a82b2550f3f8a11d003b8f2fd35300fd17d036339e308ed453d94945c7839"
+      "contentHash": "sha256:3bb702320c7bef1e052508bdbf205f74d5f0389ebc411885fe478f832786e63f"
     },
     {
       "slug": "hagi18n",
@@ -928,6 +1330,17 @@
       "contentHash": "sha256:1397795c48814e094bf47cc5361bb758c645a48c959ed89186ed8d2d2a7ca63c"
     },
     {
+      "slug": "java-architect",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/java-architect"
+      },
+      "contentHash": "sha256:33cb569d4c4a8d5ca786341cbe0c0f68bcbda308db607f7c46ac72e158c70d8d"
+    },
+    {
       "slug": "java-build-maven-gradle",
       "version": "0.1.0",
       "source": {
@@ -955,15 +1368,6 @@
       "contentHash": "sha256:726cad1e7137db5676ebcd58b0f639ca083bd2a0bca3ab865164a7fd2a80e28a"
     },
     {
-      "slug": "java-spring-patterns",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/java-spring-patterns"
-      },
-      "contentHash": "sha256:ce433b289325b81f2afda005df666b1bffb2ceb42b24bd048f0bb2ef832ab793"
-    },
-    {
       "slug": "java-testing",
       "version": "0.1.0",
       "source": {
@@ -971,6 +1375,17 @@
         "path": "content/java-testing"
       },
       "contentHash": "sha256:f094d0c79a13d1dc0eb6b75fdd42ce1447f2b944012edd8afcb66f3079b2c333"
+    },
+    {
+      "slug": "javascript-testing-patterns",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/javascript-typescript/skills/javascript-testing-patterns"
+      },
+      "contentHash": "sha256:2f10c20dcfb8cce8bbe7e00614bcef503dc31c8acfd9b5251fa57b3540dfebf3"
     },
     {
       "slug": "kotlin-backend-ktor-spring",
@@ -991,15 +1406,6 @@
       "contentHash": "sha256:2aedeeef4337342a29a23e4bcf78f141d4b948237d9e9915ee7c8ba5ea78ab00"
     },
     {
-      "slug": "kotlin-idioms",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/kotlin-idioms"
-      },
-      "contentHash": "sha256:b0b1ab42990b96f7296f1ec12282e6b2f2737860f6e859dad53e7e72eedd2a94"
-    },
-    {
       "slug": "kotlin-kmp-gradle",
       "version": "0.1.0",
       "source": {
@@ -1009,6 +1415,17 @@
       "contentHash": "sha256:affcf992e77217f9aa5c6bd644b43ec41ba783dbc47e86a334149cb9af54f738"
     },
     {
+      "slug": "kotlin-specialist",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/kotlin-specialist"
+      },
+      "contentHash": "sha256:aec2d95f8ea1337218deabec5732779a27a44bfe1a94bb196486d9211ea1e6de"
+    },
+    {
       "slug": "kotlin-testing",
       "version": "0.1.0",
       "source": {
@@ -1016,6 +1433,17 @@
         "path": "content/kotlin-testing"
       },
       "contentHash": "sha256:095f019d58d50240a4e14936a0cb3ce6a2f8f155fd1468f5e54ee379b646688c"
+    },
+    {
+      "slug": "laravel-specialist",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/laravel-specialist"
+      },
+      "contentHash": "sha256:d29462e92c25ee684093143ed154d5c850ea903ea3895d9ee3253a039aed7120"
     },
     {
       "slug": "launch",
@@ -1123,6 +1551,17 @@
       "contentHash": "sha256:86d17929a5647d9ee3cf2b5ba7973f057453a9b27df9fc6275ba70230e8543d8"
     },
     {
+      "slug": "memory-safe-c-cpp",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/security/memory-safe-c-cpp"
+      },
+      "contentHash": "sha256:c7afe37bdedb3d20aa7699ce332510087194aa94eb47b76e322cbf71b0de0653"
+    },
+    {
       "slug": "migrate-xunit-to-mstest",
       "version": "33c0c74",
       "source": {
@@ -1179,6 +1618,28 @@
       "contentHash": "sha256:2452373495f466140f442ae97c90b023f97dcaf3793a2ee2821815d06f2c3702"
     },
     {
+      "slug": "modern-c-cpp-standards",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/compilers/modern-c-cpp-standards"
+      },
+      "contentHash": "sha256:3c976e8d8aaa44c1e3bd4ee5fbb8bd1112f8ec6c600448a1a4822f6b28b1d913"
+    },
+    {
+      "slug": "modern-javascript-patterns",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/javascript-typescript/skills/modern-javascript-patterns"
+      },
+      "contentHash": "sha256:500432aab80a300d9f864ff4ea438d558a340a7a593e25b02d3a96c0af2f7ad8"
+    },
+    {
       "slug": "monospecs",
       "version": "0.3.0",
       "source": {
@@ -1208,6 +1669,17 @@
       "contentHash": "sha256:6737c8382cc7e6b13934954858bcf57eb42b79616a12466c5bb95276d2a76673"
     },
     {
+      "slug": "nodejs-backend-patterns",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/javascript-typescript/skills/nodejs-backend-patterns"
+      },
+      "contentHash": "sha256:0273031f4d52e2d76d9a114ced6c095616bc1b6ccb426cf09ce7654ba3229206"
+    },
+    {
       "slug": "npm-publishing",
       "version": "0.1.0",
       "source": {
@@ -1235,6 +1707,17 @@
         "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing"
       },
       "contentHash": "sha256:b3497696105b2e2e09cafdc1e536cb36a60421cccb35c6da1d5148681ae75ece"
+    },
+    {
+      "slug": "oban",
+      "version": "ac3a5a1",
+      "source": {
+        "type": "github",
+        "repository": "georgeguimaraes/elixir-agent-tools",
+        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "path": "plugins/elixir-dev/skills/oban"
+      },
+      "contentHash": "sha256:a0340f75e6f4d4e0b1b15cbb1186144cb9901d99816d5d6102ffdc724815a6a3"
     },
     {
       "slug": "observability-and-instrumentation",
@@ -1268,6 +1751,17 @@
       "contentHash": "sha256:6b1de8396475cfd33596dccc36993bb9c2b054d4252c9fbc97d62b21df6ed603"
     },
     {
+      "slug": "otp",
+      "version": "ac3a5a1",
+      "source": {
+        "type": "github",
+        "repository": "georgeguimaraes/elixir-agent-tools",
+        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "path": "plugins/elixir-dev/skills/otp"
+      },
+      "contentHash": "sha256:0bb01348b7d31c3bd475ecdcd973b690e53dd16fd1da7cd48ffb11ec71585f25"
+    },
+    {
       "slug": "pdf",
       "version": "0.1.0",
       "source": {
@@ -1288,6 +1782,17 @@
       "contentHash": "sha256:89d515d44543572e8fd9e78b7ff72ea80e3d8d9026e957370bc690e84487e9c3"
     },
     {
+      "slug": "phoenix",
+      "version": "ac3a5a1",
+      "source": {
+        "type": "github",
+        "repository": "georgeguimaraes/elixir-agent-tools",
+        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "path": "plugins/elixir-dev/skills/phoenix"
+      },
+      "contentHash": "sha256:d089ff979dbb8f0cce16bc6d586cc7526848a508a2f066a17035682b4c1e1db6"
+    },
+    {
       "slug": "php-composer-packaging",
       "version": "0.1.0",
       "source": {
@@ -1306,13 +1811,15 @@
       "contentHash": "sha256:5bf23f7bc408544b79e26a034fab185d19258dd0800d8d9364b59f4aab3f645c"
     },
     {
-      "slug": "php-modern-idioms",
-      "version": "0.1.0",
+      "slug": "php-pro",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/php-modern-idioms"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/php-pro"
       },
-      "contentHash": "sha256:fc4f5a9b8c6751be515192a2e2192fdaaf84e29bb2ad1aac4433cf4204695772"
+      "contentHash": "sha256:2494c3c3a817619e9b819a4ab64ca7b7ba94acd97dcf02d0d0c22fc4488c8574"
     },
     {
       "slug": "php-static-analysis",
@@ -1408,11 +1915,35 @@
       "contentHash": "sha256:b4c10bd19b60d6f9b899bc695c0e0ea633dae5bfd19fa68420ceadcfa43ba05d"
     },
     {
-      "slug": "powershell-safe-invocation",
-      "version": "0.1.0",
+      "slug": "postgres-pro",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/powershell-safe-invocation"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/postgres-pro"
+      },
+      "contentHash": "sha256:80bdffbc766814b8035edb5c4ba32db0c2b2e7ac6a9a04995a5d0f62f98b5788"
+    },
+    {
+      "slug": "postgresql-table-design",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/database-design/skills/postgresql-table-design"
+      },
+      "contentHash": "sha256:3e5dd5d2e79f21ad778d68f67e86827aed7808e67135a2440359847182c56f7d"
+    },
+    {
+      "slug": "powershell-safe-invocation",
+      "version": "deebffb",
+      "source": {
+        "type": "github",
+        "repository": "Misaka-Mikoto-Tech/agent-skills",
+        "ref": "deebffbeb949b12676124249b78e136e0db3fec2",
+        "path": "skills/powershell-safe-invocation"
       },
       "contentHash": "sha256:c973b968a4da2051737945d2265356f3c95f5f817a82c93536981187f6d7f532"
     },
@@ -1464,58 +1995,125 @@
       "contentHash": "sha256:8c19db71425c7bac2a57f999382d77de2c49c14f9051aa35c90c0b5870a52eb4"
     },
     {
-      "slug": "py-concurrency",
-      "version": "0.1.0",
+      "slug": "python-anti-patterns",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-concurrency"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-anti-patterns"
       },
-      "contentHash": "sha256:e1dd4879c2fca8e0fd659bab138381929873a517297719c60dd79e4465ecf471"
+      "contentHash": "sha256:0f0e2ac2a698cdab189c7685435ef5ac5db68fb7227d8c9a4bc810fd0ccb6258"
     },
     {
-      "slug": "py-error-handling",
-      "version": "0.1.0",
+      "slug": "python-code-style",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-error-handling"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-code-style"
       },
-      "contentHash": "sha256:9889d546718da040ffaf9adde91f1fca191c95f1b66e363c462dfe5e072badc3"
+      "contentHash": "sha256:4e54b11a6c86c3291c2293674084276c8e14f90f8242f8a07b9dc56c77ef8c0b"
     },
     {
-      "slug": "py-idioms",
-      "version": "0.1.0",
+      "slug": "python-design-patterns",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-idioms"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-design-patterns"
       },
-      "contentHash": "sha256:238c3ce5a09564cfba4a4e9e2a8a9b7c501e29e758fd65200aab036bf3e753ac"
+      "contentHash": "sha256:fb2fc5468ffaad798e61dd83e76bda1424218fd4010c09d466dbc46ece3c8b9c"
     },
     {
-      "slug": "py-packaging",
-      "version": "0.1.0",
+      "slug": "python-error-handling",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-packaging"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-error-handling"
       },
-      "contentHash": "sha256:ad87b1f37e43819327cb55666004ff7df2326223da55033264be4b378acbd3e1"
+      "contentHash": "sha256:bb6e31324e94db06de37cff25fd1653464764498e3c06f9073340db8f8557a56"
     },
     {
-      "slug": "py-performance",
-      "version": "0.1.0",
+      "slug": "python-packaging",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-performance"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-packaging"
       },
-      "contentHash": "sha256:1a7eb642d28d09ea1bed70860bba7433ee5b12e00ee4446819d7bb7459485a94"
+      "contentHash": "sha256:fc7adb15e80769118d2cb2962183918ccc10ebbd7da1089e376947fefb57c6c6"
     },
     {
-      "slug": "py-testing",
-      "version": "0.1.0",
+      "slug": "python-performance-optimization",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/py-testing"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-performance-optimization"
       },
-      "contentHash": "sha256:191e4cd033cae3a5b9d93d0bb9567e51d398ee31635b130e9f1e87fd40fbb499"
+      "contentHash": "sha256:a6a4c6f67ac1aa66a2d6ac02b3932650e51bf0b2d791a9c56a660195ac8006e3"
+    },
+    {
+      "slug": "python-project-structure",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-project-structure"
+      },
+      "contentHash": "sha256:db775babba1240109b43bfb1410abde531889bc3da3fb47999cf58fa55448eb3"
+    },
+    {
+      "slug": "python-testing-patterns",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-testing-patterns"
+      },
+      "contentHash": "sha256:695a921500729c97780b33d8110b3a8beecd6237de6430df6cabf189e3fcf60e"
+    },
+    {
+      "slug": "python-type-safety",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/python-type-safety"
+      },
+      "contentHash": "sha256:ac2162894de641e3641a27d653bb0d825d9b6483de35b9615b40a02f94114895"
+    },
+    {
+      "slug": "r-cli",
+      "version": "1.0",
+      "source": {
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-cli"
+      },
+      "contentHash": "sha256:cdf60a10f04a53ba15aa67cc135ddb07dcca90d35c2a8e87d054a433ac27aff0"
+    },
+    {
+      "slug": "r-cran-extrachecks",
+      "version": "1.1",
+      "source": {
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-cran-extrachecks"
+      },
+      "contentHash": "sha256:9f0a21ac924e86b878dea7cad4766918084f6d5acdd3cade83809c513e7ff67a"
     },
     {
       "slug": "r-data-visualization",
@@ -1527,13 +2125,26 @@
       "contentHash": "sha256:a12c0bb7bb759ed69a6ab452f6ad1f9359fbe1e3f2a0fef0643a4b9d03458118"
     },
     {
-      "slug": "r-idioms-tidyverse",
-      "version": "0.1.0",
+      "slug": "r-lifecycle",
+      "version": "1.1",
       "source": {
-        "type": "local",
-        "path": "content/r-idioms-tidyverse"
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-lifecycle"
       },
-      "contentHash": "sha256:91cb6333480845fb629089734bf7a048e9ab0237b43df0893e2f0050c0cc406b"
+      "contentHash": "sha256:ea9aec607169e54f3eefafbf16c9b68e9d41d14cd97af828ee92febd8d7be184"
+    },
+    {
+      "slug": "r-package-development",
+      "version": "1.2",
+      "source": {
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-package-development"
+      },
+      "contentHash": "sha256:c6cbfeb17a3d13dc6dea31046e2ae9e356ea433f838d953236b034a3ac01cafa"
     },
     {
       "slug": "r-packages-renv",
@@ -1545,13 +2156,37 @@
       "contentHash": "sha256:92a92fac08578b23ed9c4a4c52074c0c068860cc115a0200ec4e2341ce39979e"
     },
     {
-      "slug": "r-testing-testthat",
-      "version": "0.1.0",
+      "slug": "r-testthat",
+      "version": "1.1",
       "source": {
-        "type": "local",
-        "path": "content/r-testing-testthat"
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-testthat"
       },
-      "contentHash": "sha256:4e8d4e9f0c2da1cb5d21b2806e6683a10467ee7939b3bb2310cd3812f047df13"
+      "contentHash": "sha256:660f7997ff07e17aa81b692adbd60d4cf85eb17da3c825d983ec7a614f6e4968"
+    },
+    {
+      "slug": "r-tidyverse-style",
+      "version": "1.0",
+      "source": {
+        "type": "github",
+        "repository": "posit-dev/skills",
+        "ref": "2cacc6651c71834cdfa2055be63642c743669c2a",
+        "path": "r-lib/r-tidyverse-style"
+      },
+      "contentHash": "sha256:86d1fa7daa837907d31d68449f7fe14f3ef4ab84d1a9c099cdd981c1cd226fc1"
+    },
+    {
+      "slug": "rails-expert",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/rails-expert"
+      },
+      "contentHash": "sha256:9fdf85217778ae66b3d2bb0fd59eaf5b4f3d7f8af9e870d388863cfd1871aa8a"
     },
     {
       "slug": "react-native-best-practices",
@@ -1683,15 +2318,6 @@
       "contentHash": "sha256:2a7465166d8ba1203771af3271b7ec17d6ed3fb8d842e1c448fbdcd7f7c9a447"
     },
     {
-      "slug": "ruby-rails-patterns",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/ruby-rails-patterns"
-      },
-      "contentHash": "sha256:be156cf824b6b40a50ce11f6830b3eb6c0ead7a6f3fd0720f36cbe2c81e493c9"
-    },
-    {
       "slug": "ruby-testing",
       "version": "0.1.0",
       "source": {
@@ -1701,40 +2327,37 @@
       "contentHash": "sha256:480dcfdf2ec7826b181b5d80a683cc3604f8071546259b5f8b28ba798d48a038"
     },
     {
-      "slug": "rust-async-tokio",
-      "version": "0.1.0",
+      "slug": "rust-async-patterns",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/rust-async-tokio"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/systems-programming/skills/rust-async-patterns"
       },
-      "contentHash": "sha256:b779cce1079b21bacb86d0258ffa64d317667db051e947e0b7183e7c2485e7ef"
+      "contentHash": "sha256:7059c9d3104f9b1a9cac65b0690eb1a1e307ee4ebb7f7b25c887090681ea62c4"
     },
     {
-      "slug": "rust-clippy-unsafe-ffi",
-      "version": "0.1.0",
+      "slug": "rust-engineer",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/rust-clippy-unsafe-ffi"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/rust-engineer"
       },
-      "contentHash": "sha256:03b41df7748509c1eafd414f8fea85f97a6a4f90c8fde783d19d26864a7e5127"
+      "contentHash": "sha256:df549c4d2f9d2a323a87276a9bc24b440ba6e7ec68d827c4ca8eb69bdc3ee64e"
     },
     {
-      "slug": "rust-error-handling",
-      "version": "0.1.0",
+      "slug": "rust-ffi",
+      "version": "92ded2d",
       "source": {
-        "type": "local",
-        "path": "content/rust-error-handling"
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/rust/rust-ffi"
       },
-      "contentHash": "sha256:7f50c1a7259a56805197ff9dca3fbd4eb56274864e1bcd80fab6e71379f1ed9b"
-    },
-    {
-      "slug": "rust-ownership-lifetimes",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/rust-ownership-lifetimes"
-      },
-      "contentHash": "sha256:7d323fbff28228365efe3ef1dfb6ef5d218a6f0f082fac44a4920635620b1320"
+      "contentHash": "sha256:c2436f218773db369fa73ee6e2f732ee99aa1eb98d0000e8b6d8c4f8245db9e6"
     },
     {
       "slug": "rust-testing-benchmarks",
@@ -1744,6 +2367,28 @@
         "path": "content/rust-testing-benchmarks"
       },
       "contentHash": "sha256:af31b47bc4499d9f8406a8fc1e9f8ded6424c2a26e2dc9af072418df1d3847c7"
+    },
+    {
+      "slug": "rust-unsafe",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/rust/rust-unsafe"
+      },
+      "contentHash": "sha256:623f4cbfa2c683f07776dd2d1b8734aca0370cf2423e729e36c48d2c8581155b"
+    },
+    {
+      "slug": "sanitizers",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/runtimes/sanitizers"
+      },
+      "contentHash": "sha256:d7b60c58bae0b81c66535de1ed23a64b0c40bdc1207328c65f44738654f999c7"
     },
     {
       "slug": "scala-build-sbt-mill",
@@ -1838,6 +2483,17 @@
       "contentHash": "sha256:9a0ebc4e875d999f78459abb57838f3dbecda928642b4e2e10dce98697359a04"
     },
     {
+      "slug": "shader-programming",
+      "version": "2edd54a",
+      "source": {
+        "type": "github",
+        "repository": "gamedev-skills/awesome-gamedev-agent-skills",
+        "ref": "2edd54a2af7234030770e862b155057df79988be",
+        "path": "skills/disciplines/shader-programming"
+      },
+      "contentHash": "sha256:54b867142a3ccb77c2c1043f65062a1345674b7dd2190a971e5e7ea4c5e0c516"
+    },
+    {
       "slug": "shell-scripting",
       "version": "0.1.0",
       "source": {
@@ -1878,6 +2534,17 @@
       "contentHash": "sha256:92eabda3d43613508afddad0a4104d01d88bedcd79f13b3083ab23f4301f1af1"
     },
     {
+      "slug": "solidity-auditor",
+      "version": "600716d",
+      "source": {
+        "type": "github",
+        "repository": "pashov/skills",
+        "ref": "600716d925ea880f640c6207eb56e3e4de9b972f",
+        "path": "solidity-auditor"
+      },
+      "contentHash": "sha256:3e000d845acf44ec0967505f4707790a73f5413ee478c218e94c764481c494fb"
+    },
+    {
       "slug": "solidity-gas-optimization",
       "version": "0.1.0",
       "source": {
@@ -1897,12 +2564,14 @@
     },
     {
       "slug": "solidity-security",
-      "version": "0.1.0",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/solidity-security"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/blockchain-web3/skills/solidity-security"
       },
-      "contentHash": "sha256:76feff04de18793f0e3ff714aeef529bd16df59ae3e234b70117bbd2fa535147"
+      "contentHash": "sha256:bd0834aa0f3fc063d024818c5c19c3a23bffbbccbe23405da8b350bf834c3dd0"
     },
     {
       "slug": "solidity-testing-foundry",
@@ -1923,22 +2592,37 @@
       "contentHash": "sha256:6caa73026635d849769b36452f6a08126aedcabb32e34940a9281aa2ac41d688"
     },
     {
-      "slug": "sql-indexing-tuning",
-      "version": "0.1.0",
+      "slug": "spring-boot-engineer",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/sql-indexing-tuning"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/spring-boot-engineer"
       },
-      "contentHash": "sha256:ee06e62a156bc9a4b0119b5f3b9cdcd11428b9a9d6ff5d35e1979371ddf581bb"
+      "contentHash": "sha256:baab388c9dc4abf7a01f1dcbb814ff00e6b36adfa2bf86ea57038079f267219f"
     },
     {
-      "slug": "sql-query-patterns",
-      "version": "0.1.0",
+      "slug": "sql-optimization-patterns",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/sql-query-patterns"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/developer-essentials/skills/sql-optimization-patterns"
       },
-      "contentHash": "sha256:03b93384354181fde9b15ecb604884c1ed7a2702b3d25783183b3c9e34e79892"
+      "contentHash": "sha256:70d235a517e159f234254450e2169ef3a7a44efe16e2688a17cd4090eb7dc4ac"
+    },
+    {
+      "slug": "sql-pro",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/sql-pro"
+      },
+      "contentHash": "sha256:d67d3c973882bca70b0819a22cbba129b684321dc48bd5b4b2c2f1b164c6038a"
     },
     {
       "slug": "sql-schema-migrations",
@@ -1966,6 +2650,17 @@
         "path": "content/sql-transactions-locking"
       },
       "contentHash": "sha256:151f08ad34e9cb540229454ca41adb5c0d5b61c5888770439646286928b86195"
+    },
+    {
+      "slug": "static-analysis",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/build-systems/static-analysis"
+      },
+      "contentHash": "sha256:0fc7c9f48c4dec5257852ff28554f5a1708d1bcdfbde98a0e78dfc75a4d2bced"
     },
     {
       "slug": "steam-workshop-publish",
@@ -1998,21 +2693,25 @@
     },
     {
       "slug": "swift-concurrency",
-      "version": "0.1.0",
+      "version": "73194a0",
       "source": {
-        "type": "local",
-        "path": "content/swift-concurrency"
+        "type": "github",
+        "repository": "AvdLee/Swift-Concurrency-Agent-Skill",
+        "ref": "73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f",
+        "path": "skills/swift-concurrency"
       },
-      "contentHash": "sha256:082515a3d7d885f9cbce2181d961292deaa97bfa1d7c729d0869777cb23bdc83"
+      "contentHash": "sha256:75e52bfa1ed92037cc3c91afa6b2a0eacdf1a1f89c5b8b69eaf4eda302389754"
     },
     {
-      "slug": "swift-idioms",
-      "version": "0.1.0",
+      "slug": "swift-expert",
+      "version": "1.1.0",
       "source": {
-        "type": "local",
-        "path": "content/swift-idioms"
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/swift-expert"
       },
-      "contentHash": "sha256:f97a4d8c66c7ca571e5f3702db970c7d133a7d3a1b72e22b6e260791f4d7cefb"
+      "contentHash": "sha256:99fb4f6a82d584a916492053c7397ea4ed625fef137e4470118ef20058c60c94"
     },
     {
       "slug": "swift-package-manager",
@@ -2024,15 +2723,6 @@
       "contentHash": "sha256:172c6ca685a5a29cd161368c47884ec43533cb01b984cb9001dcfe600b40852e"
     },
     {
-      "slug": "swift-swiftui-patterns",
-      "version": "0.1.0",
-      "source": {
-        "type": "local",
-        "path": "content/swift-swiftui-patterns"
-      },
-      "contentHash": "sha256:8cbc1872c3e449d4b608c47e73f6628ad7281df5e94e17d77697995451b41f6b"
-    },
-    {
       "slug": "swift-testing",
       "version": "0.1.0",
       "source": {
@@ -2040,6 +2730,28 @@
         "path": "content/swift-testing"
       },
       "contentHash": "sha256:549a930dd45cf20dfafa9634dff588e70561cc9838624abbc6e267a82d2c3ffd"
+    },
+    {
+      "slug": "swiftui-expert-skill",
+      "version": "5d05fea",
+      "source": {
+        "type": "github",
+        "repository": "AvdLee/SwiftUI-Agent-Skill",
+        "ref": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
+        "path": "skills/swiftui-expert-skill"
+      },
+      "contentHash": "sha256:00f5e99b6ba356c0a3430dab95743eeb29871d1c4b8d6762825a331a8ff2790f"
+    },
+    {
+      "slug": "swiftui-pro",
+      "version": "2.0.0",
+      "source": {
+        "type": "github",
+        "repository": "twostraws/SwiftUI-Agent-Skill",
+        "ref": "f2920b63995263f57b3e198674e89a602efba6d2",
+        "path": "swiftui-pro"
+      },
+      "contentHash": "sha256:c0444b16bcc163116d4402ae69fc304ae94a0a15e5037720632ac2e713b8ef51"
     },
     {
       "slug": "systematic-debugging",
@@ -2151,13 +2863,26 @@
       "contentHash": "sha256:8c8e627d05db0ae33da1ba3fd168e7852f669a930e1d37cc84c17457fb5c55ae"
     },
     {
-      "slug": "ts-type-patterns",
-      "version": "0.1.0",
+      "slug": "typescript-advanced-types",
+      "version": "40d8d5d",
       "source": {
-        "type": "local",
-        "path": "content/ts-type-patterns"
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/javascript-typescript/skills/typescript-advanced-types"
       },
-      "contentHash": "sha256:81539b928fd6ca42a653e28daba18ad42495c505f5e0df67778e5a0c91f084f7"
+      "contentHash": "sha256:16216e22781292c82565b4d5ca042b4eb7dccc528c0376aeb9619299ae5e3ef0"
+    },
+    {
+      "slug": "typescript-pro",
+      "version": "1.1.0",
+      "source": {
+        "type": "github",
+        "repository": "Jeffallan/claude-skills",
+        "ref": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+        "path": "plugin/skills/typescript-pro"
+      },
+      "contentHash": "sha256:e87a363a502b4812c4a5e1f503c62c7431f3a2806db30d718617674b62a2b172"
     },
     {
       "slug": "unity-architecture",
@@ -2261,6 +2986,17 @@
         "path": "content/user-stories"
       },
       "contentHash": "sha256:eb1b09809c3a5d443e106a4ac4094e838f233beef4eb69a0091a4fdccc1894e2"
+    },
+    {
+      "slug": "uv-package-manager",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/python-development/skills/uv-package-manager"
+      },
+      "contentHash": "sha256:2dd38618c683f88e451f8542eb554e0bbc657081e23ea8be409affb946d7bc6c"
     },
     {
       "slug": "vercel-composition-patterns",
@@ -2382,6 +3118,17 @@
       "contentHash": "sha256:90149a3f6e18d9e5dde19e35f052bba9de706a5295e871331bbea3e5d8af9245"
     },
     {
+      "slug": "web3-testing",
+      "version": "40d8d5d",
+      "source": {
+        "type": "github",
+        "repository": "wshobson/agents",
+        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "path": "plugins/blockchain-web3/skills/web3-testing"
+      },
+      "contentHash": "sha256:1ac890c09ecd72e072a79024654fbb4e1294383cb5178f456623744e979b53b4"
+    },
+    {
       "slug": "webapp-testing",
       "version": "c82f95b",
       "source": {
@@ -2423,12 +3170,69 @@
     },
     {
       "slug": "zig-build-system",
-      "version": "0.1.0",
+      "version": "92ded2d",
       "source": {
-        "type": "local",
-        "path": "content/zig-build-system"
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-build-system"
       },
-      "contentHash": "sha256:c62042f61364e5c79f15a2be779618db90953d7834a521719be914790a3402a8"
+      "contentHash": "sha256:b198173b8c20a09a0578f37da96838aa121d5f776758cf7a93f691bb31f28c09"
+    },
+    {
+      "slug": "zig-cinterop",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-cinterop"
+      },
+      "contentHash": "sha256:5926e28617e818f6ff57b194b3389b03f9dc9786d4f19ad56d7d8c72685ba84f"
+    },
+    {
+      "slug": "zig-compiler",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-compiler"
+      },
+      "contentHash": "sha256:b5e8c99abe10992e05ef1a115a78e86ef91900566a27a7ffdbcc4f5323827773"
+    },
+    {
+      "slug": "zig-comptime",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-comptime"
+      },
+      "contentHash": "sha256:6383bb6633ddc523dfd9fe5842af84533043fdaa9c594d179b6a2c5a06b8ce7e"
+    },
+    {
+      "slug": "zig-cross",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-cross"
+      },
+      "contentHash": "sha256:59826e2e81b1df9634672e23e14d5af0e775f9f43fbb8ff6d5b202f0cfdf9a1a"
+    },
+    {
+      "slug": "zig-debugging",
+      "version": "92ded2d",
+      "source": {
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-debugging"
+      },
+      "contentHash": "sha256:da005d4a92bf617e32bdca1e7b30b535c92205b7fd6040795fe3178a226736d4"
     },
     {
       "slug": "zig-idioms",
@@ -2441,12 +3245,14 @@
     },
     {
       "slug": "zig-testing",
-      "version": "0.1.0",
+      "version": "92ded2d",
       "source": {
-        "type": "local",
-        "path": "content/zig-testing"
+        "type": "github",
+        "repository": "mohitmishra786/low-level-dev-skills",
+        "ref": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "path": "skills/zig/zig-testing"
       },
-      "contentHash": "sha256:427faefa6bb8b061dc88ce837b11dce33490523307703b3fb83132940b6e842b"
+      "contentHash": "sha256:c5074ed4d61bf7c444cd0fd3a80e5e5e04950b06f7d05c332ceeeba58df68c0a"
     }
   ]
 }
