@@ -1124,14 +1124,14 @@
     },
     {
       "slug": "migrate-xunit-to-mstest",
-      "version": "bac6636",
+      "version": "33c0c74",
       "source": {
         "type": "github",
         "repository": "dotnet/skills",
-        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "ref": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
         "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest"
       },
-      "contentHash": "sha256:2c26a7303bc65695a57dcedf8a80a15969d2ec06a662bac67746240f917ffcdf"
+      "contentHash": "sha256:aef2666548699bf693ebc96b85e50f28fd5324eb9705ae3a57071e554d592990"
     },
     {
       "slug": "mobile-ux-review",
