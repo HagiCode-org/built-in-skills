@@ -506,14 +506,14 @@
     },
     {
       "slug": "dotnet-webapi",
-      "version": "bac6636",
+      "version": "33c0c74",
       "source": {
         "type": "github",
         "repository": "dotnet/skills",
-        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "ref": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
         "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi"
       },
-      "contentHash": "sha256:3e20660def08051bb2dc054bf7fd0f57f76f8ef62213c1b65a577b479fd6eee2"
+      "contentHash": "sha256:d78be7de732e300fd07e2f9930dabe47ebb6e65b1a938970f30a1ca45b6e9b13"
     },
     {
       "slug": "e2e-playwright",
