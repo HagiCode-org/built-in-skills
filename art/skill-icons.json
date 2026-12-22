@@ -202,30 +202,6 @@
       "subject": "a tag label with a rocket and a short branch line, for releases",
       "accent": "#fb923c"
     },
-    "go-concurrency": {
-      "subject": "a gopher-like round blob with several parallel lanes, for Go concurrency",
-      "accent": "#22d3ee"
-    },
-    "go-error-handling": {
-      "subject": "a round blob mascot with a warning triangle and a safety net, for Go error handling",
-      "accent": "#22d3ee"
-    },
-    "go-idioms": {
-      "subject": "a round blob mascot with a check mark and a small star, for idiomatic Go",
-      "accent": "#22d3ee"
-    },
-    "go-modules-packaging": {
-      "subject": "a round blob mascot holding a cube package box, for Go modules",
-      "accent": "#22d3ee"
-    },
-    "go-performance": {
-      "subject": "a round blob mascot with a speedometer needle, for Go performance",
-      "accent": "#22d3ee"
-    },
-    "go-testing": {
-      "subject": "a round blob mascot with a test tube and a check mark, for Go testing",
-      "accent": "#22d3ee"
-    },
     "godot-testing": {
       "subject": "a robot head with a test tube and a check mark, for Godot tests",
       "accent": "#60a5fa"
@@ -414,30 +390,6 @@
       "subject": "a speech bubble with a cursor bar and a small spark, for writing prompts",
       "accent": "#22d3ee"
     },
-    "py-concurrency": {
-      "subject": "a snake-like curve split into two parallel lanes, for Python concurrency",
-      "accent": "#fbbf24"
-    },
-    "py-error-handling": {
-      "subject": "a snake-like curve with a warning triangle and a safety net, for Python error handling",
-      "accent": "#fbbf24"
-    },
-    "py-idioms": {
-      "subject": "a snake-like curve with a check mark and a star, for idiomatic Python",
-      "accent": "#fbbf24"
-    },
-    "py-packaging": {
-      "subject": "a snake-like curve around a cube package box, for Python packaging",
-      "accent": "#fbbf24"
-    },
-    "py-performance": {
-      "subject": "a snake-like curve with a speedometer needle, for Python performance",
-      "accent": "#fbbf24"
-    },
-    "py-testing": {
-      "subject": "a snake-like curve with a test tube and a check mark, for Python testing",
-      "accent": "#fbbf24"
-    },
     "react-native-best-practices": {
       "subject": "a phone outline with a speedometer needle, for React Native performance",
       "accent": "#f472b6"
@@ -465,22 +417,6 @@
     "roblox-luau": {
       "subject": "a tilted cube with a moon crescent, for Roblox Luau scripting",
       "accent": "#60a5fa"
-    },
-    "rust-async-tokio": {
-      "subject": "a gear with a clock and two parallel arrows, for async Rust",
-      "accent": "#fb923c"
-    },
-    "rust-clippy-unsafe-ffi": {
-      "subject": "a gear with a paperclip and a warning triangle, for linting and unsafe Rust",
-      "accent": "#fb923c"
-    },
-    "rust-error-handling": {
-      "subject": "a gear with a warning triangle and a safety net, for Rust error handling",
-      "accent": "#fb923c"
-    },
-    "rust-ownership-lifetimes": {
-      "subject": "a gear with a key and a ring-shaped lifetime arc, for ownership and lifetimes",
-      "accent": "#fb923c"
     },
     "rust-testing-benchmarks": {
       "subject": "a gear with a test tube and a stopwatch, for tests and benchmarks",
@@ -560,10 +496,6 @@
     },
     "ts-strict-config": {
       "subject": "a square with a check shield and a gear, for strict TypeScript configuration",
-      "accent": "#60a5fa"
-    },
-    "ts-type-patterns": {
-      "subject": "a square with two nested bracket shapes and a puzzle piece, for TypeScript type patterns",
       "accent": "#60a5fa"
     },
     "unity-architecture": {
@@ -730,10 +662,6 @@
       "subject": "a clean geometric symbol for Java concurrency",
       "accent": "#fb923c"
     },
-    "java-spring-patterns": {
-      "subject": "a clean geometric symbol for Java Spring Boot patterns",
-      "accent": "#fb923c"
-    },
     "java-testing": {
       "subject": "a clean geometric symbol for Java testing",
       "accent": "#fb923c"
@@ -742,29 +670,13 @@
       "subject": "a clean geometric symbol for Java build with Maven and Gradle",
       "accent": "#fb923c"
     },
-    "cpp-modern-idioms": {
-      "subject": "a clean geometric symbol for Modern C++ idioms",
-      "accent": "#60a5fa"
-    },
-    "cpp-memory-safety": {
-      "subject": "a clean geometric symbol for C and C++ memory safety",
-      "accent": "#60a5fa"
-    },
     "cpp-concurrency": {
       "subject": "a clean geometric symbol for C++ concurrency",
-      "accent": "#60a5fa"
-    },
-    "cpp-cmake-packaging": {
-      "subject": "a clean geometric symbol for C++ CMake and packaging",
       "accent": "#60a5fa"
     },
     "cpp-testing": {
       "subject": "a clean geometric symbol for C++ testing",
       "accent": "#60a5fa"
-    },
-    "kotlin-idioms": {
-      "subject": "a clean geometric symbol for Kotlin idioms",
-      "accent": "#a78bfa"
     },
     "kotlin-coroutines": {
       "subject": "a clean geometric symbol for Kotlin coroutines",
@@ -782,16 +694,8 @@
       "subject": "a clean geometric symbol for Kotlin backend with Ktor and Spring",
       "accent": "#a78bfa"
     },
-    "swift-idioms": {
-      "subject": "a clean geometric symbol for Swift idioms",
-      "accent": "#fb923c"
-    },
     "swift-concurrency": {
       "subject": "a clean geometric symbol for Swift concurrency",
-      "accent": "#fb923c"
-    },
-    "swift-swiftui-patterns": {
-      "subject": "a clean geometric symbol for SwiftUI patterns",
       "accent": "#fb923c"
     },
     "swift-testing": {
@@ -801,10 +705,6 @@
     "swift-package-manager": {
       "subject": "a clean geometric symbol for Swift Package Manager",
       "accent": "#fb923c"
-    },
-    "php-modern-idioms": {
-      "subject": "a clean geometric symbol for Modern PHP idioms",
-      "accent": "#818cf8"
     },
     "php-laravel-symfony": {
       "subject": "a clean geometric symbol for PHP Laravel and Symfony patterns",
@@ -824,10 +724,6 @@
     },
     "ruby-idioms": {
       "subject": "a clean geometric symbol for Ruby idioms",
-      "accent": "#f43f5e"
-    },
-    "ruby-rails-patterns": {
-      "subject": "a clean geometric symbol for Ruby on Rails patterns",
       "accent": "#f43f5e"
     },
     "ruby-concurrency": {
@@ -850,25 +746,9 @@
       "subject": "a clean geometric symbol for Dart async and isolates",
       "accent": "#38bdf8"
     },
-    "dart-flutter-patterns": {
-      "subject": "a clean geometric symbol for Dart and Flutter patterns",
-      "accent": "#38bdf8"
-    },
-    "dart-testing": {
-      "subject": "a clean geometric symbol for Dart and Flutter testing",
-      "accent": "#38bdf8"
-    },
     "dart-pub-packaging": {
       "subject": "a clean geometric symbol for Dart pub and packaging",
       "accent": "#38bdf8"
-    },
-    "sql-query-patterns": {
-      "subject": "a clean geometric symbol for SQL query patterns",
-      "accent": "#22d3ee"
-    },
-    "sql-indexing-tuning": {
-      "subject": "a clean geometric symbol for SQL indexing and tuning",
-      "accent": "#22d3ee"
     },
     "sql-schema-migrations": {
       "subject": "a clean geometric symbol for SQL schema migrations",
@@ -897,18 +777,6 @@
     "zig-testing": {
       "subject": "a clean geometric symbol for Zig testing",
       "accent": "#fbbf24"
-    },
-    "elixir-idioms": {
-      "subject": "a clean geometric symbol for Elixir idioms",
-      "accent": "#c084fc"
-    },
-    "elixir-otp-concurrency": {
-      "subject": "a clean geometric symbol for Elixir OTP concurrency",
-      "accent": "#c084fc"
-    },
-    "elixir-phoenix-ecto": {
-      "subject": "a clean geometric symbol for Elixir Phoenix and Ecto",
-      "accent": "#c084fc"
     },
     "elixir-testing": {
       "subject": "a clean geometric symbol for Elixir testing",
@@ -962,20 +830,12 @@
       "subject": "a clean geometric symbol for Cross-platform shader conventions",
       "accent": "#34d399"
     },
-    "r-idioms-tidyverse": {
-      "subject": "a clean geometric symbol for R idioms and tidyverse",
-      "accent": "#60a5fa"
-    },
     "r-data-visualization": {
       "subject": "a clean geometric symbol for R data visualization with ggplot2",
       "accent": "#60a5fa"
     },
     "r-packages-renv": {
       "subject": "a clean geometric symbol for R packages and renv",
-      "accent": "#60a5fa"
-    },
-    "r-testing-testthat": {
-      "subject": "a clean geometric symbol for R testing with testthat",
       "accent": "#60a5fa"
     },
     "design-mobile-apps": {
@@ -1013,6 +873,410 @@
     "style-sampling": {
       "subject": "a colour swatch fan beside a small film frame with a sparkle, for sampling a video style",
       "accent": "#a78bfa"
+    },
+    "async-python-patterns": {
+      "subject": "a snake coiled around two overlapping circular arrows, for asynchronous Python with asyncio",
+      "accent": "#fbbf24"
+    },
+    "cmake": {
+      "subject": "a triangle made of three stacked blocks with a gear, for CMake build configuration",
+      "accent": "#60a5fa"
+    },
+    "conan-vcpkg": {
+      "subject": "an open package box with a chain link above it, for C and C++ package managers",
+      "accent": "#60a5fa"
+    },
+    "cpp-modules": {
+      "subject": "three puzzle pieces snapping together inside curly braces, for C++20 modules",
+      "accent": "#60a5fa"
+    },
+    "cpp-pro": {
+      "subject": "a solid hexagon with two small crossed bars and a star, for expert modern C++",
+      "accent": "#60a5fa"
+    },
+    "cpp-templates": {
+      "subject": "a stencil card with an angle-bracket cutout and copies below it, for C++ templates",
+      "accent": "#60a5fa"
+    },
+    "dart-add-unit-test": {
+      "subject": "a dart in a bullseye next to a check mark flask, for adding Dart unit tests",
+      "accent": "#38bdf8"
+    },
+    "dart-build-cli-app": {
+      "subject": "a terminal window with a prompt and a dart arrow, for Dart command-line apps",
+      "accent": "#38bdf8"
+    },
+    "dart-collect-coverage": {
+      "subject": "a shield partly filled like a progress bar with a dart, for Dart test coverage",
+      "accent": "#38bdf8"
+    },
+    "dart-fix-runtime-errors": {
+      "subject": "a dart arrow fixing a cracked circle with a small wrench, for fixing Dart runtime errors",
+      "accent": "#38bdf8"
+    },
+    "dart-generate-test-mocks": {
+      "subject": "a dart next to a theatre mask stamping copies, for Dart test mocks",
+      "accent": "#38bdf8"
+    },
+    "dart-migrate-to-checks-package": {
+      "subject": "two check marks with an arrow moving from one box to another, for migrating Dart tests to package checks",
+      "accent": "#38bdf8"
+    },
+    "dart-resolve-package-conflicts": {
+      "subject": "two package boxes with crossed arrows untangling into a straight line, for resolving Dart dependency conflicts",
+      "accent": "#38bdf8"
+    },
+    "dart-run-static-analysis": {
+      "subject": "a magnifying glass over lines of code with a dart, for Dart static analysis",
+      "accent": "#38bdf8"
+    },
+    "dart-setup-ffi-assets": {
+      "subject": "a plug joining a dart to a chip with a small box, for Dart native assets and FFI",
+      "accent": "#38bdf8"
+    },
+    "dart-use-doc-examples": {
+      "subject": "an open book with a code snippet and a dart, for Dart documentation examples",
+      "accent": "#38bdf8"
+    },
+    "dart-use-ffigen": {
+      "subject": "a gear producing a bridge between a dart and a chip, for generating Dart FFI bindings",
+      "accent": "#38bdf8"
+    },
+    "dart-use-path-package": {
+      "subject": "a winding path between folder shapes with a dart, for the Dart path package",
+      "accent": "#38bdf8"
+    },
+    "dart-use-pattern-matching": {
+      "subject": "a dart fitting into a matching shaped slot among others, for Dart pattern matching",
+      "accent": "#38bdf8"
+    },
+    "dart-use-primary-constructors": {
+      "subject": "a dart building a single block from a blueprint, for Dart primary constructors",
+      "accent": "#38bdf8"
+    },
+    "dart-write-documentation": {
+      "subject": "a quill pen writing on a page with a dart, for writing Dart documentation",
+      "accent": "#38bdf8"
+    },
+    "ecto": {
+      "subject": "a database cylinder with a drop shape on top, for Ecto database queries in Elixir",
+      "accent": "#c084fc"
+    },
+    "elixir": {
+      "subject": "a faceted potion drop, for the Elixir language",
+      "accent": "#c084fc"
+    },
+    "flutter-add-integration-test": {
+      "subject": "a phone screen with connected nodes and a check mark, for Flutter integration tests",
+      "accent": "#38bdf8"
+    },
+    "flutter-add-widget-preview": {
+      "subject": "a widget card with an eye above it, for Flutter widget previews",
+      "accent": "#38bdf8"
+    },
+    "flutter-add-widget-test": {
+      "subject": "a widget block under a magnifier with a check mark, for Flutter widget tests",
+      "accent": "#38bdf8"
+    },
+    "flutter-apply-architecture-best-practices": {
+      "subject": "stacked layered panels with a feather-like chevron, for Flutter app architecture",
+      "accent": "#38bdf8"
+    },
+    "flutter-build-responsive-layout": {
+      "subject": "a phone and a tablet sharing one stretching grid, for responsive Flutter layouts",
+      "accent": "#38bdf8"
+    },
+    "flutter-fix-layout-issues": {
+      "subject": "a striped overflow box being trimmed by a wrench, for fixing Flutter layout issues",
+      "accent": "#38bdf8"
+    },
+    "flutter-implement-json-serialization": {
+      "subject": "curly braces turning into a widget block with arrows, for Flutter JSON serialization",
+      "accent": "#38bdf8"
+    },
+    "flutter-setup-declarative-routing": {
+      "subject": "a signpost pointing between phone screens, for Flutter declarative routing",
+      "accent": "#38bdf8"
+    },
+    "flutter-setup-localization": {
+      "subject": "a speech bubble with a globe on a phone screen, for Flutter localization",
+      "accent": "#38bdf8"
+    },
+    "flutter-use-http-package": {
+      "subject": "a phone sending a wave to a cloud, for HTTP requests in Flutter",
+      "accent": "#38bdf8"
+    },
+    "fuzzing": {
+      "subject": "a die throwing sparks at a shield, for fuzz testing",
+      "accent": "#60a5fa"
+    },
+    "golang-benchmark": {
+      "subject": "a stopwatch with a speed bar chart, for Go benchmarks",
+      "accent": "#22d3ee"
+    },
+    "golang-code-style": {
+      "subject": "a paintbrush tidying aligned lines of code, for Go code style",
+      "accent": "#22d3ee"
+    },
+    "golang-concurrency": {
+      "subject": "three parallel lanes joined by a channel pipe, for Go goroutines and channels",
+      "accent": "#22d3ee"
+    },
+    "golang-context": {
+      "subject": "a ticket stub with a timer and a stop symbol, for Go context cancellation",
+      "accent": "#22d3ee"
+    },
+    "golang-dependency-management": {
+      "subject": "a module box with linked smaller boxes, for Go modules and dependencies",
+      "accent": "#22d3ee"
+    },
+    "golang-error-handling": {
+      "subject": "a shield with an exclamation mark and a return arrow, for Go error handling",
+      "accent": "#22d3ee"
+    },
+    "golang-lint": {
+      "subject": "a lint roller cleaning code lines, for Go linting",
+      "accent": "#22d3ee"
+    },
+    "golang-modernize": {
+      "subject": "an old code block turning into a sleek new one with sparkles, for modernizing Go code",
+      "accent": "#22d3ee"
+    },
+    "golang-naming": {
+      "subject": "a name tag on a code block, for Go naming conventions",
+      "accent": "#22d3ee"
+    },
+    "golang-performance": {
+      "subject": "a gauge needle in the fast zone, for Go performance tuning",
+      "accent": "#22d3ee"
+    },
+    "golang-project-layout": {
+      "subject": "a folder tree with neat branches, for Go project layout",
+      "accent": "#22d3ee"
+    },
+    "golang-safety": {
+      "subject": "a hard hat over a code block, for safe Go code",
+      "accent": "#22d3ee"
+    },
+    "golang-security": {
+      "subject": "a padlock over a code block, for Go security",
+      "accent": "#22d3ee"
+    },
+    "golang-testing": {
+      "subject": "a test tube with a check mark, for Go testing",
+      "accent": "#22d3ee"
+    },
+    "java-architect": {
+      "subject": "a coffee cup on a blueprint with columns, for Java architecture",
+      "accent": "#fb923c"
+    },
+    "javascript-testing-patterns": {
+      "subject": "curly braces around a check mark flask, for JavaScript testing",
+      "accent": "#60a5fa"
+    },
+    "kotlin-specialist": {
+      "subject": "a faceted gem split by a diagonal stripe with a star, for expert Kotlin",
+      "accent": "#a78bfa"
+    },
+    "laravel-specialist": {
+      "subject": "stacked cubes forming a gate, for Laravel development",
+      "accent": "#818cf8"
+    },
+    "memory-safe-c-cpp": {
+      "subject": "a memory chip inside a shield, for memory-safe C and C++",
+      "accent": "#60a5fa"
+    },
+    "modern-c-cpp-standards": {
+      "subject": "a stack of numbered rulebook tabs with braces, for modern C and C++ standards",
+      "accent": "#60a5fa"
+    },
+    "modern-javascript-patterns": {
+      "subject": "curly braces with a spark and an arrow function, for modern JavaScript patterns",
+      "accent": "#60a5fa"
+    },
+    "nodejs-backend-patterns": {
+      "subject": "a hexagon server node with connections, for Node.js backends",
+      "accent": "#60a5fa"
+    },
+    "oban": {
+      "subject": "a queue of cards moving on a conveyor with a clock, for Oban background jobs in Elixir",
+      "accent": "#c084fc"
+    },
+    "otp": {
+      "subject": "a supervision tree of circles with a shield at the root, for OTP in Elixir",
+      "accent": "#c084fc"
+    },
+    "phoenix": {
+      "subject": "a rising bird made of flames, for the Phoenix web framework",
+      "accent": "#c084fc"
+    },
+    "php-pro": {
+      "subject": "an elephant head inside a rounded badge, for expert PHP",
+      "accent": "#818cf8"
+    },
+    "postgres-pro": {
+      "subject": "a database cylinder with an elephant-ear curve and a star, for expert PostgreSQL",
+      "accent": "#22d3ee"
+    },
+    "postgresql-table-design": {
+      "subject": "a table grid with a key icon and a database cylinder, for PostgreSQL table design",
+      "accent": "#22d3ee"
+    },
+    "python-anti-patterns": {
+      "subject": "a snake beside a crossed-out code block, for Python anti-patterns",
+      "accent": "#fbbf24"
+    },
+    "python-code-style": {
+      "subject": "a snake shaped like a neat aligned paragraph, for Python code style",
+      "accent": "#fbbf24"
+    },
+    "python-design-patterns": {
+      "subject": "a snake around interlocking geometric shapes, for Python design patterns",
+      "accent": "#fbbf24"
+    },
+    "python-error-handling": {
+      "subject": "a snake guarding a shield with an exclamation mark, for Python error handling",
+      "accent": "#fbbf24"
+    },
+    "python-packaging": {
+      "subject": "a snake on top of a package box, for Python packaging",
+      "accent": "#fbbf24"
+    },
+    "python-performance-optimization": {
+      "subject": "a snake with a speed gauge, for Python performance",
+      "accent": "#fbbf24"
+    },
+    "python-project-structure": {
+      "subject": "a folder tree with a snake curling around it, for Python project structure",
+      "accent": "#fbbf24"
+    },
+    "python-testing-patterns": {
+      "subject": "a snake around a test tube with a check mark, for Python testing",
+      "accent": "#fbbf24"
+    },
+    "python-type-safety": {
+      "subject": "a snake inside a labeled type tag, for Python type hints",
+      "accent": "#fbbf24"
+    },
+    "r-cli": {
+      "subject": "a terminal window with a prompt and a small hexagon, for the R cli package",
+      "accent": "#60a5fa"
+    },
+    "r-cran-extrachecks": {
+      "subject": "a package box with a clipboard of checks, for CRAN submission checks",
+      "accent": "#60a5fa"
+    },
+    "r-lifecycle": {
+      "subject": "a circular lifecycle arrow around a sprouting seedling, for R function lifecycle",
+      "accent": "#60a5fa"
+    },
+    "r-package-development": {
+      "subject": "a package box with a hexagon sticker, for R package development",
+      "accent": "#60a5fa"
+    },
+    "r-testthat": {
+      "subject": "a hexagon sticker with a check mark test tube, for testthat in R",
+      "accent": "#60a5fa"
+    },
+    "r-tidyverse-style": {
+      "subject": "a broom sweeping neatly aligned lines beside a hexagon, for tidyverse code style",
+      "accent": "#60a5fa"
+    },
+    "rails-expert": {
+      "subject": "two parallel rails curving into a gem, for expert Ruby on Rails",
+      "accent": "#f43f5e"
+    },
+    "rust-async-patterns": {
+      "subject": "a gear with circular arrows around it, for async Rust",
+      "accent": "#fb923c"
+    },
+    "rust-engineer": {
+      "subject": "a crab-claw shape gripping a gear, for expert Rust engineering",
+      "accent": "#fb923c"
+    },
+    "rust-ffi": {
+      "subject": "a gear connected to a chip by a bridge, for Rust FFI",
+      "accent": "#fb923c"
+    },
+    "rust-unsafe": {
+      "subject": "a gear with a warning triangle, for unsafe Rust",
+      "accent": "#fb923c"
+    },
+    "sanitizers": {
+      "subject": "a spray bottle over a memory chip, for C and C++ sanitizers",
+      "accent": "#60a5fa"
+    },
+    "shader-programming": {
+      "subject": "a triangle mesh with a light gradient, for shader programming",
+      "accent": "#34d399"
+    },
+    "solidity-auditor": {
+      "subject": "a magnifying glass over a diamond-shaped contract, for auditing smart contracts",
+      "accent": "#a78bfa"
+    },
+    "spring-boot-engineer": {
+      "subject": "a leaf on a rocket, for Spring Boot",
+      "accent": "#fb923c"
+    },
+    "sql-optimization-patterns": {
+      "subject": "a database cylinder with a lightning bolt, for SQL query optimization",
+      "accent": "#22d3ee"
+    },
+    "sql-pro": {
+      "subject": "a database cylinder with a star badge, for expert SQL",
+      "accent": "#22d3ee"
+    },
+    "static-analysis": {
+      "subject": "a magnifying glass over a flow graph, for static analysis",
+      "accent": "#60a5fa"
+    },
+    "swift-expert": {
+      "subject": "a stylised swift bird in flight on a badge, for expert Swift",
+      "accent": "#fb923c"
+    },
+    "swiftui-expert-skill": {
+      "subject": "a phone screen with stacked view blocks and a swift bird, for SwiftUI",
+      "accent": "#fb923c"
+    },
+    "swiftui-pro": {
+      "subject": "layered UI cards with a star and a bird wing, for professional SwiftUI",
+      "accent": "#fb923c"
+    },
+    "typescript-advanced-types": {
+      "subject": "a type tag split into nested angle brackets, for advanced TypeScript types",
+      "accent": "#60a5fa"
+    },
+    "typescript-pro": {
+      "subject": "a square badge with a bold check mark and angle brackets, for expert TypeScript",
+      "accent": "#60a5fa"
+    },
+    "uv-package-manager": {
+      "subject": "a lightning bolt over a package box, for the uv Python package manager",
+      "accent": "#fbbf24"
+    },
+    "web3-testing": {
+      "subject": "a chain of blocks with a check mark test tube, for testing smart contracts",
+      "accent": "#a78bfa"
+    },
+    "zig-cinterop": {
+      "subject": "a lightning bolt bridging to a C-shaped plug, for Zig and C interop",
+      "accent": "#fbbf24"
+    },
+    "zig-compiler": {
+      "subject": "a lightning bolt passing through a gear into a chip, for the Zig compiler",
+      "accent": "#fbbf24"
+    },
+    "zig-comptime": {
+      "subject": "a lightning bolt over an hourglass, for Zig compile-time code",
+      "accent": "#fbbf24"
+    },
+    "zig-cross": {
+      "subject": "a lightning bolt with arrows to three chips, for Zig cross-compilation",
+      "accent": "#fbbf24"
+    },
+    "zig-debugging": {
+      "subject": "a lightning bolt with a bug under a magnifier, for debugging Zig",
+      "accent": "#fbbf24"
     }
   }
 }
