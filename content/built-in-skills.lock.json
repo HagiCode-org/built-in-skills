@@ -896,14 +896,14 @@
     },
     {
       "slug": "impeccable",
-      "version": "4.13.16",
+      "version": "4.13.20",
       "source": {
         "type": "github",
         "repository": "pbakaus/impeccable",
-        "ref": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "ref": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7",
         "path": ".agents/skills/impeccable"
       },
-      "contentHash": "sha256:3daf4ed6ecd2c87b00a3e46cf0a366aaa8d25af5b4299fcf49bb3580c5b31e99"
+      "contentHash": "sha256:2cd50f10ac8e9b5e942b4e97f91a326eb744267c97544cc6e47e1cf650c53ec1"
     },
     {
       "slug": "instruction-surface-security",
