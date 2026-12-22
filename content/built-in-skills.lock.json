@@ -876,14 +876,14 @@
     },
     {
       "slug": "hyperframes-registry",
-      "version": "fe27149",
+      "version": "78f4432",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
         "path": "skills/hyperframes-registry"
       },
-      "contentHash": "sha256:486208f5ed878cbad36a8e925a28ceaf55deb1bb858559b97e952a354fe58b2a"
+      "contentHash": "sha256:351b70c924a1b785ce47fdf687ca56700deaddc4296de80d03e4bfd6b22a3375"
     },
     {
       "slug": "i18n-review",
