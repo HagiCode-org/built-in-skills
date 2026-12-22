@@ -1227,14 +1227,14 @@
     },
     {
       "slug": "nuget-trusted-publishing",
-      "version": "bac6636",
+      "version": "33c0c74",
       "source": {
         "type": "github",
         "repository": "dotnet/skills",
-        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "ref": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
         "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing"
       },
-      "contentHash": "sha256:3120ba461e436082399e7464e55f642bed9868412c192e1b789f543224449c17"
+      "contentHash": "sha256:b3497696105b2e2e09cafdc1e536cb36a60421cccb35c6da1d5148681ae75ece"
     },
     {
       "slug": "observability-and-instrumentation",
