@@ -1,10 +1,13 @@
 ---
 name: humanizer
 description: |
-  Rewrite AI-sounding text so it reads like the writer without changing what it says.
-  Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line
-  closers, staged openers, forced triads, dashes everywhere, inflated claims, sales
-  language, stock AI words, bold labels, or filler.
+  Rewrite AI-sounding English or Chinese text so it reads like the writer without
+  changing what it says. Required for every Chinese text you write, polish, rewrite,
+  translate or make more natural (润色, 改写, 改得自然, 去AI味), even when the user does
+  not mention AI tone: it bundles the mandatory Chinese AI-tone scanner. Also use when
+  editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers,
+  staged openers, forced triads, dashes everywhere, inflated claims, sales language,
+  stock AI words, bold labels, or filler.
 license: MIT
 metadata:
   version: "5.0.2"
@@ -13,6 +16,10 @@ metadata:
 # Humanizer
 
 Rewrite English prose so it sounds like the person who wrote it without changing what they mean. Judge each edit by what it does for the reader. Don't aim for a target word count unless the user or format sets a length limit.
+
+## Chinese text
+
+The patterns below are for English. For Chinese, removing AI tone is a standing requirement: every Chinese text you write or edit for the user (an article, a doc, copy, a post, a polish or a translation) gets the pass in [references/ai-tone.md](references/ai-tone.md) before you hand it over, whether or not the user asks. In short: copy the original to a temporary file before editing (`orig=$(mktemp) && cp draft.md "$orig"`), scan with `python3 scripts/ai_tone_scan.py <file>` (or `-` for standard input), fix the hits that should change without waiting, keep every fact (when a 不是A而是B frame denies a real claim A, keep A as its own plain clause instead of deleting it), rescan with `--check --against "$orig"`, which also fails when such a claim was dropped, then deliver the text with the counts before and after. When the `chinese-writing-style` skill is loaded, use it for punctuation, spacing and register as well; it carries the same pass.
 
 ## Start with the reader
 

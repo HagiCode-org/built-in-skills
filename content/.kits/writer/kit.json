@@ -25,7 +25,17 @@
       "sound more natural",
       "rewrite this",
       "去ai味",
-      "写一篇文章"
+      "写一篇文章",
+      "ai味",
+      "ai 味",
+      "ai腔",
+      "像ai写的",
+      "人味",
+      "改得自然",
+      "自然一些",
+      "更自然",
+      "像人写",
+      "说人话"
     ],
     "minHits": 2
   },
@@ -35,5 +45,6 @@
     "copy-editing",
     "internal-comms",
     "chinese-writing-style"
-  ]
+  ],
+  "directive": "<chinese_ai_tone>\nRemoving AI tone from Chinese text is a standing requirement of the user. Every Chinese text you write or edit in this session (an article, a doc, copy, a post, a polish or a translation, including text written with another writing skill) gets the AI-tone pass before you hand it over, even when the request does not mention it.\nFollow the built-in `chinese-writing-style` skill (`hagi:chinese-writing-style`), section \"Removing AI tone\": copy the original to a temporary file before editing, scan with its `scripts/ai_tone_scan.py`, fix the hits without waiting, keep every fact, rescan with `--check --against <original>`, and report the counts before and after. The built-in `humanizer` skill carries the same pass for Chinese text.\nIf neither skill is available, still remove contrast frames (不是A而是B), announcing colons (一句话总结：), throat-clearing openers (说白了) and topic shells (对于……而言) by hand, keep every fact, and say that the scanner was not run.\n</chinese_ai_tone>"
 }

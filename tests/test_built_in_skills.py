@@ -1194,5 +1194,44 @@ class RealContentTests(unittest.TestCase):
             self.assertIn("programming-language", data.get("tags", []), f"{kit_id} should carry programming-language tag")
 
 
+class ChineseAiToneTests(unittest.TestCase):
+    """The Chinese AI-tone pass ships in chinese-writing-style and, as a copy, in the core humanizer skill."""
+
+    SHARED = ("references/ai-tone.md", "scripts/ai_tone_scan.py")
+
+    def test_humanizer_copies_match_chinese_writing_style(self) -> None:
+        for name in self.SHARED:
+            source = (REPO / "content" / "chinese-writing-style" / name).read_bytes()
+            self.assertEqual(source, (REPO / "content" / "humanizer" / name).read_bytes(), f"content/humanizer/{name} differs")
+            self.assertEqual(source, (REPO / "patches" / "humanizer" / "files" / name).read_bytes(), f"patches/humanizer/files/{name} differs")
+
+    def run_scan(self, text: str, *args: str) -> subprocess.CompletedProcess:
+        script = REPO / "content" / "chinese-writing-style" / "scripts" / "ai_tone_scan.py"
+        return subprocess.run([sys.executable, "-I", str(script), "-", *args], input=text, capture_output=True, text=True, timeout=60)
+
+    def test_check_fails_on_a_level_hits_and_reads_stdin(self) -> None:
+        result = self.run_scan("真正的壁垒不是模型能力，而是工作流的设计。一句话总结：先把流程理顺。\n", "--check")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("standard input", result.stdout)
+
+    def test_check_passes_on_plain_text(self) -> None:
+        result = self.run_scan("真正的壁垒是工作流设计，模型能力算不上壁垒。先把流程理顺。\n", "--check", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)["han_chars"], 26)
+
+    def test_against_flags_a_dropped_denied_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            original = Path(tmp) / "original.md"
+            original.write_text("真正的壁垒不是模型能力，而是工作流的设计。这不是简单的功能叠加，而是范式转变。\n", encoding="utf-8")
+            dropped = self.run_scan("真正的壁垒是工作流的设计。这是范式转变，不是几项功能的简单叠加。\n", "--check", "--json", "--against", str(original))
+            self.assertEqual(dropped.returncode, 1, dropped.stdout + dropped.stderr)
+            against = json.loads(dropped.stdout)["against"]
+            self.assertEqual(against["checked"], 2)
+            self.assertEqual([m["claim"] for m in against["missing"]], ["模型能力"])
+            kept = self.run_scan("真正的壁垒是工作流的设计，模型能力算不上壁垒。这是范式转变，功能的简单叠加说不清它。\n", "--check", "--against", str(original))
+            self.assertEqual(kept.returncode, 0, kept.stdout + kept.stderr)
+            self.assertIn("0 missing", kept.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

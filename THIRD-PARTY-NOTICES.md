@@ -47,7 +47,7 @@ Apache License 2.0. `content/impeccable/LICENSE` is the full text. `content/impe
 
 ## humanizer
 
-MIT. `content/humanizer/LICENSE` is the upstream license file, which names the copyright holder. The folder holds only `SKILL.md` and `LICENSE`; the rest of the upstream repository (`README.md`, `CHANGELOG.md`, `AGENTS.md`, package and plugin manifests, `agents/`, `assets/`, `scripts/`, `skills/`, `tests/` and the CI files) is left out. `SKILL.md` is byte-for-byte as upstream.
+MIT. `content/humanizer/LICENSE` is the upstream license file, which names the copyright holder. From upstream the folder keeps only `SKILL.md` and `LICENSE`; the rest of the upstream repository (`README.md`, `CHANGELOG.md`, `AGENTS.md`, package and plugin manifests, `agents/`, `assets/`, `scripts/`, `skills/`, `tests/` and the CI files) is left out. `SKILL.md` carries a HagiCode edit (two description lines and a "Chinese text" section), and `references/ai-tone.md` and `scripts/ai_tone_scan.py` are HagiCode files copied from `chinese-writing-style` (see below); the edits are recorded in `patches/humanizer/`.
 
 ## ponytail
 
@@ -80,6 +80,10 @@ Upstream declares MIT in the `license` field of `SKILL.md` (every folder except 
 The rows above for `obra/superpowers`, `coreyhaines31/marketingskills`, `anthropics/skills`, `jame581/GodotPrompter`, `vercel-labs/agent-browser`, `gamedev-skills/awesome-gamedev-agent-skills`, `josiahsiegel/claude-plugin-marketplace`, `Misaka-Mikoto-Tech/agent-skills` and `dotnet/skills` were added with the catalog in `KITS.md`. Each skill folder holds the upstream license file byte for byte (and the upstream `NOTICE` where there is one). Only skills whose source had a real license file were copied; the rest are listed in `KITS.md` as not included.
 
 The other new skill folders in `content/` (everything without a row above) are original HagiCode work under the repository license (MIT), with `source.type` `local` in the lock file. `powershell-safe-invocation` keeps the MIT license of `Misaka-Mikoto-Tech/agent-skills`. `hagi18n` and `doc-translation` come from HagiCode's own repositories and have no separate license file.
+
+## chinese-writing-style: research credit
+
+`chinese-writing-style` is original HagiCode work (MIT). Its AI-tone section (`references/ai-tone.md`, `scripts/ai_tone_scan.py`, added 2026-12-22) uses the published findings of `larashero3-dotcom/lieflat-less-ai-tone` by shiujan (`RESEARCH.md`): which sentence patterns to check, which popular markers the study rejected, and its reference densities. The same two files are also shipped, unchanged, inside `humanizer` (a HagiCode addition, MIT, not part of the upstream `blader/humanizer`). No code or text was copied from `lieflat-less-ai-tone`. The current release of that project is CC BY-NC 4.0 (its initial commit `29dcd46ab0` was MIT), and its sibling projects (`lieflat-charts`, `writing-dna-skill`, `lieflat-gongwen` and others) are PolyForm Noncommercial; none of them is shipped here.
 
 ## MIT permission text
 
