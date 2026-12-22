@@ -1,44 +1,112 @@
 ---
 name: solidity-security
-description: >
-  Audit and harden Solidity smart contracts: reentrancy protection, access control, integer precision/rounding, ERC-20 return value quirks, and upgradeable proxy storage layout. Use when reviewing or securing smart contracts.
+description: Master smart contract security best practices to prevent common vulnerabilities and implement secure Solidity patterns. Use when writing smart contracts, auditing existing contracts, or implementing security measures for blockchain applications.
 ---
 
-# Solidity security
+# Solidity Security
 
-## Purpose
+Master smart contract security best practices, vulnerability prevention, and secure Solidity development patterns.
 
-Prevent common EVM vulnerabilities before deployment through strict invariants and defense-in-depth.
+## When to Use This Skill
 
-## When to use
+- Writing secure smart contracts
+- Auditing existing contracts for vulnerabilities
+- Implementing secure DeFi protocols
+- Preventing reentrancy, overflow, and access control issues
+- Optimizing gas usage while maintaining security
+- Preparing contracts for professional audits
+- Understanding common attack vectors
 
-- Auditing smart contracts, DeFi math, token integrations, or proxy upgrades.
+## Detailed patterns and worked examples
 
-## Core principles
+Detailed pattern documentation lives in `references/details.md`. Read that file when the navigation tier above is insufficient.
 
-1. **Guard against reentrancy** with CEI plus `ReentrancyGuard` on state-critical external calls.
-2. **Use `SafeERC20`** (`safeTransfer`, `safeTransferFrom`) for arbitrary ERC-20 tokens (some do not return `bool`).
-3. **Multiply before dividing** to avoid truncation loss, and round against the user/in favor of the protocol.
-4. **Protect proxy `initialize()`** with `initializer` and `_disableInitializers()` in the implementation constructor.
+## Testing for Security
 
-## Workflow
+```javascript
+// Hardhat test example
+const { expect } = require("chai");
+const { ethers } = require("hardhat");
 
-1. Map every external call, delegatecall, and privileged role.
-2. Run static analysis (`slither`) and invariant/fuzz tests.
+describe("Security Tests", function () {
+  it("Should prevent reentrancy attack", async function () {
+    const [attacker] = await ethers.getSigners();
 
-## Snippets
+    const VictimBank = await ethers.getContractFactory("SecureBank");
+    const bank = await VictimBank.deploy();
 
-```solidity
-// Always multiply before dividing to preserve precision
-uint256 fee = (amount * feeBps) / 10_000;
+    const Attacker = await ethers.getContractFactory("ReentrancyAttacker");
+    const attackerContract = await Attacker.deploy(bank.address);
+
+    // Deposit funds
+    await bank.deposit({ value: ethers.utils.parseEther("10") });
+
+    // Attempt reentrancy attack
+    await expect(
+      attackerContract.attack({ value: ethers.utils.parseEther("1") }),
+    ).to.be.revertedWith("ReentrancyGuard: reentrant call");
+  });
+
+  it("Should prevent integer overflow", async function () {
+    const Token = await ethers.getContractFactory("SecureToken");
+    const token = await Token.deploy();
+
+    // Attempt overflow
+    await expect(token.transfer(attacker.address, ethers.constants.MaxUint256))
+      .to.be.reverted;
+  });
+
+  it("Should enforce access control", async function () {
+    const [owner, attacker] = await ethers.getSigners();
+
+    const Contract = await ethers.getContractFactory("SecureContract");
+    const contract = await Contract.deploy();
+
+    // Attempt unauthorized withdrawal
+    await expect(contract.connect(attacker).withdraw(100)).to.be.revertedWith(
+      "Ownable: caller is not the owner",
+    );
+  });
+});
 ```
 
-## Checklist
+## Audit Preparation
 
-- [ ] Every privileged function has explicit access control (`onlyOwner` / `AccessControl`).
-- [ ] No uninitialized implementation contracts.
-- [ ] No spot-price AMM reserves used as manipulation-prone oracles.
+```solidity
+contract WellDocumentedContract {
+    /**
+     * @title Well Documented Contract
+     * @dev Example of proper documentation for audits
+     * @notice This contract handles user deposits and withdrawals
+     */
 
-## Common pitfalls
+    /// @notice Mapping of user balances
+    mapping(address => uint256) public balances;
 
-- **Storage slot collisions** when reordering fields in upgradeable contracts.
+    /**
+     * @dev Deposits ETH into the contract
+     * @notice Anyone can deposit funds
+     */
+    function deposit() public payable {
+        require(msg.value > 0, "Must send ETH");
+        balances[msg.sender] += msg.value;
+    }
+
+    /**
+     * @dev Withdraws user's balance
+     * @notice Follows CEI pattern to prevent reentrancy
+     * @param amount Amount to withdraw in wei
+     */
+    function withdraw(uint256 amount) public {
+        // CHECKS
+        require(amount <= balances[msg.sender], "Insufficient balance");
+
+        // EFFECTS
+        balances[msg.sender] -= amount;
+
+        // INTERACTIONS
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
+    }
+}
+```
