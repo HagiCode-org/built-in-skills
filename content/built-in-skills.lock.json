@@ -399,14 +399,14 @@
     },
     {
       "slug": "deprecation-and-migration",
-      "version": "57d90c8",
+      "version": "6d9652e",
       "source": {
         "type": "github",
         "repository": "addyosmani/agent-skills",
-        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
         "path": "skills/deprecation-and-migration"
       },
-      "contentHash": "sha256:476ce791a60e8026255c630912b8ee51853bd1529b8cf1a4400f6d00d7491ac2"
+      "contentHash": "sha256:2eff19ece04ceaf34e3ed34930b185869a58f9a98e5b3e7a183043cff92e06be"
     },
     {
       "slug": "design-md-authoring",
