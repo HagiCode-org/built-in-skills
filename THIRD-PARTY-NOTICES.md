@@ -35,6 +35,9 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 | `tool-design`, `evaluation`, `multi-agent-patterns`, `harness-engineering`, `instruction-surface-security` | `muratcankoylan/Agent-Skills-for-Context-Engineering`, paths `skills/<slug>` | MIT | Copyright (c) 2025 Context Engineering Agent Skills Contributors | `LICENSE` in each folder |
 | `api-and-interface-design`, `performance-optimization`, `observability-and-instrumentation`, `deprecation-and-migration` | `addyosmani/agent-skills`, paths `skills/<slug>` | MIT | Copyright (c) 2025 Addy Osmani | `LICENSE` in each folder |
 | `architecture-patterns` | `wshobson/agents`, path `plugins/backend-development/skills/architecture-patterns` | MIT | Copyright (c) 2024 Seth Hobson | `LICENSE` |
+| `vue-best-practices`, `vue-debug-guides`, `vue-testing-best-practices` | `vuejs-ai/skills`, paths `skills/<slug>` | MIT | Copyright (c) 2025 hyf0, SerKo | `LICENSE` in each folder |
+| `react-native-best-practices`, `upgrading-react-native` | `callstackincubator/agent-skills`, paths `skills/<slug>` | MIT | Copyright (c) 2026 Callstack Incubator | `LICENSE` in each folder |
+| `terraform-skill` | `antonbabenko/terraform-skill`, path `skills/terraform-skill` | Apache-2.0 | Copyright 2026 Anton Babenko | `LICENSE` |
 
 The license files in the table are the upstream files at the revision recorded in the lock file, copied unchanged. They were added to the skill folders by HagiCode and are not part of the upstream folders; the lock hash covers them.
 

@@ -16,7 +16,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | Kit id | Skills |
 | --- | --- |
 | `designer` | `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise`, `epic-infographics` |
-| `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own) |
+| `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own), `vue-best-practices`, `vue-debug-guides`, `vue-testing-best-practices` (upstream `vuejs-ai/skills`) |
 | `hagicode-extend` | `repo-workflow` (own) |
 | `writer` | `humanizer`, `copywriting`, `copy-editing` (upstream `marketingskills`), `internal-comms` (upstream `anthropics/skills`), `chinese-writing-style` (own) |
 | `localization` | `doc-translation`, `hagi18n` (own, from HagiCode repositories), `i18n-review`, `terminology-glossary` (own) |
@@ -27,7 +27,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `spreadsheet` | `xlsx`, `csv-data-cleaning`, `data-analysis-pandas`, `charts-dataviz`, `formula-recipes` (own) |
 | `presentation` | `pptx`, `slide-storytelling` (own), `theme-factory`, `epic-infographics`, `visualise` |
 | `design-languages` | `design-md-authoring`, `material-design`, `apple-hig`, `fluent-design` (own), `brand-guidelines` (upstream `anthropics/skills`), `impeccable` |
-| `mobile` | `vercel-react-native-skills`, `expo-workflow`, `mobile-ux-review` (own), `design-mobile-apps` (upstream `designed-by-ai/skills`) |
+| `mobile` | `vercel-react-native-skills`, `expo-workflow`, `mobile-ux-review` (own), `design-mobile-apps` (upstream `designed-by-ai/skills`), `react-native-best-practices`, `upgrading-react-native` (upstream `callstackincubator/agent-skills`) |
 | `video-motion` | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling` (upstream `heygen-com/hyperframes`) |
 | `game-design` | `game-design-document`, `gameplay-loops-and-balance`, `level-and-progression-design`, `game-ui-ux`, `playtest-feedback` (own) |
 | `dotnet` | `dotnet-idioms`, `aspnet-core`, `ef-core`, `orleans`, `dotnet-async-concurrency`, `dotnet-testing`, `nuget-publish` (own), `dotnet-webapi`, `optimizing-ef-core-queries` (upstream `dotnet/skills`) |
@@ -55,7 +55,7 @@ Kit icons (`icon.avif`) are optional and drawn from `art/kit-icons.json`; the ru
 | `game-modding` | `mod-research-prior-art`, `harmony-patching`, `bepinex-plugin`, `unity-mod-runtime-rules`, `mod-packaging-and-release`, `steam-workshop-publish`, `mod-compat-and-dependencies`, `mod-debug-hooks` (own), `unity-modding` (upstream `josiahsiegel/claude-plugin-marketplace`) |
 | `testing-qa` | `webapp-testing`, `agent-browser` (upstream `vercel-labs/agent-browser`), `test-driven-development`, `e2e-playwright`, `test-strategy` (own) |
 | `automation` | `agent-browser`, `webapp-testing`, `e2e-playwright`, `shell-scripting`, `powershell-safe-invocation`, `github-actions` |
-| `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`) |
+| `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`), `terraform-skill` (upstream `antonbabenko/terraform-skill`, one local edit) |
 | `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own) |
 | `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own), `tool-design`, `evaluation`, `multi-agent-patterns`, `harness-engineering`, `instruction-surface-security` (upstream `muratcankoylan/Agent-Skills-for-Context-Engineering`) |
 | `backend-design` | `api-and-interface-design`, `performance-optimization`, `observability-and-instrumentation`, `deprecation-and-migration` (upstream `addyosmani/agent-skills`), `architecture-patterns` (upstream `wshobson/agents`) |
