@@ -14,7 +14,7 @@ content/                          publishable content only
   <slug>/...                      supporting files of that skill
   built-in-skills.lock.json       one lock entry per skill folder
   .kits/<kit-id>/kit.json         one folder per Skill Kit (see "Skill Kits")
-  .icons/<slug>.avif              optional skill picture (see "Skill icons")
+  .icons/<slug>.avif              skill picture, one per skill folder (see "Skill icons")
   .claude-plugin/plugin.json      Claude Code plugin manifest (bundle-level)
   .gitattributes                  "* -text", so bytes are hashed as stored
 patches/<slug>/                   local changes to upstream copies, outside content/
@@ -27,7 +27,7 @@ THIRD-PARTY-NOTICES.md            sources and licenses of copied skills
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: the 247 folders under `content/`, one per entry in `content/built-in-skills.lock.json` (`verify` checks that the two match). The kits and their members are listed in `KITS.md`.
+Current skills: the 319 folders under `content/`, one per entry in `content/built-in-skills.lock.json` (`verify` checks that the two match). The kits and their members are listed in `KITS.md`.
 
 ## Skill Kits
 
@@ -79,13 +79,13 @@ A kit may carry an icon so that it is easy to recognise in the client. The serve
 
 ### Skill icons
 
-Every built-in skill may carry a picture, so it is easy to recognise in the client's skill lists, previews and the Hero loadout. The server passes the file to the web client unchanged, so the client draws no picture of its own, and a skill without a picture shows the first letters of its name.
+Every built-in skill carries a picture, so it is easy to recognise in the client's skill lists, previews and the Hero loadout. The server passes the file to the web client unchanged, so the client draws no picture of its own, and if a picture cannot be used the client shows the first letters of the skill's name.
 
 - The picture is `content/.icons/<slug>.avif`, one file per skill, next to the skill folders. It lives **outside** the skill folder on purpose: the folder's content hash, the byte-for-byte upstream copies and the files an agent loads stay as they are, and adding or redrawing a picture never needs a lock update.
-- The file is a square 256x256 AVIF of at most 30 KiB, the same spec as a kit icon. `verify` reports `skill-icon-invalid` (not a file named `<slug>.avif`, not an AVIF, wrong size or too heavy) and `skill-icon-orphan` (the slug has no skill folder under `content/`). A skill with no picture is not a problem.
+- The file is a square 256x256 AVIF of at most 30 KiB, the same spec as a kit icon. `verify` reports `skill-icon-invalid` (not a file named `<slug>.avif`, not an AVIF, wrong size or too heavy) and `skill-icon-orphan` (the slug has no skill folder under `content/`). `verify` does not report a missing picture, but the test `test_every_real_skill_has_an_icon` in `tests/test_built_in_skills.py` fails when a skill folder has no picture, so every skill in this repository needs one.
 - `.icons/` is dot-prefixed, so it is never read as a skill and has no lock entry. The release build copies its files to `Resources/BuiltInSkills/.icons/`.
 - Pictures are drawn by the Codex CLI's built-in image tool. The shared style and one `subject` per skill are in `art/skill-icons.json`; the `accent` of a skill is the accent of the first kit that lists it in `art/kit-icons.json`, so a skill matches its kit, and a skill in no kit uses a neutral grey-blue. `art/` is not publishable and is never packaged. Render with the `monospec-repo-icons` skill's `render-icons.mjs --manifest art/skill-icons.json --out <dir>`, look at every result, then copy `<dir>/<slug>.avif` to `content/.icons/<slug>.avif`. Re-render with `--force` and `--only <slug>` for the picture that is wrong; a style change means re-rendering all of them.
-- To add a skill, add its `subject` and `accent` to `art/skill-icons.json` and render that one slug. A skill folder added without a picture still verifies.
+- To add a skill, add its `subject` and `accent` to `art/skill-icons.json`, render that one slug and copy the picture to `content/.icons/`. A skill folder added without a picture still passes `verify`, but the tests fail until the picture is there.
 
 Pictures for skills a user adds are not built in. A user skill shows an `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` (at most 128 KiB) that the user puts in the skill folder; the server reads it, nothing is packaged.
 
@@ -172,6 +172,10 @@ Some skills are copies of an upstream folder with the upstream authoring files l
 - `web-design-guidelines` (`vercel-labs/agent-skills`, MIT per the upstream `README.md`): byte-for-byte as upstream plus `LICENSE-NOTICE.md`. Its `SKILL.md` tells the agent to fetch the current guideline text from `vercel-labs/web-interface-guidelines` when it runs.
 - `react-native-best-practices` (`callstackincubator/agent-skills`, `skills/react-native-best-practices`, MIT): left out `agents/` (a Codex agent manifest), `POWER.md` (a Kiro power entry that repeats `SKILL.md`) and `references/images/` (12 documentation screenshots, 6.4 MB), by `patches/react-native-best-practices/exclude.txt`; the upstream repository `LICENSE` is added. Nine reference files still link the left-out screenshots; the text stands without them. No local edits.
 - `upgrading-react-native` (`callstackincubator/agent-skills`, `skills/upgrading-react-native`, MIT): left out `agents/`; the upstream repository `LICENSE` is added. No local edits. Its steps fetch template diffs from the network when it runs.
+- `powershell-safe-invocation` (`Misaka-Mikoto-Tech/agent-skills`, `skills/powershell-safe-invocation`, MIT): the upstream repository `LICENSE` is added. One local edit, kept in `patches/powershell-safe-invocation/local.patch`: the C# example in `reference.md` reads stdout and stderr concurrently (`ReadToEndAsync()`) instead of one after the other, so a full stderr buffer cannot block the child process. `update` replays it.
+- `swiftui-expert-skill` (`AvdLee/SwiftUI-Agent-Skill`, `skills/swiftui-expert-skill`, MIT): left out `agents/` (a Codex agent manifest) and `assets/` (three logo images, 420 KB; `SKILL.md` does not use them), by `patches/swiftui-expert-skill/exclude.txt`; the upstream repository `LICENSE` is added. No local edits.
+- `solidity-auditor` (`pashov/skills`, `solidity-auditor`, MIT): left out `README.md`; the upstream repository `LICENSE` is added. No local edits.
+- The other language skills taken from upstream on 2026-12-22 (listed in `KITS.md`, "Language skills: upstream first") are byte-for-byte as upstream plus the repository's root `LICENSE` (and `NOTICE` for `shader-programming`), kept in `patches/<slug>/files/`. No local edits.
 - `terraform-skill` (`antonbabenko/terraform-skill`, `skills/terraform-skill`, Apache-2.0): the upstream repository `LICENSE` is added. One local edit, kept in `patches/terraform-skill/local.patch`: in `references/security-compliance.md` the Linux Trivy install line that pipes a remote script into `sh` is replaced by a pointer to Trivy's installation page, so the skill never tells an agent to run a downloaded script. Reapply it when recopying from upstream (`update` replays it).
 
 ## The `hagi` skill
