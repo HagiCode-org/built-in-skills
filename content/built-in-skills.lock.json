@@ -865,14 +865,14 @@
     },
     {
       "slug": "hyperframes-cli",
-      "version": "fe27149",
+      "version": "78f4432",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
         "path": "skills/hyperframes-cli"
       },
-      "contentHash": "sha256:5d5b9bc89458133ca594000aac4a26ec6594406e39430ce4f69b844379548169"
+      "contentHash": "sha256:2cc495dd0e2f0417a5e533f83533e71e7600bd8b8f95a6c01c11f1c6d06de003"
     },
     {
       "slug": "hyperframes-registry",
