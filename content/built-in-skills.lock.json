@@ -274,14 +274,14 @@
     },
     {
       "slug": "csharp-scripts",
-      "version": "bac6636",
+      "version": "33c0c74",
       "source": {
         "type": "github",
         "repository": "dotnet/skills",
-        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "ref": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
         "path": "plugins/dotnet-advanced/skills/csharp-scripts"
       },
-      "contentHash": "sha256:1facb1a28b3eab282f83fc659c8bb52bffd1bd5073b9e295b95cc7bfac8732d8"
+      "contentHash": "sha256:b88f2f7bee1ad8633673d5254146e87a99aca84b231d11d3dce72b49990d3805"
     },
     {
       "slug": "csharp-signals",
