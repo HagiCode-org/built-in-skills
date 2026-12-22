@@ -1,0 +1,27 @@
+diff --git a/reference.md b/reference.md
+index b2a56d2..23a1ab2 100644
+--- a/reference.md
++++ b/reference.md
+@@ -437,16 +437,19 @@ foreach ($arg in $argList) {
+ }
+ 
+ $process = [System.Diagnostics.Process]::Start($psi)
+-$stdout = $process.StandardOutput.ReadToEnd()
+-$stderr = $process.StandardError.ReadToEnd()
++$stdoutTask = $process.StandardOutput.ReadToEndAsync()
++$stderrTask = $process.StandardError.ReadToEndAsync()
+ $process.WaitForExit()
++$stdout = $stdoutTask.GetAwaiter().GetResult()
++$stderr = $stderrTask.GetAwaiter().GetResult()
+ 
+ if ($process.ExitCode -ne 0) {
+     throw "Command failed with exit code $($process.ExitCode): $stderr"
+ }
+ ```
+ 
+-Do not pipe binary output through text cmdlets.
++Read both redirected streams concurrently so a full buffer cannot block the
++child process. Do not pipe binary output through text cmdlets.
+ 
+ ## 10. cmd.exe And Batch Files
+ 
