@@ -1249,14 +1249,14 @@
     },
     {
       "slug": "optimizing-ef-core-queries",
-      "version": "bac6636",
+      "version": "33c0c74",
       "source": {
         "type": "github",
         "repository": "dotnet/skills",
-        "ref": "bac663610e88e2dfa560f0b050d5c20f510cc9d9",
+        "ref": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
         "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries"
       },
-      "contentHash": "sha256:f28ad2bbe53ee27ff6843b60f531a82c3668a7632fc639d1452be2fd0e2b28e7"
+      "contentHash": "sha256:199f4c9acfcd3bcb486693271965fff55c71fe19b294a2a614e54537fcc54498"
     },
     {
       "slug": "orleans",
