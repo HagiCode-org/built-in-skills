@@ -1967,14 +1967,14 @@
     },
     {
       "slug": "style-sampling",
-      "version": "fe27149",
+      "version": "78f4432",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
         "path": "skills/style-sampling"
       },
-      "contentHash": "sha256:7f77e7d97540042044f4847ee68ea9ed45688430cdf92701e0f9e6cc21fe4d4e"
+      "contentHash": "sha256:94b9c50cb9c2d0f2f8439ce7da5f9cd042b943cce0d1c5cd9bba21628561cb6d"
     },
     {
       "slug": "summarize-report",
