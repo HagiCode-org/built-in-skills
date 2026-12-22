@@ -1857,14 +1857,14 @@
     },
     {
       "slug": "slideshow",
-      "version": "fe27149",
+      "version": "78f4432",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "fe27149ae213a13cb1bea36cc3d3da0fe1c29072",
+        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
         "path": "skills/slideshow"
       },
-      "contentHash": "sha256:5e452b727e40b74af45ca38b0c1ec88a655fa97fffaa1ea5a94b10474606896f"
+      "contentHash": "sha256:92eabda3d43613508afddad0a4104d01d88bedcd79f13b3083ab23f4301f1af1"
     },
     {
       "slug": "solidity-gas-optimization",
