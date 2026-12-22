@@ -438,6 +438,10 @@
       "subject": "a snake-like curve with a test tube and a check mark, for Python testing",
       "accent": "#fbbf24"
     },
+    "react-native-best-practices": {
+      "subject": "a phone outline with a speedometer needle, for React Native performance",
+      "accent": "#f472b6"
+    },
     "release-notes": {
       "subject": "a scroll with a version tag and a bullet list, for release notes",
       "accent": "#a78bfa"
@@ -534,6 +538,10 @@
       "subject": "an open dictionary book with a bookmark ribbon and two entries, for term glossaries",
       "accent": "#34d399"
     },
+    "terraform-skill": {
+      "subject": "three stacked hexagonal blocks joined by short lines with a small shield, for Terraform infrastructure as code",
+      "accent": "#fb923c"
+    },
     "test-driven-development": {
       "subject": "a red to green cycle of two arrows around a test tube, for test-driven development",
       "accent": "#a78bfa"
@@ -594,6 +602,10 @@
       "subject": "a cube with a window of buttons and a layout grid, for Unity interfaces",
       "accent": "#a78bfa"
     },
+    "upgrading-react-native": {
+      "subject": "a phone outline with an upward arrow over a version tag, for upgrading React Native",
+      "accent": "#f472b6"
+    },
     "user-stories": {
       "subject": "a sticky note card with a person figure and a check mark, for user stories",
       "accent": "#a78bfa"
@@ -625,6 +637,18 @@
     "vitest-testing": {
       "subject": "a lightning bolt with a test tube and a check mark, for Vitest tests",
       "accent": "#60a5fa"
+    },
+    "vue-best-practices": {
+      "subject": "a V-shaped chevron with a check mark, for Vue best practices",
+      "accent": "#22d3ee"
+    },
+    "vue-debug-guides": {
+      "subject": "a V-shaped chevron with a magnifying glass over a small bug, for debugging Vue",
+      "accent": "#22d3ee"
+    },
+    "vue-testing-best-practices": {
+      "subject": "a V-shaped chevron beside a test tube with a check mark, for testing Vue",
+      "accent": "#22d3ee"
     },
     "web-design-guidelines": {
       "subject": "a browser window with a ruler and a check mark, for web interface guidelines",

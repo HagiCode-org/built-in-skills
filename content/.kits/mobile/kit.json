@@ -26,6 +26,8 @@
     "vercel-react-native-skills",
     "expo-workflow",
     "mobile-ux-review",
-    "design-mobile-apps"
+    "design-mobile-apps",
+    "react-native-best-practices",
+    "upgrading-react-native"
   ]
 }

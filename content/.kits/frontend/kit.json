@@ -11,6 +11,9 @@
     "web-design-guidelines",
     "webapp-testing",
     "accessibility-wcag",
-    "tailwind-shadcn"
+    "tailwind-shadcn",
+    "vue-best-practices",
+    "vue-debug-guides",
+    "vue-testing-best-practices"
   ]
 }

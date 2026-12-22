@@ -9,6 +9,7 @@
     "shell-scripting",
     "github-release-flow",
     "powershell-safe-invocation",
-    "nuget-trusted-publishing"
+    "nuget-trusted-publishing",
+    "terraform-skill"
   ]
 }
