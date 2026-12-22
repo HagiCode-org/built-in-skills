@@ -1054,6 +1054,9 @@ class RealContentTests(unittest.TestCase):
                 "webapp-testing",
                 "accessibility-wcag",
                 "tailwind-shadcn",
+                "vue-best-practices",
+                "vue-debug-guides",
+                "vue-testing-best-practices",
             ],
         )
 

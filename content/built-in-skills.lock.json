@@ -1554,6 +1554,17 @@
       "contentHash": "sha256:4e8d4e9f0c2da1cb5d21b2806e6683a10467ee7939b3bb2310cd3812f047df13"
     },
     {
+      "slug": "react-native-best-practices",
+      "version": "59e9d17",
+      "source": {
+        "type": "github",
+        "repository": "callstackincubator/agent-skills",
+        "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+        "path": "skills/react-native-best-practices"
+      },
+      "contentHash": "sha256:b47d458bfd57e04c542497ad1b306ed9262da348a694a217b4cd1d2326734555"
+    },
+    {
       "slug": "reddit-automation",
       "version": "90c852b",
       "source": {
@@ -2069,6 +2080,17 @@
       "contentHash": "sha256:05e114009eaf099999295f539d724023432e9806f49fc104b749bdd07a69d2cf"
     },
     {
+      "slug": "terraform-skill",
+      "version": "1.18.2",
+      "source": {
+        "type": "github",
+        "repository": "antonbabenko/terraform-skill",
+        "ref": "f5a195992d84c8fb075b0176d666967cd07d2081",
+        "path": "skills/terraform-skill"
+      },
+      "contentHash": "sha256:487feda3977aef850ca72a56648522efc49864b071b30750eac48dee51cc99af"
+    },
+    {
       "slug": "test-driven-development",
       "version": "522986d",
       "source": {
@@ -2221,6 +2243,17 @@
       "contentHash": "sha256:c0e0442b8df3a2ebbe2c9045a59c5787cfd63eda8d17d1c7cc146a1a46ec1368"
     },
     {
+      "slug": "upgrading-react-native",
+      "version": "59e9d17",
+      "source": {
+        "type": "github",
+        "repository": "callstackincubator/agent-skills",
+        "ref": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+        "path": "skills/upgrading-react-native"
+      },
+      "contentHash": "sha256:459d200405f959122fa0db71f94970f824291ed5d1048e750ab37bae648f1c55"
+    },
+    {
       "slug": "user-stories",
       "version": "0.1.0",
       "source": {
@@ -2303,6 +2336,39 @@
         "path": "content/vitest-testing"
       },
       "contentHash": "sha256:4f8e90d720836984d08b5d100afb3ff82cd9d9215245c0dda0918c106dc68ce6"
+    },
+    {
+      "slug": "vue-best-practices",
+      "version": "19.1.0",
+      "source": {
+        "type": "github",
+        "repository": "vuejs-ai/skills",
+        "ref": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+        "path": "skills/vue-best-practices"
+      },
+      "contentHash": "sha256:8da1e7e3bda80e8928b325708a624d001f730b85c38378982f2f73b34ebe6894"
+    },
+    {
+      "slug": "vue-debug-guides",
+      "version": "19.0.1",
+      "source": {
+        "type": "github",
+        "repository": "vuejs-ai/skills",
+        "ref": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+        "path": "skills/vue-debug-guides"
+      },
+      "contentHash": "sha256:ac2dd6a72458bcd37ce8f8f0db88a98b8960bf4c817bee0764bfb8a9ae65e87d"
+    },
+    {
+      "slug": "vue-testing-best-practices",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repository": "vuejs-ai/skills",
+        "ref": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+        "path": "skills/vue-testing-best-practices"
+      },
+      "contentHash": "sha256:fb57e8b0dbf2b5c85ba33637e6c24dfea9041a7ab5055cf878edefebe8091957"
     },
     {
       "slug": "web-design-guidelines",
