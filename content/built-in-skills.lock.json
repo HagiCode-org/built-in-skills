@@ -1209,10 +1209,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "c052aa22b9154a778ac391bcb4ce76ae00cca0f7",
+        "ref": "5d8288ae808696c1b0ae94f1c6b414c2a43e1eac",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:3bb702320c7bef1e052508bdbf205f74d5f0389ebc411885fe478f832786e63f"
+      "contentHash": "sha256:2d382f4e5e42eee5282237e189e08375a6ae9e6640f610b6a174823e987460af"
     },
     {
       "slug": "hagi18n",
