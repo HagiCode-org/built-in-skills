@@ -21,6 +21,7 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 | `hagi` | `HagiCode-org/cli`, path `skills/hagi` | `AGPL-3.0-or-later` in the CLI's `package.json` | HagiCode | None |
 | `agent-browser` | `vercel-labs/agent-browser`, path `skills/agent-browser` | Apache-2.0 | Copyright 2025 Vercel Inc. | `LICENSE` |
 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling` | `heygen-com/hyperframes`, paths `skills/<slug>` | Apache-2.0 | Not stated in the license text | `LICENSE` in each folder |
+| `cinetic-studio` | `Leonxlnx/cinetic`, path `skills/cinetic-studio` | MIT | Copyright (c) 2026 Leonxlnx | `LICENSE.txt` |
 | `design-mobile-apps` | `designed-by-ai/skills`, path `skills/design-mobile-apps` | MIT | Copyright (c) 2026 Sleek | `LICENSE` |
 | `reddit-automation` | `flowkit-labs/skills`, path `reddit-automation` | MIT | Copyright (c) 2026 doany.ai | `LICENSE` |
 | `brainstorming`, `writing-plans`, `test-driven-development`, `requesting-code-review` | `obra/superpowers`, paths `skills/brainstorming`, `skills/writing-plans`, `skills/test-driven-development`, `skills/requesting-code-review` | MIT | Copyright (c) 2025 Jesse Vincent | `LICENSE` in each folder |
