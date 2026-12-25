@@ -123,12 +123,12 @@
     },
     {
       "slug": "chinese-writing-style",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": {
         "type": "local",
         "path": "content/chinese-writing-style"
       },
-      "contentHash": "sha256:4148fa49396863a94974d2f5cd0c2676212b35bd2e0e5f4f3bd16e4b4ac7ff85"
+      "contentHash": "sha256:4902db7211cccd9b3c0192b32710bbb1822bd66a6206356e42f9f470637c1004"
     },
     {
       "slug": "cinetic-studio",
@@ -1220,10 +1220,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "5d8288ae808696c1b0ae94f1c6b414c2a43e1eac",
+        "ref": "8758ef864d382f7c57c1bfa386ed370e2b7f39f8",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:2d382f4e5e42eee5282237e189e08375a6ae9e6640f610b6a174823e987460af"
+      "contentHash": "sha256:9a08332806b0c03fc2550f0d5570e66688762c05d2067bcff10fe9e90e3066c9"
     },
     {
       "slug": "hagi18n",
@@ -1263,7 +1263,7 @@
         "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
         "path": "."
       },
-      "contentHash": "sha256:94694d22ce6dbfc8b3a9eb3fe671e23bf3134205ae6e45fdcea7a64d0a5d54b2"
+      "contentHash": "sha256:38ef0216d6b3b45d48d214edef82a0269f45008b2854b2c3f0b688764b73948e"
     },
     {
       "slug": "i18n-review",
