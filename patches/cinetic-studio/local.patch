@@ -1,0 +1,358 @@
+diff --git a/references/tools.md b/references/tools.md
+index e9a489a..62e0b06 100644
+--- a/references/tools.md
++++ b/references/tools.md
+@@ -271,6 +271,10 @@ st.finish("picture.mp4", "launch.mp4", 40, 60,
+ 
+ This small example demonstrates the calls. Author the score and place the rest of the effects around your film. Use unique names for revisions. `st.expose(scene, frame_number, samples=4)` returns one still. `linear=True` averages the exposure in linear light for bright reflections. `check(frame)` can enforce a memory or interruption policy once per second of footage. Budget a real test before committing. For complex lighting, use the same shutter logic in the project’s GPU renderer.
+ 
++**AV1 and GPU-first encoding.** `st.render` defaults to `encoder="auto"`, probing usable encoders in order: AV1 hardware (`av1_nvenc`, `av1_qsv`, `av1_amf`, `av1_vaapi`), then H.264 hardware (`h264_nvenc`, `h264_videotoolbox`, `h264_qsv`, `h264_amf`, `h264_vaapi`), then software fallback (`libsvtav1`, `libx264`). It warns when falling back to software. Pass `encoder="libx264"` for CPU H.264 encoding (or when broad player compatibility matters), or pass a specific encoder name to pin it. `listen.py` and `review.py` accept both H.264 and AV1 (`review.py`'s bitstream color trace stays H.264-only). The scene is still drawn by your code, so this speeds up only the encoding step. `crf` maps to each encoder's constant-quality option (for example NVENC `-cq`, VideoToolbox `-q:v`, QSV `-global_quality`, AMF and VAAPI `-qp`, SVT-AV1 `-crf`); those scales differ from x264, so compare file size and fine detail before using a hardware or AV1 encode for a master. `st.finish` copies the picture stream and needs no option.
++
++**Concurrency advice.** Call `st.recommend_concurrency(width=1920, height=1080, encoder="auto")` or run `python3 <S>/stage.py --recommend-concurrency [--width W] [--height H] [--encoder auto]` to get a JSON recommendation (`jobs`, `threads`, `encoder`, `cpu`, `mem_available_gb`, `gpu_name`, `reason`) bounded by CPU cores, available RAM (25% headroom), and hardware encoder session/saturation limits (NVENC capped at 3 concurrent jobs, other hardware encoders at 2).
++
+ **Recover expensive shots.** The second call assumes you run the scene from a Python file. List all scene code, data, fonts, textures and shaders under `inputs`. Change `revision` for changes outside those files, such as a seed or imported package update. Use deterministic functions of time, including the sample count. Each 240-frame part takes four seconds on screen at 60 fps. Run the same command after interruption. Intact parts are reused by SHA-256, new parts are encoded individually and the final assembly copies their packets and checks the presentation and decoding timestamps of every packet. A completed destination is protected. Allow room for the parts and assembled picture. Omit `cache`, `chunk`, `inputs` and `revision` together for one continuous encode. Inspect grain and quality on either side of joins, where the encoder restarts.
+ 
+ A `Cue` uses file, zero-based destination frame, **absolute source hit in milliseconds**, trim start and length in seconds, peak dBFS and descriptive action. Optional pan ranges from −1 to 1. `speed` changes pitch and duration together. `reverse=True` reflects the alignment within the trim. `tail` is the release fade in seconds. A duck is a tuple of action frame, lead seconds, recovery seconds and attenuation in dB. Use the same event frame for the picture and the sound.
+diff --git a/scripts/listen.py b/scripts/listen.py
+index ed2a183..0246d0e 100644
+--- a/scripts/listen.py
++++ b/scripts/listen.py
+@@ -187,8 +187,8 @@ def effects(picture, stem, output, folder, credit=""):
+         raise ValueError("Choose a new MP4 for the effects copy.")
+     v, a, seconds = info(picture)
+     sv, sa, duration = info(stem)
+-    if not v or not a or v["codec_name"] != "h264" or sv or not sa or not sa["codec_name"].startswith("pcm_"):
+-        raise ValueError("Use an H.264 film with sound and a separate PCM audio stem.")
++    if not v or not a or v["codec_name"] not in ("h264", "av1") or sv or not sa or not sa["codec_name"].startswith("pcm_"):
++        raise ValueError("Use an H.264 or AV1 film with sound and a separate PCM audio stem.")
+     fps = rate(v)
+     check_picture(picture, v, fps, seconds)
+     if abs(duration - seconds) > 1 / fps + 1e-6 or abs(float(sa.get("start_time", 0))) > 0.003:
+@@ -251,8 +251,8 @@ def prepare(files, picture, folder, target, speaker, points, fps):
+         raise ValueError("Give two alternatives or compare one file with --speaker.")
+     if picture:
+         v, _, duration = info(picture)
+-        if not v or v["codec_name"] != "h264":
+-            raise ValueError("Use an H.264 constant frame rate picture for comparison.")
++        if not v or v["codec_name"] not in ("h264", "av1"):
++            raise ValueError("Use an H.264 or AV1 constant frame rate picture for comparison.")
+         picture_index = int(v["index"])
+         fps = rate(v)
+         check_picture(picture, v, fps, duration)
+diff --git a/scripts/review.py b/scripts/review.py
+index 168cbab..c6b4326 100644
+--- a/scripts/review.py
++++ b/scripts/review.py
+@@ -81,13 +81,13 @@ def audio_curve(src, n, fps, offset=0, rate=48000):
+ 
+ 
+ def web_checks(video, audio, fps, offset):
+-    """Requirements of the optional H.264 / Rec.709 web master preset."""
++    """Requirements of the optional H.264 / AV1 / Rec.709 web master preset."""
+     errors = []
+     for stream, fields in [
+         (
+             video,
+             {
+-                "codec_name": "h264",
++                "codec_name": ("h264", "av1"),
+                 "pix_fmt": "yuv420p",
+                 "field_order": "progressive",
+                 "color_range": "tv",
+@@ -102,9 +102,11 @@ def web_checks(video, audio, fps, offset):
+         if not stream:
+             continue
+         for key, value in fields.items():
+-            if stream.get(key) != value:
++            allowed = value if isinstance(value, tuple) else (value,)
++            if stream.get(key) not in allowed:
++                expected = " or ".join(str(x) for x in allowed)
+                 errors.append(
+-                    f"{stream.get('codec_type', 'Media').capitalize()} {key} is {stream.get(key, 'unspecified')}, expected {value}."
++                    f"{stream.get('codec_type', 'Media').capitalize()} {key} is {stream.get(key, 'unspecified')}, expected {expected}."
+                 )
+     if audio and abs(offset) > 0.55 / fps:
+         errors.append(f"Audio starts {1000 * offset:+.1f} ms from the first picture.")
+@@ -116,7 +118,7 @@ def color_headers(src, video):
+     if this FFmpeg lacks trace_headers or does not print individual tags.
+     """
+     if video.get("codec_name") != "h264":
+-        return {"coverage": "H.264 only"}, []
++        return {"coverage": f"H.264 bitstream trace only (got {video.get('codec_name', 'unknown')})"}, []
+     fields = ("colour_primaries", "transfer_characteristics", "matrix_coefficients", "video_full_range_flag")
+     coded, container = {}, {}
+     command = [
+@@ -157,8 +159,8 @@ def color_only(src):
+     """Run a fast test on a short picture export before committing to a render."""
+     data = run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_streams", "-of", "json", str(src.resolve())])
+     tracks = json.loads(data.stdout)["streams"]
+-    if len(tracks) != 1 or tracks[0].get("codec_name") != "h264":
+-        raise ValueError("Check a single H.264 video track.")
++    if len(tracks) != 1 or tracks[0].get("codec_name") not in ("h264", "av1"):
++        raise ValueError("Check a single H.264 or AV1 video track.")
+     checks, problems = color_headers(src, tracks[0])
+     expected = dict(color_primaries="bt709", color_transfer="bt709", color_space="bt709", color_range="tv")
+     checks["stream"] = {k: tracks[0].get(k) for k in expected}
+diff --git a/scripts/stage.py b/scripts/stage.py
+index 97458c1..274605e 100644
+--- a/scripts/stage.py
++++ b/scripts/stage.py
+@@ -7,10 +7,12 @@ import hashlib
+ import itertools
+ import json
+ import math
++import os
+ import shutil
+ import subprocess as sp
+ import tempfile
+ import uuid
++import warnings
+ from dataclasses import dataclass, replace
+ from fractions import Fraction
+ from functools import lru_cache
+@@ -400,6 +402,144 @@ _srgb = np.rint(
+ ).astype("u1")
+ 
+ 
++_AV1_HW_ENCODERS = ("av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi")
++_H264_HW_ENCODERS = ("h264_nvenc", "h264_videotoolbox", "h264_qsv", "h264_amf", "h264_vaapi")
++_HW_ENCODERS = (*_AV1_HW_ENCODERS, *_H264_HW_ENCODERS)
++_SW_ENCODERS = ("libsvtav1", "libx264")
++_AUTO_ORDER = (*_AV1_HW_ENCODERS, *_H264_HW_ENCODERS, "libsvtav1", "libx264")
++_VAAPI_DEVICE = "/dev/dri/renderD128"
++
++
++def _encoder_spec(name, crf, threads):
++    """Return (global_args, pix_fmt, vf_suffix, codec_args) for an AV1 or H.264 encoder."""
++    q = str(crf)
++    if name == "av1_nvenc":
++        return (), "yuv420p", "", ["av1_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", q, "-b:v", "0"]
++    if name == "av1_qsv":
++        return (), "nv12", "", ["av1_qsv", "-global_quality", q, "-look_ahead", "0"]
++    if name == "av1_amf":
++        return (), "yuv420p", "", ["av1_amf", "-rc", "cqp", "-qp_i", q, "-qp_p", q, "-qp_b", q]
++    if name == "av1_vaapi":
++        return ("-vaapi_device", _VAAPI_DEVICE), "nv12", ",hwupload", ["av1_vaapi", "-qp", q]
++    if name == "h264_nvenc":
++        return (), "yuv420p", "", ["h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", q, "-b:v", "0"]
++    if name == "h264_videotoolbox":
++        vt_q = max(1, min(100, round(100 - crf * 1.5)))
++        return (), "yuv420p", "", ["h264_videotoolbox", "-q:v", str(vt_q)]
++    if name == "h264_qsv":
++        return (), "nv12", "", ["h264_qsv", "-global_quality", q, "-look_ahead", "0"]
++    if name == "h264_amf":
++        return (), "yuv420p", "", ["h264_amf", "-rc", "cqp", "-qp_i", q, "-qp_p", q, "-qp_b", q]
++    if name == "h264_vaapi":
++        return ("-vaapi_device", _VAAPI_DEVICE), "nv12", ",hwupload", ["h264_vaapi", "-qp", q]
++    if name == "libsvtav1":
++        return (), "yuv420p", "", ["libsvtav1", "-preset", "8", "-crf", q]
++    return (), "yuv420p", "", ["libx264", "-threads", str(threads), "-preset", "fast", "-crf", q]
++
++
++@lru_cache(maxsize=None)
++def _encoder_usable(name, width, height):
++    """Encode one test frame. A listed encoder still fails without a usable GPU or above its size limit."""
++    if name == "libx264":
++        return True
++    global_args, pix_fmt, vf_suffix, codec_args = _encoder_spec(name, 23, 1)
++    vf = f"format={pix_fmt}{vf_suffix}"
++    probe = [
++        "ffmpeg", "-nostdin", "-v", "error", *global_args,
++        "-f", "lavfi", "-i", f"color=s={width}x{height}",
++        "-vf", vf, "-frames:v", "1", "-c:v", *codec_args, "-f", "null", "-",
++    ]
++    return sp.run(probe, stdout=sp.DEVNULL, stderr=sp.DEVNULL).returncode == 0
++
++
++def _available_memory_gb():
++    """Return available RAM in GiB when /proc/meminfo is present, else None."""
++    try:
++        for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
++            if line.startswith("MemAvailable:"):
++                return round(int(line.split()[1]) / (1024 * 1024), 1)
++    except OSError:
++        pass
++    return None
++
++
++def _nvenc_gpu_name():
++    if not shutil.which("nvidia-smi"):
++        return None
++    try:
++        out = sp.check_output(
++            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
++            stderr=sp.DEVNULL,
++            text=True,
++            timeout=5,
++        ).strip()
++        return out.splitlines()[0].strip() if out else None
++    except (OSError, sp.SubprocessError):
++        return None
++
++
++def recommend_concurrency(width=1920, height=1080, encoder="auto"):
++    """Suggest concurrent render jobs and per-job encoder threads for this machine."""
++    if min(width, height) <= 0 or width % 2 or height % 2:
++        raise ValueError("Use positive even dimensions.")
++    cpu = os.cpu_count() or 1
++    mem_gb = _available_memory_gb()
++    chosen = _pick_encoder(encoder, width, height)
++    gpu_name = _nvenc_gpu_name() if chosen.endswith("_nvenc") else None
++
++    scale = max(0.5, (width * height) / (1920 * 1080))
++    per_job_gb = 1.5 * scale
++    cpu_cap = max(1, cpu // 4) if chosen in _SW_ENCODERS else max(1, cpu // 2)
++    mem_cap = max(1, int((mem_gb * 0.75) // per_job_gb)) if mem_gb is not None else cpu_cap
++
++    if chosen.endswith("_nvenc"):
++        enc_cap = 3
++        enc_note = "NVENC session/saturation limit"
++    elif chosen in _HW_ENCODERS:
++        enc_cap = 2
++        enc_note = "hardware encoder saturation limit"
++    else:
++        enc_cap = cpu_cap
++        enc_note = "CPU-bound software encoding"
++
++    jobs = max(1, min(cpu_cap, mem_cap, enc_cap))
++    threads = max(1, cpu // jobs) if chosen in _SW_ENCODERS else min(4, max(1, cpu // jobs))
++    if jobs == enc_cap and enc_cap <= min(cpu_cap, mem_cap):
++        limit = enc_note
++    elif jobs == mem_cap and mem_cap < cpu_cap:
++        limit = f"available RAM (~{per_job_gb:.1f} GB/job with 25% headroom)"
++    else:
++        limit = "CPU cores"
++    return {
++        "jobs": jobs,
++        "threads": threads,
++        "encoder": chosen,
++        "cpu": cpu,
++        "mem_available_gb": mem_gb,
++        "gpu_name": gpu_name,
++        "per_job_gb": round(per_job_gb, 1),
++        "reason": f"Capped by {limit} for {width}x{height} using {chosen}.",
++    }
++
++
++def _pick_encoder(encoder, width, height):
++    valid = ("auto", *_AUTO_ORDER)
++    if encoder not in valid:
++        raise ValueError(f"Unknown encoder {encoder!r}; choose one of {', '.join(valid)}.")
++    if encoder == "libx264":
++        return "libx264"
++    candidates = _AUTO_ORDER if encoder == "auto" else (encoder,)
++    for name in candidates:
++        if _encoder_usable(name, width, height):
++            if encoder == "auto" and name in _SW_ENCODERS:
++                warnings.warn(
++                    f"No usable GPU encoder found, encoding with {name}.", stacklevel=3
++                )
++            return name
++    warnings.warn(f"{encoder} is not usable here, encoding with libx264.", stacklevel=3)
++    return "libx264"
++
++
+ def render(
+     scene,
+     filename,
+@@ -421,11 +561,16 @@ def render(
+     inputs=(),
+     revision="",
+     chunk=240,
++    encoder="auto",
+ ):
+-    """H.264 picture. Start/stop are absolute frames, stop exclusive.
++    """AV1 or H.264 picture. Start/stop are absolute frames, stop exclusive.
+     cuts is an iterable of frames that begin a new shot. check(frame) can enforce a memory budget.
+     For a resumable render set cache and supply all input files, including the scene code.
+     Use revision to distinguish in-memory settings. chunk is the number of frames per part.
++    encoder="auto" prefers AV1 hardware encoders (av1_nvenc, av1_qsv, av1_amf, av1_vaapi),
++    then H.264 hardware encoders (h264_nvenc, h264_videotoolbox, h264_qsv, h264_amf,
++    h264_vaapi), and falls back to libsvtav1 then libx264. Pass encoder="libx264" for
++    CPU H.264 encoding or pin a specific encoder name. Scene drawing is unaffected.
+     """
+     if (
+         min(width, height, fps, seconds, threads) <= 0
+@@ -445,6 +590,7 @@ def render(
+     if out.exists():
+         raise FileExistsError(out)
+     out.parent.mkdir(exist_ok=True, parents=True)
++    chosen = _pick_encoder(encoder, width, height)
+     if cache is not None:
+         settings = {
+             "seconds": seconds,
+@@ -456,12 +602,19 @@ def render(
+             "cuts": sorted(cuts),
+             "threads": threads,
+             "linear": linear,
++            "encoder": chosen,
+         }
+         return _parts(
+             scene, out, start, stop, settings, samples, check, Path(cache), inputs, revision, chunk
+         )
+     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+         tmpfile = Path(tmp) / "picture.mp4"
++        global_args, pix_fmt, vf_suffix, codec = _encoder_spec(chosen, crf, threads)
++        vf = (
++            f"scale=in_range=full:out_color_matrix=bt709:out_range=tv,"
++            f"format={pix_fmt},setsar=1,"
++            f"setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709{vf_suffix}"
++        )
+         p = sp.Popen(
+             [
+                 "ffmpeg",
+@@ -469,6 +622,7 @@ def render(
+                 "-v",
+                 "error",
+                 "-n",
++                *global_args,
+                 "-f",
+                 "rawvideo",
+                 "-pix_fmt",
+@@ -483,7 +637,7 @@ def render(
+                 "-filter_threads",
+                 "2",
+                 "-vf",
+-                "scale=in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
++                vf,
+                 "-color_range",
+                 "tv",
+                 "-colorspace",
+@@ -493,13 +647,7 @@ def render(
+                 "-color_trc",
+                 "bt709",
+                 "-c:v",
+-                "libx264",
+-                "-threads",
+-                str(threads),
+-                "-preset",
+-                "fast",
+-                "-crf",
+-                str(crf),
++                *codec,
+                 "-movflags",
+                 "+faststart",
+                 str(tmpfile),
+@@ -1256,3 +1404,22 @@ def finish(
+     if log is not None:
+         with Path(log).open("x", encoding="utf8") as fp:
+             json.dump([vars(c) for c in cues], fp, default=str, indent=2)
++
++
++if __name__ == "__main__":
++    import argparse
++
++    parser = argparse.ArgumentParser(description="Stage render utilities.")
++    parser.add_argument(
++        "--recommend-concurrency",
++        action="store_true",
++        help="Print JSON concurrency and thread recommendations for this machine.",
++    )
++    parser.add_argument("--width", type=int, default=1920)
++    parser.add_argument("--height", type=int, default=1080)
++    parser.add_argument("--encoder", default="auto")
++    args = parser.parse_args()
++    if args.recommend_concurrency:
++        print(json.dumps(recommend_concurrency(args.width, args.height, args.encoder), indent=2))
++    else:
++        parser.print_help()

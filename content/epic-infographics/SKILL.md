@@ -194,6 +194,13 @@ node scripts/animate.mjs infographic.html infographic.mp4 --preset square --shee
 ```
 
 Requires ffmpeg on PATH (`brew install ffmpeg` / `apt install ffmpeg`).
+MP4 encoding defaults to AV1 and GPU hardware acceleration first (`av1_nvenc`,
+`av1_qsv`, `av1_amf`, `av1_vaapi`), then H.264 hardware (`h264_nvenc`,
+`h264_videotoolbox`, `h264_qsv`, `h264_amf`, `h264_vaapi`), then software
+`libsvtav1` and `libx264`. Pass `--encoder libx264` for CPU H.264 encoding or
+`--encoder <name>` to pin one. Run with `--recommend-concurrency` (without
+input/output paths) to print JSON concurrency and thread advice for this
+machine. Frame capture stays the same.
 The preflight and still render are unaffected — both evaluate the
 animation's end state, so step 9's guarantees still hold. Review the
 contact sheet against the checklist in motion.md (frame 1 has a scene, the

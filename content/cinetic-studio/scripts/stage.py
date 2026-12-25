@@ -7,10 +7,12 @@ import hashlib
 import itertools
 import json
 import math
+import os
 import shutil
 import subprocess as sp
 import tempfile
 import uuid
+import warnings
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import lru_cache
@@ -400,6 +402,144 @@ _srgb = np.rint(
 ).astype("u1")
 
 
+_AV1_HW_ENCODERS = ("av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi")
+_H264_HW_ENCODERS = ("h264_nvenc", "h264_videotoolbox", "h264_qsv", "h264_amf", "h264_vaapi")
+_HW_ENCODERS = (*_AV1_HW_ENCODERS, *_H264_HW_ENCODERS)
+_SW_ENCODERS = ("libsvtav1", "libx264")
+_AUTO_ORDER = (*_AV1_HW_ENCODERS, *_H264_HW_ENCODERS, "libsvtav1", "libx264")
+_VAAPI_DEVICE = "/dev/dri/renderD128"
+
+
+def _encoder_spec(name, crf, threads):
+    """Return (global_args, pix_fmt, vf_suffix, codec_args) for an AV1 or H.264 encoder."""
+    q = str(crf)
+    if name == "av1_nvenc":
+        return (), "yuv420p", "", ["av1_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", q, "-b:v", "0"]
+    if name == "av1_qsv":
+        return (), "nv12", "", ["av1_qsv", "-global_quality", q, "-look_ahead", "0"]
+    if name == "av1_amf":
+        return (), "yuv420p", "", ["av1_amf", "-rc", "cqp", "-qp_i", q, "-qp_p", q, "-qp_b", q]
+    if name == "av1_vaapi":
+        return ("-vaapi_device", _VAAPI_DEVICE), "nv12", ",hwupload", ["av1_vaapi", "-qp", q]
+    if name == "h264_nvenc":
+        return (), "yuv420p", "", ["h264_nvenc", "-preset", "p5", "-rc", "vbr", "-cq", q, "-b:v", "0"]
+    if name == "h264_videotoolbox":
+        vt_q = max(1, min(100, round(100 - crf * 1.5)))
+        return (), "yuv420p", "", ["h264_videotoolbox", "-q:v", str(vt_q)]
+    if name == "h264_qsv":
+        return (), "nv12", "", ["h264_qsv", "-global_quality", q, "-look_ahead", "0"]
+    if name == "h264_amf":
+        return (), "yuv420p", "", ["h264_amf", "-rc", "cqp", "-qp_i", q, "-qp_p", q, "-qp_b", q]
+    if name == "h264_vaapi":
+        return ("-vaapi_device", _VAAPI_DEVICE), "nv12", ",hwupload", ["h264_vaapi", "-qp", q]
+    if name == "libsvtav1":
+        return (), "yuv420p", "", ["libsvtav1", "-preset", "8", "-crf", q]
+    return (), "yuv420p", "", ["libx264", "-threads", str(threads), "-preset", "fast", "-crf", q]
+
+
+@lru_cache(maxsize=None)
+def _encoder_usable(name, width, height):
+    """Encode one test frame. A listed encoder still fails without a usable GPU or above its size limit."""
+    if name == "libx264":
+        return True
+    global_args, pix_fmt, vf_suffix, codec_args = _encoder_spec(name, 23, 1)
+    vf = f"format={pix_fmt}{vf_suffix}"
+    probe = [
+        "ffmpeg", "-nostdin", "-v", "error", *global_args,
+        "-f", "lavfi", "-i", f"color=s={width}x{height}",
+        "-vf", vf, "-frames:v", "1", "-c:v", *codec_args, "-f", "null", "-",
+    ]
+    return sp.run(probe, stdout=sp.DEVNULL, stderr=sp.DEVNULL).returncode == 0
+
+
+def _available_memory_gb():
+    """Return available RAM in GiB when /proc/meminfo is present, else None."""
+    try:
+        for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
+            if line.startswith("MemAvailable:"):
+                return round(int(line.split()[1]) / (1024 * 1024), 1)
+    except OSError:
+        pass
+    return None
+
+
+def _nvenc_gpu_name():
+    if not shutil.which("nvidia-smi"):
+        return None
+    try:
+        out = sp.check_output(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            stderr=sp.DEVNULL,
+            text=True,
+            timeout=5,
+        ).strip()
+        return out.splitlines()[0].strip() if out else None
+    except (OSError, sp.SubprocessError):
+        return None
+
+
+def recommend_concurrency(width=1920, height=1080, encoder="auto"):
+    """Suggest concurrent render jobs and per-job encoder threads for this machine."""
+    if min(width, height) <= 0 or width % 2 or height % 2:
+        raise ValueError("Use positive even dimensions.")
+    cpu = os.cpu_count() or 1
+    mem_gb = _available_memory_gb()
+    chosen = _pick_encoder(encoder, width, height)
+    gpu_name = _nvenc_gpu_name() if chosen.endswith("_nvenc") else None
+
+    scale = max(0.5, (width * height) / (1920 * 1080))
+    per_job_gb = 1.5 * scale
+    cpu_cap = max(1, cpu // 4) if chosen in _SW_ENCODERS else max(1, cpu // 2)
+    mem_cap = max(1, int((mem_gb * 0.75) // per_job_gb)) if mem_gb is not None else cpu_cap
+
+    if chosen.endswith("_nvenc"):
+        enc_cap = 3
+        enc_note = "NVENC session/saturation limit"
+    elif chosen in _HW_ENCODERS:
+        enc_cap = 2
+        enc_note = "hardware encoder saturation limit"
+    else:
+        enc_cap = cpu_cap
+        enc_note = "CPU-bound software encoding"
+
+    jobs = max(1, min(cpu_cap, mem_cap, enc_cap))
+    threads = max(1, cpu // jobs) if chosen in _SW_ENCODERS else min(4, max(1, cpu // jobs))
+    if jobs == enc_cap and enc_cap <= min(cpu_cap, mem_cap):
+        limit = enc_note
+    elif jobs == mem_cap and mem_cap < cpu_cap:
+        limit = f"available RAM (~{per_job_gb:.1f} GB/job with 25% headroom)"
+    else:
+        limit = "CPU cores"
+    return {
+        "jobs": jobs,
+        "threads": threads,
+        "encoder": chosen,
+        "cpu": cpu,
+        "mem_available_gb": mem_gb,
+        "gpu_name": gpu_name,
+        "per_job_gb": round(per_job_gb, 1),
+        "reason": f"Capped by {limit} for {width}x{height} using {chosen}.",
+    }
+
+
+def _pick_encoder(encoder, width, height):
+    valid = ("auto", *_AUTO_ORDER)
+    if encoder not in valid:
+        raise ValueError(f"Unknown encoder {encoder!r}; choose one of {', '.join(valid)}.")
+    if encoder == "libx264":
+        return "libx264"
+    candidates = _AUTO_ORDER if encoder == "auto" else (encoder,)
+    for name in candidates:
+        if _encoder_usable(name, width, height):
+            if encoder == "auto" and name in _SW_ENCODERS:
+                warnings.warn(
+                    f"No usable GPU encoder found, encoding with {name}.", stacklevel=3
+                )
+            return name
+    warnings.warn(f"{encoder} is not usable here, encoding with libx264.", stacklevel=3)
+    return "libx264"
+
+
 def render(
     scene,
     filename,
@@ -421,11 +561,16 @@ def render(
     inputs=(),
     revision="",
     chunk=240,
+    encoder="auto",
 ):
-    """H.264 picture. Start/stop are absolute frames, stop exclusive.
+    """AV1 or H.264 picture. Start/stop are absolute frames, stop exclusive.
     cuts is an iterable of frames that begin a new shot. check(frame) can enforce a memory budget.
     For a resumable render set cache and supply all input files, including the scene code.
     Use revision to distinguish in-memory settings. chunk is the number of frames per part.
+    encoder="auto" prefers AV1 hardware encoders (av1_nvenc, av1_qsv, av1_amf, av1_vaapi),
+    then H.264 hardware encoders (h264_nvenc, h264_videotoolbox, h264_qsv, h264_amf,
+    h264_vaapi), and falls back to libsvtav1 then libx264. Pass encoder="libx264" for
+    CPU H.264 encoding or pin a specific encoder name. Scene drawing is unaffected.
     """
     if (
         min(width, height, fps, seconds, threads) <= 0
@@ -445,6 +590,7 @@ def render(
     if out.exists():
         raise FileExistsError(out)
     out.parent.mkdir(exist_ok=True, parents=True)
+    chosen = _pick_encoder(encoder, width, height)
     if cache is not None:
         settings = {
             "seconds": seconds,
@@ -456,12 +602,19 @@ def render(
             "cuts": sorted(cuts),
             "threads": threads,
             "linear": linear,
+            "encoder": chosen,
         }
         return _parts(
             scene, out, start, stop, settings, samples, check, Path(cache), inputs, revision, chunk
         )
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         tmpfile = Path(tmp) / "picture.mp4"
+        global_args, pix_fmt, vf_suffix, codec = _encoder_spec(chosen, crf, threads)
+        vf = (
+            f"scale=in_range=full:out_color_matrix=bt709:out_range=tv,"
+            f"format={pix_fmt},setsar=1,"
+            f"setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709{vf_suffix}"
+        )
         p = sp.Popen(
             [
                 "ffmpeg",
@@ -469,6 +622,7 @@ def render(
                 "-v",
                 "error",
                 "-n",
+                *global_args,
                 "-f",
                 "rawvideo",
                 "-pix_fmt",
@@ -483,7 +637,7 @@ def render(
                 "-filter_threads",
                 "2",
                 "-vf",
-                "scale=in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+                vf,
                 "-color_range",
                 "tv",
                 "-colorspace",
@@ -493,13 +647,7 @@ def render(
                 "-color_trc",
                 "bt709",
                 "-c:v",
-                "libx264",
-                "-threads",
-                str(threads),
-                "-preset",
-                "fast",
-                "-crf",
-                str(crf),
+                *codec,
                 "-movflags",
                 "+faststart",
                 str(tmpfile),
@@ -1256,3 +1404,22 @@ def finish(
     if log is not None:
         with Path(log).open("x", encoding="utf8") as fp:
             json.dump([vars(c) for c in cues], fp, default=str, indent=2)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Stage render utilities.")
+    parser.add_argument(
+        "--recommend-concurrency",
+        action="store_true",
+        help="Print JSON concurrency and thread recommendations for this machine.",
+    )
+    parser.add_argument("--width", type=int, default=1920)
+    parser.add_argument("--height", type=int, default=1080)
+    parser.add_argument("--encoder", default="auto")
+    args = parser.parse_args()
+    if args.recommend_concurrency:
+        print(json.dumps(recommend_concurrency(args.width, args.height, args.encoder), indent=2))
+    else:
+        parser.print_help()

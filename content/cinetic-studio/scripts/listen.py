@@ -187,8 +187,8 @@ def effects(picture, stem, output, folder, credit=""):
         raise ValueError("Choose a new MP4 for the effects copy.")
     v, a, seconds = info(picture)
     sv, sa, duration = info(stem)
-    if not v or not a or v["codec_name"] != "h264" or sv or not sa or not sa["codec_name"].startswith("pcm_"):
-        raise ValueError("Use an H.264 film with sound and a separate PCM audio stem.")
+    if not v or not a or v["codec_name"] not in ("h264", "av1") or sv or not sa or not sa["codec_name"].startswith("pcm_"):
+        raise ValueError("Use an H.264 or AV1 film with sound and a separate PCM audio stem.")
     fps = rate(v)
     check_picture(picture, v, fps, seconds)
     if abs(duration - seconds) > 1 / fps + 1e-6 or abs(float(sa.get("start_time", 0))) > 0.003:
@@ -251,8 +251,8 @@ def prepare(files, picture, folder, target, speaker, points, fps):
         raise ValueError("Give two alternatives or compare one file with --speaker.")
     if picture:
         v, _, duration = info(picture)
-        if not v or v["codec_name"] != "h264":
-            raise ValueError("Use an H.264 constant frame rate picture for comparison.")
+        if not v or v["codec_name"] not in ("h264", "av1"):
+            raise ValueError("Use an H.264 or AV1 constant frame rate picture for comparison.")
         picture_index = int(v["index"])
         fps = rate(v)
         check_picture(picture, v, fps, duration)

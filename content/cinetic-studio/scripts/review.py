@@ -81,13 +81,13 @@ def audio_curve(src, n, fps, offset=0, rate=48000):
 
 
 def web_checks(video, audio, fps, offset):
-    """Requirements of the optional H.264 / Rec.709 web master preset."""
+    """Requirements of the optional H.264 / AV1 / Rec.709 web master preset."""
     errors = []
     for stream, fields in [
         (
             video,
             {
-                "codec_name": "h264",
+                "codec_name": ("h264", "av1"),
                 "pix_fmt": "yuv420p",
                 "field_order": "progressive",
                 "color_range": "tv",
@@ -102,9 +102,11 @@ def web_checks(video, audio, fps, offset):
         if not stream:
             continue
         for key, value in fields.items():
-            if stream.get(key) != value:
+            allowed = value if isinstance(value, tuple) else (value,)
+            if stream.get(key) not in allowed:
+                expected = " or ".join(str(x) for x in allowed)
                 errors.append(
-                    f"{stream.get('codec_type', 'Media').capitalize()} {key} is {stream.get(key, 'unspecified')}, expected {value}."
+                    f"{stream.get('codec_type', 'Media').capitalize()} {key} is {stream.get(key, 'unspecified')}, expected {expected}."
                 )
     if audio and abs(offset) > 0.55 / fps:
         errors.append(f"Audio starts {1000 * offset:+.1f} ms from the first picture.")
@@ -116,7 +118,7 @@ def color_headers(src, video):
     if this FFmpeg lacks trace_headers or does not print individual tags.
     """
     if video.get("codec_name") != "h264":
-        return {"coverage": "H.264 only"}, []
+        return {"coverage": f"H.264 bitstream trace only (got {video.get('codec_name', 'unknown')})"}, []
     fields = ("colour_primaries", "transfer_characteristics", "matrix_coefficients", "video_full_range_flag")
     coded, container = {}, {}
     command = [
@@ -157,8 +159,8 @@ def color_only(src):
     """Run a fast test on a short picture export before committing to a render."""
     data = run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_streams", "-of", "json", str(src.resolve())])
     tracks = json.loads(data.stdout)["streams"]
-    if len(tracks) != 1 or tracks[0].get("codec_name") != "h264":
-        raise ValueError("Check a single H.264 video track.")
+    if len(tracks) != 1 or tracks[0].get("codec_name") not in ("h264", "av1"):
+        raise ValueError("Check a single H.264 or AV1 video track.")
     checks, problems = color_headers(src, tracks[0])
     expected = dict(color_primaries="bt709", color_transfer="bt709", color_space="bt709", color_range="tv")
     checks["stream"] = {k: tracks[0].get(k) for k in expected}

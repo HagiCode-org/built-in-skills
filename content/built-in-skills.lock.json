@@ -139,7 +139,7 @@
         "ref": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
         "path": "skills/cinetic-studio"
       },
-      "contentHash": "sha256:f92c17e272d16ffb1b849bf514fb55eccf8b51fa53c0907f32ab0067e099f4a7"
+      "contentHash": "sha256:79c4bf36a21fdcb3a6cbb9f0441b0a8f6daff670e3117f0486312de67113a38c"
     },
     {
       "slug": "cmake",
@@ -781,7 +781,7 @@
         "ref": "bf97e589df21302aacb24d9c7631393e81b9a015",
         "path": "skills/epic-infographics"
       },
-      "contentHash": "sha256:2dc203a9f89af8054cd5e2c8ed376906e1665503a771de7d34ac447db3589f91"
+      "contentHash": "sha256:b04205ee2d4a059f71f5755412be90aea323704523accf62bb813e3c2655374d"
     },
     {
       "slug": "evaluation",
