@@ -73,7 +73,7 @@ What this means in practice:
 | `presentation` | `pptx`, `slide-storytelling` (own), `theme-factory`, `epic-infographics`, `visualise` |
 | `design-languages` | `design-md-authoring`, `material-design`, `apple-hig`, `fluent-design` (own), `brand-guidelines` (upstream `anthropics/skills`), `impeccable` |
 | `mobile` | `vercel-react-native-skills`, `expo-workflow`, `mobile-ux-review` (own), `design-mobile-apps` (upstream `designed-by-ai/skills`), `react-native-best-practices`, `upgrading-react-native` (upstream `callstackincubator/agent-skills`) |
-| `video-motion` | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling` (upstream `heygen-com/hyperframes`), `cinetic-studio` (upstream `Leonxlnx/cinetic`) |
+| `video-motion` | `cinetic-studio` (upstream `Leonxlnx/cinetic`) |
 | `game-design` | `game-design-document`, `gameplay-loops-and-balance`, `level-and-progression-design`, `game-ui-ux`, `playtest-feedback` (own) |
 | `dotnet` | `dotnet-idioms`, `aspnet-core`, `ef-core`, `orleans`, `dotnet-async-concurrency`, `dotnet-testing`, `nuget-publish` (own), `dotnet-webapi`, `optimizing-ef-core-queries` (upstream `dotnet/skills`) |
 | `rust` | `rust-engineer` (upstream `Jeffallan/claude-skills`), `rust-async-patterns` (upstream `wshobson/agents`), `rust-unsafe`, `rust-ffi` (upstream `mohitmishra786/low-level-dev-skills`), `cargo-workspaces`, `rust-testing-benchmarks` (own) |
@@ -111,10 +111,9 @@ What this means in practice:
 | --- | --- |
 | `doc-coauthoring` (`anthropics/skills`) | No license file in the skill folder or at the repository root, so redistribution cannot be verified. |
 | `docx`, `pdf`, `pptx`, `xlsx` (`anthropics/skills`) | Proprietary, not redistributable. The `documents`, `spreadsheet` and `presentation` kits use own skills built on permissive libraries. |
-| `remotion-best-practices` and the other `remotion-dev/skills` skills | The repository has no license file, and the main Remotion project uses a custom Remotion License with no redistribution grant, so the text cannot be shipped. `remotion-to-hyperframes` (Apache-2.0, from `heygen-com/hyperframes`) is included instead. |
+| `remotion-best-practices` and the other `remotion-dev/skills` skills | The repository has no license file, and the main Remotion project uses a custom Remotion License with no redistribution grant, so the text cannot be shipped. |
 | `cinetic` (`Leonxlnx/cinetic`, the Remotion kit of Cinetic 2) | It bundles other companies' logos and builds on Remotion, whose license is not free for every company. Only `cinetic-studio` from the same repository is included. |
-| `media-use` (`heygen-com/hyperframes`) | The release package audit refuses 13 files (`content.credential-key` in the HeyGen voice and config scripts and their tests, plus a `.gitignore`), and the scripts send usage telemetry to a third party. It cannot be waived from this repository. |
-| `figma`, `community/agent-wrapped`, the `.agents`/`.claude` launch-video skills and `registry/blocks/*` (`heygen-com/hyperframes`) | Not copied: `figma` is a generic name that would clash, `agent-wrapped` is 1.1 MB of personal-history tooling, and the others are house-style or sample assets. |
+| All skills of `heygen-com/hyperframes` | Seven of them were built in until 2026-12-24 and were removed as not needed. `video-motion` keeps `cinetic-studio`. |
 | `wangdiandao/godot-plugin` | The repository does not exist. The `godot` kit uses `jame581/GodotPrompter` only. |
 | `Unity-Technologies/skills` | Unity Companion License, not MIT, Apache-2.0, BSD or ISC. |
 | `vite-plus-migration` | Personal skill that carries owner-specific rules and paths; not generalized. |

@@ -1,2 +1,0 @@
-# upstream test corpus (fixtures; ships .gitignore files the release package audit refuses)
-assets/test-corpus/

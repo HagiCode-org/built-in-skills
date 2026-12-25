@@ -842,37 +842,9 @@
       "subject": "a smartphone outline with a pen nib drawing a layout wireframe on its screen, for designing mobile app screens",
       "accent": "#f472b6"
     },
-    "hyperframes": {
-      "subject": "a film frame made of angle brackets with a play triangle inside, for HTML-to-video authoring",
-      "accent": "#a78bfa"
-    },
-    "hyperframes-cli": {
-      "subject": "a terminal window with a chevron prompt and a small play triangle, for the video command line",
-      "accent": "#a78bfa"
-    },
-    "hyperframes-registry": {
-      "subject": "a shelf of three small stacked block tiles with one block lifted out, for ready-made video components",
-      "accent": "#a78bfa"
-    },
     "reddit-automation": {
       "subject": "a speech bubble with a magnifying glass and a small check mark, for finding questions and drafting helpful replies",
       "accent": "#fb923c"
-    },
-    "remotion-to-hyperframes": {
-      "subject": "two film frames joined by a curved arrow from the left one to the right one, for converting video code",
-      "accent": "#a78bfa"
-    },
-    "reverse-any-video": {
-      "subject": "a film strip with a rewind arrow looping back to a pencil, for rebuilding a video as editable source",
-      "accent": "#a78bfa"
-    },
-    "slideshow": {
-      "subject": "a presentation screen on a stand showing three stacked slide cards with a small pointer dot, for live slideshows",
-      "accent": "#a78bfa"
-    },
-    "style-sampling": {
-      "subject": "a colour swatch fan beside a small film frame with a sparkle, for sampling a video style",
-      "accent": "#a78bfa"
     },
     "async-python-patterns": {
       "subject": "a snake coiled around two overlapping circular arrows, for asynchronous Python with asyncio",

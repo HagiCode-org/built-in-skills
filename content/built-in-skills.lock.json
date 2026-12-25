@@ -1266,39 +1266,6 @@
       "contentHash": "sha256:94694d22ce6dbfc8b3a9eb3fe671e23bf3134205ae6e45fdcea7a64d0a5d54b2"
     },
     {
-      "slug": "hyperframes",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/hyperframes"
-      },
-      "contentHash": "sha256:ee90d166f51e98cb479bd546ddd724ef0071e18ed939539ed432a1d489c311c8"
-    },
-    {
-      "slug": "hyperframes-cli",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/hyperframes-cli"
-      },
-      "contentHash": "sha256:2cc495dd0e2f0417a5e533f83533e71e7600bd8b8f95a6c01c11f1c6d06de003"
-    },
-    {
-      "slug": "hyperframes-registry",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/hyperframes-registry"
-      },
-      "contentHash": "sha256:351b70c924a1b785ce47fdf687ca56700deaddc4296de80d03e4bfd6b22a3375"
-    },
-    {
       "slug": "i18n-review",
       "version": "0.1.0",
       "source": {
@@ -2231,17 +2198,6 @@
       "contentHash": "sha256:b8879ad86db983a03c804dfa0cb28227b42d0453c75687a5771d1f6a8e391083"
     },
     {
-      "slug": "remotion-to-hyperframes",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/remotion-to-hyperframes"
-      },
-      "contentHash": "sha256:c31ab59b6b69e8993e7d4f71176589c8beccbbcb45adfb541db28430e9fb6605"
-    },
-    {
       "slug": "repo-kit-binding",
       "version": "0.1.0",
       "source": {
@@ -2269,17 +2225,6 @@
         "path": "skills/requesting-code-review"
       },
       "contentHash": "sha256:c85b29b0eb93dc419893428bb59469316d9bd5e756b12d2c418c8fa696216082"
-    },
-    {
-      "slug": "reverse-any-video",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/reverse-any-video"
-      },
-      "contentHash": "sha256:622da0950d560dc1d9592de909b7d53939f4342f8365153e276241f4cf09efa1"
     },
     {
       "slug": "roadmap-prioritization",
@@ -2534,17 +2479,6 @@
       "contentHash": "sha256:11576b5640b1242a29061bdf50359d9a014cfddaed71b844a3beac56af56b35b"
     },
     {
-      "slug": "slideshow",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/slideshow"
-      },
-      "contentHash": "sha256:92eabda3d43613508afddad0a4104d01d88bedcd79f13b3083ab23f4301f1af1"
-    },
-    {
       "slug": "solidity-auditor",
       "version": "600716d",
       "source": {
@@ -2681,17 +2615,6 @@
         "path": "content/steam-workshop-publish"
       },
       "contentHash": "sha256:6d5b284571bfc4629c89d27007e0d3b9945e6b9b045f10cd85e1b760e4a2a197"
-    },
-    {
-      "slug": "style-sampling",
-      "version": "78f4432",
-      "source": {
-        "type": "github",
-        "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
-        "path": "skills/style-sampling"
-      },
-      "contentHash": "sha256:94b9c50cb9c2d0f2f8439ce7da5f9cd042b943cce0d1c5cd9bba21628561cb6d"
     },
     {
       "slug": "summarize-report",

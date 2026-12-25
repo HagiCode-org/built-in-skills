@@ -5,7 +5,6 @@
   "icon": "icon.avif",
   "match": {
     "terms": [
-      "hyperframes",
       "remotion",
       "lottie",
       "动效",
@@ -18,7 +17,6 @@
       "explainer video",
       "launch video",
       "render a video",
-      "html to video",
       "make a video",
       "制作视频",
       "动态图形",
@@ -27,13 +25,6 @@
     "minHits": 2
   },
   "skills": [
-    "hyperframes",
-    "hyperframes-cli",
-    "hyperframes-registry",
-    "remotion-to-hyperframes",
-    "reverse-any-video",
-    "slideshow",
-    "style-sampling",
     "cinetic-studio"
   ]
 }
