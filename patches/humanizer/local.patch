@@ -1,8 +1,8 @@
 diff --git a/SKILL.md b/SKILL.md
-index 64965f6..cae07fb 100644
+index 64965f6..55a6ccd 100644
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,10 +1,13 @@
+@@ -1,10 +1,14 @@
  ---
  name: humanizer
  description: |
@@ -11,22 +11,27 @@ index 64965f6..cae07fb 100644
 -  closers, staged openers, forced triads, dashes everywhere, inflated claims, sales
 -  language, stock AI words, bold labels, or filler.
 +  Rewrite AI-sounding English or Chinese text so it reads like the writer without
-+  changing what it says. Required for every Chinese text you write, polish, rewrite,
-+  translate or make more natural (润色, 改写, 改得自然, 去AI味), even when the user does
-+  not mention AI tone: it bundles the mandatory Chinese AI-tone scanner. Also use when
-+  editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers,
-+  staged openers, forced triads, dashes everywhere, inflated claims, sales language,
-+  stock AI words, bold labels, or filler.
++  changing what it says. Required for every English or Chinese document you write or
++  edit (text saved to a file or meant to be published or kept), even when the user does
++  not mention AI tone; for Chinese it bundles the mandatory AI-tone scanner. Chat
++  replies and other direct output don't need it. Also use when the user asks to polish
++  or rewrite text (润色, 改写, 改得自然, 去AI味) or to review prose for AI tells:
++  not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes
++  everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.
  license: MIT
  metadata:
    version: "5.0.2"
-@@ -14,6 +17,10 @@ metadata:
+@@ -14,6 +18,14 @@ metadata:
  
  Rewrite English prose so it sounds like the person who wrote it without changing what they mean. Judge each edit by what it does for the reader. Don't aim for a target word count unless the user or format sets a length limit.
  
++## When to run it
++
++Removing AI tone is a standing requirement for documents, in English and in Chinese. Every document you write or edit for the user (an article, a docs page, a README, release notes, a post or other copy that goes into a file or is meant to be published or kept) gets this pass before you hand it over, whether or not the user asks. Text you only output in the conversation (a reply, an explanation, a status report) does not need it unless the user asks. Check an English document against the patterns below.
++
 +## Chinese text
 +
-+The patterns below are for English. For Chinese, removing AI tone is a standing requirement: every Chinese text you write or edit for the user (an article, a doc, copy, a post, a polish or a translation) gets the pass in [references/ai-tone.md](references/ai-tone.md) before you hand it over, whether or not the user asks. In short: copy the original to a temporary file before editing (`orig=$(mktemp) && cp draft.md "$orig"`), scan with `python3 scripts/ai_tone_scan.py <file>` (or `-` for standard input), fix the hits that should change without waiting, keep every fact (when a 不是A而是B frame denies a real claim A, keep A as its own plain clause instead of deleting it), rescan with `--check --against "$orig"`, which also fails when such a claim was dropped, then deliver the text with the counts before and after. When the `chinese-writing-style` skill is loaded, use it for punctuation, spacing and register as well; it carries the same pass.
++The patterns below are for English. A Chinese document gets the pass in [references/ai-tone.md](references/ai-tone.md) instead. In short: copy the original to a temporary file before editing (`orig=$(mktemp) && cp draft.md "$orig"`), scan with `python3 scripts/ai_tone_scan.py <file>` (or `-` for standard input), fix the hits that should change without waiting, keep every fact (when a 不是A而是B frame denies a real claim A, keep A as its own plain clause instead of deleting it), rescan with `--check --against "$orig"`, which also fails when such a claim was dropped, then deliver the text with the counts before and after. When the `chinese-writing-style` skill is loaded, use it for punctuation, spacing and register as well; it carries the same pass.
 +
  ## Start with the reader
  
