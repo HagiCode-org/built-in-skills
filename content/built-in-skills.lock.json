@@ -1624,7 +1624,7 @@
         "type": "local",
         "path": "content/monospecs"
       },
-      "contentHash": "sha256:91bd766e507bcca85f00e17d37ef3d1d11f009b331aa4bb6ccde34df68dcb523"
+      "contentHash": "sha256:136327741eff196613934d7dbb2430d9f7162b95fb92bb7cd6e204525b0560eb"
     },
     {
       "slug": "multi-agent-patterns",

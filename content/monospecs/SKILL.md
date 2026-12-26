@@ -52,7 +52,7 @@ hagi project monospecs reload --id <project-id>       # reread monospecs.yaml on
 Reorder to put frequently or recently used repositories first and collapse long-inactive ones. Write only after the user explicitly confirms the preview.
 
 1. `hagi monospecs activity --json` gives, for each cloned repository, the last commit time, commits in the last 30 days, uncommitted files and unpushed commits. A repository that is not cloned has no evidence; leave it where it is.
-2. Active repositories first with `collapseToMore` false; long-inactive ones later with `collapseToMore` true. Keep fewer than 10 non-collapsed; when more qualify, keep the most active and put the rest in More.
+2. Active repositories first with `collapseToMore` false; long-inactive ones later with `collapseToMore` true. Keep at most 24 non-collapsed; when more qualify, keep the most active and put the rest in More.
 3. When activity cannot be read, keep the relative order and the existing values.
 4. Show a preview: the evidence per repository, its proposed position and its `collapseToMore` value, then wait for an explicit yes.
 5. After confirmation run `hagi monospecs reorder <paths...>` (the listed repositories move to the front, the rest keep their order) and `hagi monospecs set <path> --collapse-to-more true|false` for each change. Without confirmation, or after a refused change, write nothing.
