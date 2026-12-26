@@ -1,0 +1,12 @@
+{
+  "label": "Arquitectura",
+  "description": "Muestra la jerarquía de componentes o módulos cuando el cambio atraviesa varias capas.",
+  "outcome": "Aclara los límites de responsabilidad entre la UI, los datos y las piezas del flujo de generación de propuestas.",
+  "example": "Ejemplo: ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Arquitectura modular en Design",
+    "summary": "design.md muestra el límite de responsabilidad entre rail, diálogo, selector, vista previa y catálogo.",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Architektur",
+  "description": "Zeigt die Komponenten- oder Modulhierarchie, wenn sich die Änderung über mehrere Ebenen erstreckt.",
+  "outcome": "Macht Verantwortungsgrenzen zwischen UI, Daten und Teilen des Proposal-Generierungsflusses klar.",
+  "example": "Beispiel: ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Modularchitektur im Design",
+    "summary": "design.md zeigt die Verantwortungsgrenzen zwischen Rail, Dialog, Selektor, Vorschau und Katalog.",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

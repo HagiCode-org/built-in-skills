@@ -1,0 +1,12 @@
+{
+  "label": "API 시퀀스",
+  "description": "클라이언트, 컨트롤러, 서비스, 저장소 사이의 호출 순서가 중요할 때 시퀀스 다이어그램을 사용합니다.",
+  "outcome": "비동기 동작, 콜백, 다단계 요청 처리에서 생기는 모호함을 줄여 줍니다.",
+  "example": "예시: User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design 요청 시퀀스",
+    "summary": "design.md는 어떤 변경이 로컬에 머무르고 언제 Generate가 정규화된 directions를 보내는지 보여 줍니다.",
+    "snippet": "sequenceDiagram\n    participant U as 사용자\n    participant D as 대화상자\n    participant P as 미리보기\n    participant G as Generate 동작\n\n    U->>D: 방향에 초점 맞추기\n    U->>D: 스위치 전환\n    D->>P: 미리보기 새로고침\n    U->>G: 생성 확정\n    G->>G: 정규화된 planningDirections 전송"
+  }
+}

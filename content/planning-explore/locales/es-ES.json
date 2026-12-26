@@ -1,0 +1,17 @@
+{
+  "label": "Modo exploración",
+  "description": "Añade una fase específica de investigación del repositorio antes de cerrar el plan.",
+  "outcome": "Tarda un poco más, pero suele producir un plan mejor fundamentado porque revisa primero archivos, patrones y restricciones existentes.",
+  "example": "Ejemplo: revisar el flujo actual de autenticación y sesión antes de decidir si se amplía la solución actual o se crea un módulo nuevo.",
+  "artifacts": "Flujo de generación",
+  "proposalPreview": {
+    "title": "Hallazgos de exploración antes del borrador",
+    "summary": "proposal.md añade un bloque breve de hallazgos para que el alcance se base en archivos y patrones reales.",
+    "snippet": "## Hallazgos del repositorio\n- Los valores por defecto de planningDirections ya se guardan en la entrada de generación.\n- El flujo de escritorio abre esto mediante un diálogo, así que el trabajo de layout debe quedarse dentro del modal.\n- Las plantillas de prompt ya aceptan guías específicas por dirección."
+  },
+  "designPreview": {
+    "title": "Contexto de diseño verificado",
+    "summary": "design.md registra las restricciones detectadas durante la pasada extra por el repositorio.",
+    "snippet": "## Contexto\n- Puntos de entrada verificados: SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- El selector y la vista previa siguen siendo responsabilidad del frontend.\n- Esta mejora no requiere cambios en el contrato del backend."
+  }
+}

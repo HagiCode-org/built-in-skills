@@ -1,0 +1,17 @@
+{
+  "label": "Flux d’interaction",
+  "description": "Utilise un organigramme pour montrer comment les utilisateurs, états ou données traversent la fonctionnalité.",
+  "outcome": "Les comportements en plusieurs étapes deviennent plus faciles à relire qu’avec des paragraphes seuls.",
+  "example": "Exemple : clic sur le bouton -> ouverture de la boîte de dialogue -> sélection de l’orientation -> mise à jour de l’aperçu -> confirmation de la génération.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Flux d’interaction dans Proposal",
+    "summary": "proposal.md visualise comment l’utilisateur atteint et confirme les orientations de planification.",
+    "snippet": "flowchart LR\n    Trigger[Ouvrir le dialogue de planification] --> Focus[Choisir une orientation]\n    Focus --> Toggle[Basculer l’interrupteur]\n    Toggle --> Preview[Prévisualiser proposal et design]\n    Preview --> Confirm[Générer]"
+  },
+  "designPreview": {
+    "title": "Flux d’état dans Design",
+    "summary": "design.md découpe l’interaction en focus, activation et rafraîchissement de l’aperçu.",
+    "snippet": "flowchart TD\n    A[Liste des options] --> B[Orientation focalisée]\n    B --> C[Composeur d’aperçu]\n    A --> D[Changement d’interrupteur]\n    D --> C\n    C --> E[Aperçu proposal.md / design.md]"
+  }
+}

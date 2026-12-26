@@ -1,0 +1,12 @@
+{
+  "label": "アーキテクチャ",
+  "description": "変更が複数レイヤーにまたがる場合に、コンポーネントやモジュールの階層を示します。",
+  "outcome": "UI、データ、提案生成フローの各要素の責務境界が明確になります。",
+  "example": "例: ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane。",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design のモジュール構成",
+    "summary": "design.md では、レール、ダイアログ、セレクター、プレビュー、カタログの責務境界を示します。",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

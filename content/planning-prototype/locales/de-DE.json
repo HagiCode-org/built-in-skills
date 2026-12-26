@@ -1,0 +1,12 @@
+{
+  "label": "Prototyp",
+  "description": "Fügt ein ASCII-Wireframe hinzu, wenn Layout, Hierarchie oder CTA-Platzierung wichtig sind.",
+  "outcome": "Reviewer können die Bildschirmstruktur beurteilen, bevor die eigentliche UI-Umsetzung beginnt.",
+  "example": "Beispiel: Ein geteiltes Dialog-Mockup mit der Auswahlliste links und proposal/design-Vorschauen rechts.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "ASCII-Prototyp im Proposal",
+    "summary": "proposal.md zeigt vor Beginn der Umsetzung das geteilte Dialog-Layout.",
+    "snippet": "+--------------------------------------------------------------+\n| Planungsrichtungen                                            |\n+---------------------------+----------------------------------+\n| Erkundungsmodus           | proposal.md-Vorschau            |\n| Änderungsübersicht        | design.md-Vorschau              |\n| Interaktionsfluss         | Live-Vorschaubereich            |\n+---------------------------+----------------------------------+"
+  }
+}

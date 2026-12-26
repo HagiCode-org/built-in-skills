@@ -1,0 +1,12 @@
+{
+  "label": "架構圖",
+  "description": "當變更跨越多個層級時，用元件或模組層次圖說明結構關係。",
+  "outcome": "可以更清楚地標出 UI、資料層與生成流程之間的職責邊界。",
+  "example": "示例：ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane。",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design 模組架構圖",
+    "summary": "design.md 會說明階段欄、對話框、選擇器、預覽面板與方向目錄之間的職責邊界。",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

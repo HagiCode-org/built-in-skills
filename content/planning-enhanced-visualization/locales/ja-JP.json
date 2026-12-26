@@ -1,0 +1,17 @@
+{
+  "label": "拡張ビジュアル化",
+  "description": "組み込みの visualise スキルで UI のモックアップを描き、ASCII プロトタイプの代わりに visualizer フェンスとして proposal.md に入れます。",
+  "outcome": "レビュー担当者は計画中の画面を描画された図として確認でき、フローやデータモデルは引き続き Mermaid で描かれます。",
+  "example": "例: proposal.md にサインインフォームのモックアップを入れ、対応するセクションを示すキャプションを付けます。",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "提案の UI モックアップ",
+    "summary": "proposal.md に、変更される画面ごとのキャプション付きビジュアルを visualise スキルで追加します。",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*キャプション: サインインフォームは認証情報ごとに 1 つの入力欄と、1 つの主要操作を持ちます。*"
+  },
+  "designPreview": {
+    "title": "設計のビジュアル",
+    "summary": "design.md には、目で判断した方が分かりやすい要素にだけビジュアルを追加します。",
+    "snippet": "*キャプション: サインインフォームは認証情報ごとに 1 つの入力欄と、1 つの主要操作を持ちます。*"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "label": "交互流程",
+  "description": "用流程图展示用户、状态或数据如何在功能中流转。",
+  "outcome": "多步骤流程会比纯文字更直观，评审也更快。",
+  "example": "示例：点击按钮 -> 打开对话框 -> 选择方向 -> 预览刷新 -> 确认生成。",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal 交互流程图",
+    "summary": "proposal.md 会把用户如何进入并确认规划方向画成一张流程图。",
+    "snippet": "flowchart LR\n    Trigger[打开规划方向对话框] --> Focus[选择一个方向]\n    Focus --> Toggle[切换开关]\n    Toggle --> Preview[预览 proposal 和 design]\n    Preview --> Confirm[开始生成]"
+  },
+  "designPreview": {
+    "title": "Design 状态流程",
+    "summary": "design.md 会拆解聚焦、启用与预览刷新的状态流转。",
+    "snippet": "flowchart TD\n    A[左侧选项列表] --> B[当前焦点方向]\n    B --> C[预览组合器]\n    A --> D[开关变化]\n    D --> C\n    C --> E[proposal.md / design.md 预览]"
+  }
+}

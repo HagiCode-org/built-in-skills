@@ -1,0 +1,17 @@
+{
+  "label": "增强可视化",
+  "description": "使用内置的 visualise 技能绘制界面原型，并以 visualizer 围栏写入 proposal.md，取代 ASCII 原型。",
+  "outcome": "评审者可以直接看到规划中的界面效果，包括颜色角色与状态；流程、时序和数据模型仍由 Mermaid 绘制。",
+  "example": "示例：在 proposal.md 中放入登录表单的界面原型，并附上说明它支撑哪个章节的标题。",
+  "artifacts": "proposal.md、design.md",
+  "proposalPreview": {
+    "title": "提案界面原型",
+    "summary": "proposal.md 为每个变更的界面加入一张带说明的可视化图，由 visualise 技能绘制。",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*说明：登录表单每个凭据一个输入框，只有一个主操作。*"
+  },
+  "designPreview": {
+    "title": "设计可视化",
+    "summary": "design.md 只在某个元素更适合凭视觉判断时加入可视化图。",
+    "snippet": "*说明：登录表单每个凭据一个输入框，只有一个主操作。*"
+  }
+}

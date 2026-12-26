@@ -1,0 +1,17 @@
+{
+  "label": "Interaction flow",
+  "description": "Use a flowchart to show how users, states, or data move through the feature.",
+  "outcome": "Multi-step behavior becomes easier to review than with paragraphs alone.",
+  "example": "Example: button click -> dialog opens -> direction selected -> preview updates -> generation confirmed.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal interaction flow",
+    "summary": "proposal.md visualizes how the user reaches and confirms planning directions.",
+    "snippet": "flowchart LR\n    Trigger[Open planning dialog] --> Focus[Choose a direction]\n    Focus --> Toggle[Turn the switch on or off]\n    Toggle --> Preview[Preview proposal and design]\n    Preview --> Confirm[Generate]"
+  },
+  "designPreview": {
+    "title": "Design state flow",
+    "summary": "design.md breaks the interaction into focus, enablement, and preview refresh.",
+    "snippet": "flowchart TD\n    A[Left option list] --> B[Focused direction]\n    B --> C[Preview composer]\n    A --> D[Switch change]\n    D --> C\n    C --> E[proposal.md / design.md preview]"
+  }
+}

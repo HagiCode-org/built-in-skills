@@ -1,0 +1,12 @@
+{
+  "label": "Afficher la portée des référentiels modifiables et de référence",
+  "description": "Ajoute à la proposition une section listant les référentiels confirmés pour cette session, avec leurs chemins et leurs autorisations de modification.",
+  "outcome": "Les relecteurs peuvent vérifier quels référentiels sont modifiables et lesquels sont de référence uniquement, sans avoir à déduire la portée du texte.",
+  "example": "Exemple : proposal.md contient un tableau qui utilise [editable] pour les référentiels modifiables et - pour les référentiels de référence uniquement.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Portée des référentiels",
+    "summary": "proposal.md consigne les chemins et les autorisations confirmés dans un tableau fixe, ou indique explicitement qu’aucune portée de référentiel n’est spécifiée.",
+    "snippet": "## Dépôts concernés\n| Nom du dépôt | Chemin | Autorisation de modification |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "label": "変更マップ",
+  "description": "どのファイルとモジュールを変更するのかを明示し、実装前の段階で範囲を分かりやすくします。",
+  "outcome": "ファイル影響表と責務の整理が加わるため、レビュー担当者がスコープを素早く把握できます。",
+  "example": "例: SessionDetailContent.tsx、PlanningDirectionDialogTrigger.tsx、proposalPlanningDirections.ts を変更理由付きで列挙します。",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal のコード変更表",
+    "summary": "proposal.md では本文の前にコンパクトなファイル影響表を追加します。",
+    "snippet": "| ファイルパス | 変更種別 | 理由 |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | 修正 | ダイアログのレイアウトを再構成する |\n| `PlanningDirectionPreviewPane.tsx` | 修正 | プレビュー文言を多言語化する |"
+  },
+  "designPreview": {
+    "title": "Design の変更インベントリ",
+    "summary": "design.md では影響ファイルを責務と統合ポイントまで展開します。",
+    "snippet": "## 詳細なコード変更一覧\n- PlanningDirectionSelector.tsx: フォーカス状態と有効状態を同期する。\n- PlanningDirectionPreviewPane.tsx: 静的・動的なプレビュー文言をローカライズする。\n- proposalPlanningDirections.ts: 方向ごとのプレビュー例を提供する。"
+  }
+}

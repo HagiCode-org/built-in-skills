@@ -1,0 +1,17 @@
+{
+  "label": "變更地圖",
+  "description": "明確寫出會修改哪些檔案和模組，讓範圍在實作前就清楚可見。",
+  "outcome": "會補上檔案影響表與責任邊界，方便評審快速判斷範圍。",
+  "example": "示例：列出 SessionDetailContent.tsx、PlanningDirectionDialogTrigger.tsx 和 proposalPlanningDirections.ts，並說明各自的修改原因。",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal 程式碼變更表",
+    "summary": "proposal.md 會先給出一個精簡的檔案影響表，再進入正文敘述。",
+    "snippet": "| 檔案路徑 | 變更類型 | 原因 |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | 修改 | 重構對話框版面 |\n| `PlanningDirectionPreviewPane.tsx` | 修改 | 讓預覽文案支援多語言 |"
+  },
+  "designPreview": {
+    "title": "Design 變更清單",
+    "summary": "design.md 會把涉及的檔案進一步展開成職責與整合點說明。",
+    "snippet": "## 詳細程式碼變更清單\n- PlanningDirectionSelector.tsx：保持聚焦狀態與啟用狀態同步。\n- PlanningDirectionPreviewPane.tsx：本地化靜態與動態預覽文案。\n- proposalPlanningDirections.ts：提供方向層級的預覽示例。"
+  }
+}

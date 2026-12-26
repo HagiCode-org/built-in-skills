@@ -1,0 +1,17 @@
+{
+  "label": "Erweiterte Visualisierung",
+  "description": "Zeichnet UI-Mockups mit dem integrierten visualise-Skill und legt sie als visualizer-Blöcke in proposal.md ab, statt ASCII-Prototypen zu verwenden.",
+  "outcome": "Prüfer sehen die geplante Oberfläche als gerenderte Darstellung mit Farbrollen und Zuständen; Abläufe und Datenmodelle bleiben in Mermaid.",
+  "example": "Beispiel: ein Mockup des Anmeldeformulars in proposal.md mit einer Bildunterschrift, die den unterstützten Abschnitt nennt.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "UI-Mockup im Proposal",
+    "summary": "proposal.md erhält für jede geänderte Ansicht eine beschriftete Visualisierung, gezeichnet mit dem visualise-Skill.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Bildunterschrift: Das Anmeldeformular hat ein Feld pro Zugangsdaten und eine Hauptaktion.*"
+  },
+  "designPreview": {
+    "title": "Design-Visualisierung",
+    "summary": "design.md ergänzt eine Visualisierung nur dort, wo ein Element sich besser optisch beurteilen lässt.",
+    "snippet": "*Bildunterschrift: Das Anmeldeformular hat ein Feld pro Zugangsdaten und eine Hauptaktion.*"
+  }
+}

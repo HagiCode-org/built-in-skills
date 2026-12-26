@@ -1,0 +1,17 @@
+{
+  "label": "Explore mode",
+  "description": "Add a dedicated repository investigation pass before the plan is finalized.",
+  "outcome": "The run becomes slower, but usually produces a better grounded plan because it checks existing files, patterns, and constraints first.",
+  "example": "Example: inspect the current auth and session flow before deciding whether to extend it or add a new module.",
+  "artifacts": "Generation workflow",
+  "proposalPreview": {
+    "title": "Exploration findings before drafting",
+    "summary": "proposal.md adds a short findings block so the scope is based on real files and patterns.",
+    "snippet": "## Repository Findings\n- planningDirections defaults already persist at the generation entry.\n- Desktop opens this flow through a dialog trigger, so layout work should stay inside the modal.\n- Prompt templates already support direction-specific guidance."
+  },
+  "designPreview": {
+    "title": "Verified design context",
+    "summary": "design.md records the constraints discovered during the extra repository pass.",
+    "snippet": "## Context\n- Verified entry points: SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- The selector and preview remain frontend-owned.\n- No backend contract change is required for this refinement."
+  }
+}

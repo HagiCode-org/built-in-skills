@@ -1,0 +1,17 @@
+{
+  "label": "探索模式",
+  "description": "在规划定稿前增加一次专门的仓库调查步骤。",
+  "outcome": "生成会更慢一些，但会先核对现有文件、模式和约束，因此结果通常更扎实。",
+  "example": "示例：先梳理当前鉴权与会话流程，再决定是扩展现有实现还是新增模块。",
+  "artifacts": "生成流程",
+  "proposalPreview": {
+    "title": "起草前的探索结论",
+    "summary": "proposal.md 会加入一个简短的仓库发现区块，让范围建立在真实文件和既有模式上。",
+    "snippet": "## 仓库探索结论\n- planningDirections 默认值已经会在生成入口持久化。\n- 桌面端通过对话框触发这条流程，因此布局改动应限定在弹窗内部。\n- Prompt 模板已经支持不同方向的引导。"
+  },
+  "designPreview": {
+    "title": "已核实的设计上下文",
+    "summary": "design.md 会记录这次额外仓库调查中发现的限制和上下文。",
+    "snippet": "## 上下文\n- 已确认入口链路：SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- 选择器与预览仍然由前端侧负责。\n- 这次细化不需要修改后端契约。"
+  }
+}

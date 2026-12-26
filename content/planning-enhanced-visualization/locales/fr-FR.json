@@ -1,0 +1,17 @@
+{
+  "label": "Visualisation enrichie",
+  "description": "Dessine les maquettes d'interface avec la compétence visualise intégrée et les place dans proposal.md sous forme de blocs visualizer, à la place des prototypes ASCII.",
+  "outcome": "Les relecteurs voient l'interface prévue sous forme de visuel rendu, avec rôles de couleur et états ; les flux et modèles de données restent en Mermaid.",
+  "example": "Exemple : une maquette du formulaire de connexion dans proposal.md, avec une légende indiquant la section qu'elle appuie.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "Maquette d'interface de la proposition",
+    "summary": "proposal.md ajoute un visuel légendé de chaque écran modifié, dessiné avec la compétence visualise.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Légende : le formulaire de connexion a un champ par identifiant et une action principale.*"
+  },
+  "designPreview": {
+    "title": "Visuel de conception",
+    "summary": "design.md ajoute un visuel seulement lorsqu'un élément se juge mieux à l'œil.",
+    "snippet": "*Légende : le formulaire de connexion a un champ par identifiant et une action principale.*"
+  }
+}

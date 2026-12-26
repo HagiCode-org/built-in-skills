@@ -1,0 +1,12 @@
+{
+  "label": "顯示可編輯與參考倉庫範圍",
+  "description": "在 proposal 中新增一個章節，列出目前會話已確認的倉庫、路徑與編輯權限。",
+  "outcome": "審查者無需從文字敘述中推斷範圍，即可確認哪些倉庫可編輯、哪些倉庫僅供參考。",
+  "example": "示例：proposal.md 僅包含一個倉庫表格，用 [editable] 標記可編輯倉庫，用 - 標記僅參考倉庫。",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "涉及倉庫",
+    "summary": "proposal.md 以固定表格記錄已確認的路徑與權限；若沒有倉庫範圍，則會明確說明。",
+    "snippet": "## 涉及倉庫\n| 倉庫名稱 | 路徑 | 編輯權限 |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "label": "探索模式",
+  "description": "在規劃定稿前增加一次專門的倉庫調查步驟。",
+  "outcome": "生成會稍慢一些，但會先核對現有檔案、模式與限制，因此結果通常更紮實。",
+  "example": "示例：先梳理目前的驗證與工作階段流程，再決定是擴充既有實作還是新增模組。",
+  "artifacts": "生成流程",
+  "proposalPreview": {
+    "title": "起草前的探索結論",
+    "summary": "proposal.md 會加入一個簡短的倉庫發現區塊，讓範圍建立在真實檔案與既有模式上。",
+    "snippet": "## 倉庫探索結論\n- planningDirections 預設值已經會在生成入口持久化。\n- 桌面端透過對話框觸發這條流程，因此版面改動應限定在彈窗內部。\n- Prompt 模板已經支援不同方向的引導。"
+  },
+  "designPreview": {
+    "title": "已核實的設計上下文",
+    "summary": "design.md 會記錄這次額外倉庫調查中發現的限制與上下文。",
+    "snippet": "## 上下文\n- 已確認入口鏈路：SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- 選擇器與預覽仍然由前端側負責。\n- 這次細化不需要修改後端契約。"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Secuencia API",
+  "description": "Usa un diagrama de secuencia cuando importa el orden de llamadas entre cliente, controlador, servicio y persistencia.",
+  "outcome": "Reduce la ambigüedad en acciones asíncronas, callbacks y manejo de solicitudes en varios pasos.",
+  "example": "Ejemplo: User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Secuencia de petición en Design",
+    "summary": "design.md muestra cuándo los cambios se quedan en local y cuándo Generate envía las directions normalizadas.",
+    "snippet": "sequenceDiagram\n    participant U as Usuario\n    participant D as Diálogo\n    participant P as Vista previa\n    participant G as Acción Generate\n\n    U->>D: Enfocar una dirección\n    U->>D: Cambiar el interruptor\n    D->>P: Refrescar la vista previa\n    U->>G: Confirmar la generación\n    G->>G: Enviar planningDirections normalizadas"
+  }
+}

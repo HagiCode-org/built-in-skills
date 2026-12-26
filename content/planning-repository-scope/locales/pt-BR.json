@@ -1,0 +1,12 @@
+{
+  "label": "Mostrar o escopo dos repositórios editáveis e de referência",
+  "description": "Adiciona à proposta uma seção que lista os repositórios confirmados para esta sessão, incluindo caminhos e permissões de edição.",
+  "outcome": "Os revisores podem verificar quais repositórios são editáveis e quais são somente de referência, sem precisar inferir o escopo a partir do texto.",
+  "example": "Exemplo: proposal.md tem uma tabela que usa [editable] para repositórios com permissão de escrita e - para repositórios somente de referência.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Escopo dos repositórios",
+    "summary": "O proposal.md registra os caminhos e as permissões confirmados em uma tabela fixa ou indica explicitamente que nenhum escopo de repositório foi especificado.",
+    "snippet": "## Repositórios no escopo\n| Nome do repositório | Caminho | Permissão de edição |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "API-Sequenz",
+  "description": "Verwendet ein Sequenzdiagramm, wenn die Aufrufreihenfolge zwischen Client, Controller, Service und Persistenz wichtig ist.",
+  "outcome": "Reduziert Unklarheiten bei asynchronen Aktionen, Callbacks und mehrstufiger Request-Verarbeitung.",
+  "example": "Beispiel: User -> Dialog -> Vorschauaktualisierung -> Generierungsaktion -> normalisierte planningDirections-Nutzlast.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Request-Sequenz im Design",
+    "summary": "design.md zeigt, wann Änderungen lokal bleiben und wann Generate normalisierte directions sendet.",
+    "snippet": "sequenceDiagram\n    participant U as Benutzer\n    participant D as Dialog\n    participant P as Vorschau\n    participant G as Generate-Aktion\n\n    U->>D: Richtung fokussieren\n    U->>D: Schalter umlegen\n    D->>P: Vorschau aktualisieren\n    U->>G: Generierung bestätigen\n    G->>G: Normalisierte planningDirections senden"
+  }
+}

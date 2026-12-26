@@ -1,0 +1,17 @@
+{
+  "label": "Visualización mejorada",
+  "description": "Dibuja maquetas de la interfaz con la habilidad visualise integrada y las coloca en proposal.md como bloques visualizer, en lugar de prototipos ASCII.",
+  "outcome": "Los revisores ven la interfaz planificada como visualización renderizada, con roles de color y estados; los flujos y modelos de datos siguen en Mermaid.",
+  "example": "Ejemplo: una maqueta del formulario de inicio de sesión en proposal.md, con un pie que indica la sección que respalda.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "Maqueta de la interfaz en la propuesta",
+    "summary": "proposal.md añade una visualización con pie de foto de cada pantalla modificada, dibujada con la habilidad visualise.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Pie de foto: el formulario de inicio de sesión tiene un campo por credencial y una acción principal.*"
+  },
+  "designPreview": {
+    "title": "Visualización de diseño",
+    "summary": "design.md añade una visualización solo cuando un elemento se juzga mejor a simple vista.",
+    "snippet": "*Pie de foto: el formulario de inicio de sesión tiene un campo por credencial y una acción principal.*"
+  }
+}

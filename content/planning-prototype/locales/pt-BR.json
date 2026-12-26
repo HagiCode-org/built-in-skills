@@ -1,0 +1,12 @@
+{
+  "label": "Protótipo",
+  "description": "Adiciona um wireframe ASCII quando layout, hierarquia ou posição do CTA importam.",
+  "outcome": "Os revisores podem avaliar a estrutura da tela antes de começar a implementação real da interface.",
+  "example": "Exemplo: uma maquete de diálogo dividido com a lista de opções à esquerda e as prévias de proposal/design à direita.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Protótipo ASCII em Proposal",
+    "summary": "proposal.md mostra o layout do diálogo dividido antes do início da implementação.",
+    "snippet": "+--------------------------------------------------------------+\n| Direções de planejamento                                      |\n+---------------------------+----------------------------------+\n| Modo de exploração        | Prévia de proposal.md           |\n| Mapa de mudanças          | Prévia de design.md             |\n| Fluxo de interação        | Área de prévia                  |\n+---------------------------+----------------------------------+"
+  }
+}

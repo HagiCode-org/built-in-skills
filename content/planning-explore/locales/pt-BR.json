@@ -1,0 +1,17 @@
+{
+  "label": "Modo de exploração",
+  "description": "Adiciona uma etapa dedicada de investigação do repositório antes de fechar o plano.",
+  "outcome": "Leva um pouco mais de tempo, mas geralmente produz um plano mais bem fundamentado porque verifica primeiro arquivos, padrões e restrições existentes.",
+  "example": "Exemplo: revisar o fluxo atual de autenticação e sessão antes de decidir se a solução atual deve ser estendida ou se um novo módulo deve ser criado.",
+  "artifacts": "Fluxo de geração",
+  "proposalPreview": {
+    "title": "Achados de exploração antes do rascunho",
+    "summary": "proposal.md adiciona um bloco curto de achados para que o escopo se apoie em arquivos e padrões reais.",
+    "snippet": "## Achados do repositório\n- Os padrões de planningDirections já são persistidos na entrada de geração.\n- O fluxo desktop abre isso por um diálogo, então o trabalho de layout deve ficar dentro do modal.\n- Os templates de prompt já suportam orientação específica por direção."
+  },
+  "designPreview": {
+    "title": "Contexto de design verificado",
+    "summary": "design.md registra as restrições encontradas durante a passada extra pelo repositório.",
+    "snippet": "## Contexto\n- Pontos de entrada verificados: SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- Seletor e prévia continuam sob responsabilidade do frontend.\n- Este refinamento não exige mudança de contrato no backend."
+  }
+}

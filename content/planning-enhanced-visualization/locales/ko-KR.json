@@ -1,0 +1,17 @@
+{
+  "label": "확장 시각화",
+  "description": "내장 visualise 스킬로 UI 목업을 그려 ASCII 프로토타입 대신 visualizer 펜스로 proposal.md에 넣습니다.",
+  "outcome": "검토자는 계획된 화면을 렌더링된 시각 자료로 보고, 흐름과 데이터 모델은 Mermaid로 계속 그립니다.",
+  "example": "예: proposal.md에 로그인 폼 목업을 넣고, 뒷받침하는 섹션을 밝히는 캡션을 붙입니다.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "제안서 UI 목업",
+    "summary": "proposal.md에 변경되는 화면마다 캡션이 달린 시각 자료를 visualise 스킬로 추가합니다.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*캡션: 로그인 폼은 자격 증명마다 입력란 하나와 기본 동작 하나를 가집니다.*"
+  },
+  "designPreview": {
+    "title": "설계 시각 자료",
+    "summary": "design.md에는 눈으로 판단하는 편이 쉬운 요소에만 시각 자료를 추가합니다.",
+    "snippet": "*캡션: 로그인 폼은 자격 증명마다 입력란 하나와 기본 동작 하나를 가집니다.*"
+  }
+}

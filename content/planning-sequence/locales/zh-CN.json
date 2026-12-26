@@ -1,0 +1,12 @@
+{
+  "label": "API 时序",
+  "description": "当客户端、控制器、服务与持久化之间的调用顺序很关键时，用时序图表达。",
+  "outcome": "能减少异步动作、回调和多步骤请求处理中的歧义。",
+  "example": "示例：User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload。",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design 请求时序图",
+    "summary": "design.md 会说明哪些变化只在本地生效，何时点击 Generate 才会发送归一化后的 directions。",
+    "snippet": "sequenceDiagram\n    participant U as 用户\n    participant D as 对话框\n    participant P as 预览面板\n    participant G as 生成动作\n\n    U->>D: 聚焦一个方向\n    U->>D: 切换开关\n    D->>P: 刷新预览区块\n    U->>G: 确认生成\n    G->>G: 发送归一化 planningDirections"
+  }
+}

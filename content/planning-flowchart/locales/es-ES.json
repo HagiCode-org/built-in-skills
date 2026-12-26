@@ -1,0 +1,17 @@
+{
+  "label": "Flujo de interacción",
+  "description": "Usa un diagrama de flujo para mostrar cómo se mueven los usuarios, estados o datos por la funcionalidad.",
+  "outcome": "Los comportamientos de varios pasos se entienden mejor que con párrafos solamente.",
+  "example": "Ejemplo: clic en botón -> se abre el diálogo -> se elige la dirección -> se actualiza la vista previa -> se confirma la generación.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Flujo de interacción en Proposal",
+    "summary": "proposal.md visualiza cómo el usuario llega a las direcciones de planificación y las confirma.",
+    "snippet": "flowchart LR\n    Trigger[Abrir diálogo de planificación] --> Focus[Elegir una dirección]\n    Focus --> Toggle[Cambiar el interruptor]\n    Toggle --> Preview[Revisar proposal y design]\n    Preview --> Confirm[Generar]"
+  },
+  "designPreview": {
+    "title": "Flujo de estado en Design",
+    "summary": "design.md divide la interacción en foco, activación y refresco de la vista previa.",
+    "snippet": "flowchart TD\n    A[Lista de opciones] --> B[Dirección enfocada]\n    B --> C[Compositor de vista previa]\n    A --> D[Cambio del interruptor]\n    D --> C\n    C --> E[Vista previa de proposal.md / design.md]"
+  }
+}

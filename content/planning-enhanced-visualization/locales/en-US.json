@@ -1,0 +1,17 @@
+{
+  "label": "Enhanced visualization",
+  "description": "Draw UI mockups with the built-in visualise skill and place them in proposal.md as visualizer fences, instead of ASCII prototypes.",
+  "outcome": "Reviewers see the planned interface as a rendered visual, with colour roles and states, while Mermaid keeps the flows and data models.",
+  "example": "Example: a sign-in form mockup in proposal.md, captioned with the section it supports.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "Proposal UI mockup",
+    "summary": "proposal.md adds a captioned visual of each changed screen, drawn with the visualise skill.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Caption: the sign-in form has one field per credential and one primary action.*"
+  },
+  "designPreview": {
+    "title": "Design visual",
+    "summary": "design.md adds a visual only where an element is easier to judge by eye.",
+    "snippet": "*Caption: the sign-in form has one field per credential and one primary action.*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Umfang der bearbeitbaren Repositorys und Referenzrepositorys anzeigen",
+  "description": "Fügt dem Vorschlag einen Abschnitt hinzu, der die für diese Sitzung bestätigten Repositorys mit Pfaden und Bearbeitungsberechtigungen auflistet.",
+  "outcome": "Prüfende können bearbeitbare und rein referenzierende Repositorys überprüfen, ohne den Umfang aus Fließtext ableiten zu müssen.",
+  "example": "Beispiel: proposal.md enthält eine Tabelle, die [editable] für beschreibbare Repositorys und - für reine Referenz-Repositorys verwendet.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Repository-Umfang",
+    "summary": "proposal.md hält bestätigte Pfade und Berechtigungen in einer festen Tabelle fest oder gibt ausdrücklich an, dass kein Repository-Umfang angegeben ist.",
+    "snippet": "## Repositorys im Umfang\n| Repositoryname | Pfad | Bearbeitungsberechtigung |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Show editable and reference repository scope",
+  "description": "Add one proposal section listing repositories confirmed for this session, including paths and edit permissions.",
+  "outcome": "Reviewers can verify editable and reference-only repositories without inferring scope from prose.",
+  "example": "Example: proposal.md has one table using [editable] for writable repositories and - for reference-only repositories.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Repository scope",
+    "summary": "proposal.md records confirmed paths and permissions in one fixed table, or explicitly states that no repository scope is specified.",
+    "snippet": "## Repositories in Scope\n| Repository | Path | Edit Permission |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

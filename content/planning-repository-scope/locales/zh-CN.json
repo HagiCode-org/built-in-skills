@@ -1,0 +1,12 @@
+{
+  "label": "显示编辑和参考仓库范围",
+  "description": "在 proposal 中增加一个章节，列出当前会话已确认的仓库、路径和编辑权限。",
+  "outcome": "评审无需从文字中推断范围，即可确认哪些仓库可编辑、哪些仓库仅供参考。",
+  "example": "示例：proposal.md 仅包含一个仓库表格，用 [editable] 标记可编辑仓库，用 - 标记仅参考仓库。",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "涉及仓库",
+    "summary": "proposal.md 用固定表格记录已确认的路径和权限；没有仓库范围时会明确说明。",
+    "snippet": "## 涉及仓库\n| 仓库名称 | 路径 | 编辑权限 | 用途 |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] | 当前变更上下文 |\n| `core` | `repos/hagicode-core` | - | 当前变更上下文 |"
+  }
+}

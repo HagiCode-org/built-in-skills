@@ -1,0 +1,17 @@
+{
+  "label": "Visualização aprimorada",
+  "description": "Desenha maquetes de interface com a skill visualise integrada e as coloca em proposal.md como blocos visualizer, no lugar de protótipos em ASCII.",
+  "outcome": "Os revisores veem a interface planejada como visual renderizado, com papéis de cor e estados; fluxos e modelos de dados continuam em Mermaid.",
+  "example": "Exemplo: uma maquete do formulário de login em proposal.md, com legenda indicando a seção que ela sustenta.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "Maquete de UI da proposta",
+    "summary": "proposal.md adiciona um visual com legenda de cada tela alterada, desenhado com a skill visualise.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Legenda: o formulário de login tem um campo por credencial e uma ação principal.*"
+  },
+  "designPreview": {
+    "title": "Visual de design",
+    "summary": "design.md adiciona um visual somente quando um elemento é mais fácil de avaliar a olho.",
+    "snippet": "*Legenda: o formulário de login tem um campo por credencial e uma ação principal.*"
+  }
+}

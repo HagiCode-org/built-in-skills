@@ -1,0 +1,12 @@
+{
+  "label": "Prototype",
+  "description": "Ajoute une maquette ASCII lorsque la mise en page, la hiérarchie ou l’emplacement du CTA sont importants.",
+  "outcome": "Les relecteurs peuvent juger la structure de l’écran avant le début de l’implémentation réelle de l’interface.",
+  "example": "Exemple : une maquette de boîte de dialogue en deux colonnes avec la liste des options à gauche et les aperçus proposal/design à droite.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Prototype ASCII dans Proposal",
+    "summary": "proposal.md montre la disposition du dialogue scindé avant le début de l’implémentation.",
+    "snippet": "+--------------------------------------------------------------+\n| Orientations de planification                                 |\n+---------------------------+----------------------------------+\n| Mode exploration          | Aperçu proposal.md              |\n| Carte des changements     | Aperçu design.md                |\n| Flux d’interaction        | Zone d’aperçu                   |\n+---------------------------+----------------------------------+"
+  }
+}

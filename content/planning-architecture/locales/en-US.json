@@ -1,0 +1,12 @@
+{
+  "label": "Architecture",
+  "description": "Show the component or module hierarchy when the change spans several layers.",
+  "outcome": "Clarifies ownership boundaries between UI, data, and proposal-generation flow pieces.",
+  "example": "Example: ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design module architecture",
+    "summary": "design.md shows the ownership boundary between rail, dialog, selector, preview, and catalog.",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

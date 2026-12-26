@@ -1,0 +1,12 @@
+{
+  "label": "API 時序",
+  "description": "當用戶端、控制器、服務與持久化之間的呼叫順序很關鍵時，用時序圖表達。",
+  "outcome": "能降低非同步動作、回呼與多步驟請求處理中的歧義。",
+  "example": "示例：User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload。",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design 請求時序圖",
+    "summary": "design.md 會說明哪些變化只在本地生效，何時點擊 Generate 才會送出正規化後的 directions。",
+    "snippet": "sequenceDiagram\n    participant U as 使用者\n    participant D as 對話框\n    participant P as 預覽面板\n    participant G as 生成動作\n\n    U->>D: 聚焦一個方向\n    U->>D: 切換開關\n    D->>P: 刷新預覽區塊\n    U->>G: 確認生成\n    G->>G: 發送正規化 planningDirections"
+  }
+}

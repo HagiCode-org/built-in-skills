@@ -1,0 +1,17 @@
+{
+  "label": "Änderungsübersicht",
+  "description": "Beschreibt genau, welche Dateien und Module geändert werden, damit der Umfang früh sichtbar ist.",
+  "outcome": "Ergänzt Dateiauswirkungstabellen und eine klarere Verantwortungsübersicht, damit Reviewer den Umfang schneller einschätzen können.",
+  "example": "Beispiel: SessionDetailContent.tsx, PlanningDirectionDialogTrigger.tsx und proposalPlanningDirections.ts samt Änderungsgrund auflisten.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Code-Änderungstabelle im Proposal",
+    "summary": "proposal.md ergänzt vor dem Fließtext eine kompakte Dateiauswirkungstabelle.",
+    "snippet": "| Dateipfad | Änderungstyp | Grund |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | Ändern | Dialog-Layout umbauen |\n| `PlanningDirectionPreviewPane.tsx` | Ändern | Vorschautexte lokalisieren |"
+  },
+  "designPreview": {
+    "title": "Änderungsinventar im Design",
+    "summary": "design.md erweitert die betroffenen Dateien um Verantwortlichkeiten und Integrationspunkte.",
+    "snippet": "## Detailliertes Änderungsinventar\n- PlanningDirectionSelector.tsx: Fokus und Aktivierung synchron halten.\n- PlanningDirectionPreviewPane.tsx: Statische und dynamische Vorschautexte lokalisieren.\n- proposalPlanningDirections.ts: Richtungsbezogene Vorschaubeispiele liefern."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "label": "Расширенная визуализация",
+  "description": "Рисует макеты интерфейса встроенным навыком visualise и размещает их в proposal.md как блоки visualizer вместо ASCII-прототипов.",
+  "outcome": "Рецензенты видят запланированный интерфейс как отрисованное изображение с цветовыми ролями и состояниями; потоки и модели данных остаются в Mermaid.",
+  "example": "Пример: макет формы входа в proposal.md с подписью, указывающей поддерживаемый раздел.",
+  "artifacts": "proposal.md, design.md",
+  "proposalPreview": {
+    "title": "Макет интерфейса в предложении",
+    "summary": "proposal.md получает подписанную визуализацию каждого изменяемого экрана, нарисованную навыком visualise.",
+    "snippet": "```visualizer\n<svg width=\"100%\" viewBox=\"0 0 680 120\">\n  <rect x=\"0.5\" y=\"0.5\" width=\"679\" height=\"119\" rx=\"8\" style=\"fill: var(--background); stroke: var(--border); stroke-width: 0.5\"/>\n  <text x=\"24\" y=\"40\" style=\"fill: var(--foreground); font-size: 14px; font-weight: 500\">Sign in</text>\n  <rect x=\"24\" y=\"60\" width=\"632\" height=\"36\" rx=\"4\" style=\"fill: var(--color-background-secondary); stroke: var(--border); stroke-width: 0.5\"/>\n</svg>\n```\n*Подпись: форма входа содержит одно поле на каждые учётные данные и одно основное действие.*"
+  },
+  "designPreview": {
+    "title": "Визуализация дизайна",
+    "summary": "design.md добавляет визуализацию только там, где элемент проще оценить на глаз.",
+    "snippet": "*Подпись: форма входа содержит одно поле на каждые учётные данные и одно основное действие.*"
+  }
+}

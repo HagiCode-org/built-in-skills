@@ -1,0 +1,17 @@
+{
+  "label": "Erkundungsmodus",
+  "description": "Fügt vor der Finalisierung des Plans eine gezielte Repository-Analyse hinzu.",
+  "outcome": "Dauert etwas länger, liefert aber meist einen besser fundierten Plan, weil vorhandene Dateien, Muster und Randbedingungen zuerst geprüft werden.",
+  "example": "Beispiel: Zuerst den aktuellen Auth- und Sitzungsablauf untersuchen und dann entscheiden, ob die bestehende Lösung erweitert oder ein neues Modul eingeführt wird.",
+  "artifacts": "Generierungsablauf",
+  "proposalPreview": {
+    "title": "Erkundungsergebnisse vor dem Entwurf",
+    "summary": "proposal.md erhält einen kurzen Erkenntnisblock, damit der Umfang auf realen Dateien und Mustern basiert.",
+    "snippet": "## Repository-Erkenntnisse\n- planningDirections-Standardwerte werden bereits am Generierungseinstieg gespeichert.\n- Der Desktop-Fluss öffnet dies über einen Dialog-Trigger, daher sollte Layout-Arbeit im Modal bleiben.\n- Prompt-Vorlagen unterstützen bereits richtungsspezifische Hinweise."
+  },
+  "designPreview": {
+    "title": "Verifizierter Designkontext",
+    "summary": "design.md hält die Einschränkungen fest, die beim zusätzlichen Repository-Durchlauf gefunden wurden.",
+    "snippet": "## Kontext\n- Bestätigte Einstiegspunkte: SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- Selektor und Vorschau bleiben im Frontend.\n- Für diese Verfeinerung ist keine Backend-Vertragsänderung nötig."
+  }
+}

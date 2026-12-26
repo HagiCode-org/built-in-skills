@@ -1,0 +1,17 @@
+{
+  "label": "Mode exploration",
+  "description": "Ajoute une étape dédiée d’analyse du dépôt avant de finaliser le plan.",
+  "outcome": "C’est un peu plus lent, mais le plan est généralement mieux fondé car les fichiers, schémas et contraintes existants sont vérifiés en amont.",
+  "example": "Exemple : examiner d’abord le flux actuel d’authentification et de session avant de décider s’il faut l’étendre ou créer un nouveau module.",
+  "artifacts": "Flux de génération",
+  "proposalPreview": {
+    "title": "Résultats d’exploration avant rédaction",
+    "summary": "proposal.md ajoute un court bloc de constats afin que le périmètre repose sur de vrais fichiers et schémas.",
+    "snippet": "## Constats sur le dépôt\n- Les valeurs par défaut de planningDirections sont déjà stockées à l’entrée de génération.\n- Le flux desktop ouvre ceci via un dialogue, donc le travail de layout doit rester dans la modale.\n- Les modèles de prompt prennent déjà en charge des consignes spécifiques par orientation."
+  },
+  "designPreview": {
+    "title": "Contexte de design vérifié",
+    "summary": "design.md consigne les contraintes relevées pendant le passage supplémentaire dans le dépôt.",
+    "snippet": "## Contexte\n- Points d’entrée vérifiés : SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- Le sélecteur et l’aperçu restent côté frontend.\n- Ce raffinement ne nécessite aucun changement du contrat backend."
+  }
+}

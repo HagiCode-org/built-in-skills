@@ -1,0 +1,17 @@
+{
+  "label": "Fluxo de interação",
+  "description": "Usa um fluxograma para mostrar como usuários, estados ou dados percorrem a funcionalidade.",
+  "outcome": "Comportamentos com várias etapas ficam mais fáceis de revisar do que apenas com parágrafos.",
+  "example": "Exemplo: clique no botão -> diálogo abre -> direção selecionada -> prévia atualizada -> geração confirmada.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Fluxo de interação em Proposal",
+    "summary": "proposal.md visualiza como o usuário chega às direções de planejamento e as confirma.",
+    "snippet": "flowchart LR\n    Trigger[Abrir diálogo de planejamento] --> Focus[Escolher uma direção]\n    Focus --> Toggle[Alternar o switch]\n    Toggle --> Preview[Pré-visualizar proposal e design]\n    Preview --> Confirm[Gerar]"
+  },
+  "designPreview": {
+    "title": "Fluxo de estado em Design",
+    "summary": "design.md divide a interação em foco, habilitação e atualização da prévia.",
+    "snippet": "flowchart TD\n    A[Lista de opções à esquerda] --> B[Direção em foco]\n    B --> C[Compositor de prévia]\n    A --> D[Mudança do switch]\n    D --> C\n    C --> E[Prévia de proposal.md / design.md]"
+  }
+}

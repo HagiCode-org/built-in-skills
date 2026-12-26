@@ -1,0 +1,12 @@
+{
+  "label": "Архитектура",
+  "description": "Показывает иерархию компонентов или модулей, когда изменение затрагивает несколько слоёв.",
+  "outcome": "Чётче показывает границы ответственности между UI, данными и частями потока генерации предложения.",
+  "example": "Пример: ProposalStageRail -> PlanningDirectionDialogTrigger -> PlanningDirectionSelector -> PlanningDirectionPreviewPane.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Модульная архитектура в Design",
+    "summary": "design.md показывает границы ответственности между rail, диалогом, селектором, предпросмотром и каталогом.",
+    "snippet": "flowchart LR\n    Rail[ProposalStageRail] --> Trigger[PlanningDirectionDialogTrigger]\n    Trigger --> Selector[PlanningDirectionSelector]\n    Trigger --> Preview[PlanningDirectionPreviewPane]\n    Selector --> Catalog[proposalPlanningDirections.ts]\n    Preview --> Catalog"
+  }
+}

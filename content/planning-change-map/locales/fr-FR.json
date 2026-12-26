@@ -1,0 +1,17 @@
+{
+  "label": "Carte des changements",
+  "description": "Précise quels fichiers et modules seront modifiés afin que le périmètre soit clair avant l’implémentation.",
+  "outcome": "Ajoute des tableaux d’impact par fichier et une répartition des responsabilités plus lisible pour accélérer la revue.",
+  "example": "Exemple : lister SessionDetailContent.tsx, PlanningDirectionDialogTrigger.tsx et proposalPlanningDirections.ts avec la raison de chaque modification.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Table des changements de code dans Proposal",
+    "summary": "proposal.md ajoute une table compacte d’impact fichier avant le texte narratif.",
+    "snippet": "| Chemin du fichier | Type de changement | Pourquoi |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | Modifier | Refaire la mise en page du dialogue |\n| `PlanningDirectionPreviewPane.tsx` | Modifier | Localiser les textes d’aperçu |"
+  },
+  "designPreview": {
+    "title": "Inventaire des changements dans Design",
+    "summary": "design.md développe les fichiers touchés en responsabilités et points d’intégration.",
+    "snippet": "## Inventaire détaillé des changements\n- PlanningDirectionSelector.tsx : garder le focus et l’activation synchronisés.\n- PlanningDirectionPreviewPane.tsx : localiser les textes d’aperçu statiques et dynamiques.\n- proposalPlanningDirections.ts : fournir des exemples d’aperçu par orientation."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "label": "탐색 모드",
+  "description": "계획을 확정하기 전에 저장소를 조사하는 전용 단계를 추가합니다.",
+  "outcome": "조금 더 느려지지만 기존 파일, 패턴, 제약을 먼저 확인하므로 보통 더 근거 있는 계획이 나옵니다.",
+  "example": "예시: 현재 인증 및 세션 흐름을 먼저 살펴본 뒤 기존 구현을 확장할지 새 모듈을 추가할지 결정합니다.",
+  "artifacts": "생성 흐름",
+  "proposalPreview": {
+    "title": "초안 작성 전 탐색 결과",
+    "summary": "proposal.md에 짧은 조사 결과 블록을 추가해 실제 파일과 패턴에 기반해 범위를 잡습니다.",
+    "snippet": "## 저장소 조사 결과\n- planningDirections 기본값은 생성 진입점에서 이미 저장됩니다.\n- 데스크톱 흐름은 이 기능을 대화상자로 열기 때문에 레이아웃 작업은 모달 안에 머물러야 합니다.\n- 프롬프트 템플릿은 이미 방향별 가이드를 지원합니다."
+  },
+  "designPreview": {
+    "title": "검증된 설계 컨텍스트",
+    "summary": "design.md에는 추가 저장소 조사에서 발견한 제약이 기록됩니다.",
+    "snippet": "## 컨텍스트\n- 확인된 진입점: SessionDetailContent -> ProposalStageRail -> PlanningDirectionDialogTrigger\n- 선택기와 미리보기는 계속 프런트엔드 책임입니다.\n- 이번 개선에는 백엔드 계약 변경이 필요하지 않습니다."
+  }
+}

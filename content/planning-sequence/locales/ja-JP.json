@@ -1,0 +1,12 @@
+{
+  "label": "API シーケンス",
+  "description": "クライアント、コントローラー、サービス、永続化の呼び出し順が重要な場合にシーケンス図を使います。",
+  "outcome": "非同期処理、コールバック、複数段階のリクエスト処理における曖昧さを減らします。",
+  "example": "例: User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload。",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design のリクエスト時系列",
+    "summary": "design.md では、変更がローカルに留まるタイミングと、Generate が正規化済み directions を送るタイミングを示します。",
+    "snippet": "sequenceDiagram\n    participant U as ユーザー\n    participant D as ダイアログ\n    participant P as プレビュー\n    participant G as Generate 操作\n\n    U->>D: 方向にフォーカスする\n    U->>D: スイッチを切り替える\n    D->>P: プレビューを更新する\n    U->>G: 生成を確定する\n    G->>G: 正規化した planningDirections を送信する"
+  }
+}

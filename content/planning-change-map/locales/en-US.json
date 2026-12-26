@@ -1,0 +1,17 @@
+{
+  "label": "Change map",
+  "description": "Spell out which files and modules will change so the scope is obvious before implementation.",
+  "outcome": "Adds file impact tables and a clearer ownership map so reviewers can estimate the scope quickly.",
+  "example": "Example: list SessionDetailContent.tsx, PlanningDirectionDialogTrigger.tsx, and proposalPlanningDirections.ts with the reason for each change.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal code change table",
+    "summary": "proposal.md adds a compact file impact table before the narrative sections.",
+    "snippet": "| File Path | Change Type | Why |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | Modify | Rebuild the dialog layout |\n| `PlanningDirectionPreviewPane.tsx` | Modify | Localize preview rendering |"
+  },
+  "designPreview": {
+    "title": "Design change inventory",
+    "summary": "design.md expands the touched files into responsibilities and integration points.",
+    "snippet": "## Detailed Code Change Inventory\n- PlanningDirectionSelector.tsx: keep focus and enablement in sync.\n- PlanningDirectionPreviewPane.tsx: localize static and dynamic preview copy.\n- proposalPlanningDirections.ts: provide direction-specific preview examples."
+  }
+}

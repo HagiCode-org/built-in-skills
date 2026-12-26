@@ -1,0 +1,17 @@
+{
+  "label": "インタラクションフロー",
+  "description": "ユーザー、状態、データが機能の中をどう流れるかをフローチャートで示します。",
+  "outcome": "複数ステップの挙動を文章だけよりも直感的に確認できます。",
+  "example": "例: ボタンクリック -> ダイアログを開く -> 方向を選択 -> プレビュー更新 -> 生成を確定。",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal の操作フロー",
+    "summary": "proposal.md では、ユーザーが計画方向に到達して確定する流れを可視化します。",
+    "snippet": "flowchart LR\n    Trigger[計画ダイアログを開く] --> Focus[方向を選ぶ]\n    Focus --> Toggle[スイッチを切り替える]\n    Toggle --> Preview[proposal と design を確認する]\n    Preview --> Confirm[生成する]"
+  },
+  "designPreview": {
+    "title": "Design の状態フロー",
+    "summary": "design.md では、フォーカス、有効化、プレビュー更新の流れを分解します。",
+    "snippet": "flowchart TD\n    A[左側のオプション一覧] --> B[現在のフォーカス方向]\n    B --> C[プレビュー合成器]\n    A --> D[スイッチ変更]\n    D --> C\n    C --> E[proposal.md / design.md プレビュー]"
+  }
+}

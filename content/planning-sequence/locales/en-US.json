@@ -1,0 +1,12 @@
+{
+  "label": "API sequence",
+  "description": "Use a sequence diagram when call order between client, controller, service, and persistence matters.",
+  "outcome": "Reduces ambiguity for async actions, callbacks, and multi-step request handling.",
+  "example": "Example: User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Design request sequence",
+    "summary": "design.md shows when changes stay local and when Generate sends normalized directions.",
+    "snippet": "sequenceDiagram\n    participant U as User\n    participant D as Dialog\n    participant P as Preview Pane\n    participant G as Generate Action\n\n    U->>D: Focus a direction\n    U->>D: Toggle the switch\n    D->>P: Refresh preview sections\n    U->>G: Confirm generate\n    G->>G: Send normalized planningDirections"
+  }
+}

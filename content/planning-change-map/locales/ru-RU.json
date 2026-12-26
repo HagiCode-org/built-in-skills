@@ -1,0 +1,17 @@
+{
+  "label": "Карта изменений",
+  "description": "Явно показывает, какие файлы и модули будут изменены, чтобы масштаб был понятен ещё до реализации.",
+  "outcome": "Добавляет таблицы влияния по файлам и более понятную карту ответственности, чтобы ревью проходило быстрее.",
+  "example": "Пример: перечислить SessionDetailContent.tsx, PlanningDirectionDialogTrigger.tsx и proposalPlanningDirections.ts с причиной каждого изменения.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Таблица изменений кода в Proposal",
+    "summary": "proposal.md добавляет компактную таблицу влияния по файлам перед основным текстом.",
+    "snippet": "| Путь к файлу | Тип изменения | Причина |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | Изменить | Перестроить layout диалога |\n| `PlanningDirectionPreviewPane.tsx` | Изменить | Локализовать тексты предпросмотра |"
+  },
+  "designPreview": {
+    "title": "Инвентарь изменений в Design",
+    "summary": "design.md раскрывает затронутые файлы через ответственность и точки интеграции.",
+    "snippet": "## Подробный список изменений\n- PlanningDirectionSelector.tsx: синхронизировать фокус и состояние включения.\n- PlanningDirectionPreviewPane.tsx: локализовать статические и динамические тексты предпросмотра.\n- proposalPlanningDirections.ts: предоставить примеры предпросмотра для каждого направления."
+  }
+}

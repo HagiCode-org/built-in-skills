@@ -1,0 +1,17 @@
+{
+  "label": "变更地图",
+  "description": "明确写出会修改哪些文件和模块，让范围在实现前就清晰可见。",
+  "outcome": "会补充文件影响表和责任边界，方便评审快速判断范围。",
+  "example": "示例：列出 SessionDetailContent.tsx、PlanningDirectionDialogTrigger.tsx 和 proposalPlanningDirections.ts，并说明各自修改原因。",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal 代码变更表",
+    "summary": "proposal.md 会先给出一个紧凑的文件影响表，再进入正文叙述。",
+    "snippet": "| 文件路径 | 变更类型 | 原因 |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | 修改 | 重构对话框布局 |\n| `PlanningDirectionPreviewPane.tsx` | 修改 | 让预览文案支持多语言 |"
+  },
+  "designPreview": {
+    "title": "Design 变更清单",
+    "summary": "design.md 会把涉及的文件进一步展开成职责和集成点说明。",
+    "snippet": "## 详细代码变更清单\n- PlanningDirectionSelector.tsx：保持聚焦状态与启用状态同步。\n- PlanningDirectionPreviewPane.tsx：本地化静态与动态预览文案。\n- proposalPlanningDirections.ts：提供方向级预览示例。"
+  }
+}

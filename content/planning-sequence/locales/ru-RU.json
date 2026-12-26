@@ -1,0 +1,12 @@
+{
+  "label": "Последовательность API",
+  "description": "Использует диаграмму последовательности, когда важен порядок вызовов между клиентом, контроллером, сервисом и хранилищем.",
+  "outcome": "Снижает неоднозначность при асинхронных действиях, колбэках и многошаговой обработке запросов.",
+  "example": "Пример: User -> Dialog -> Preview refresh -> Generate action -> normalized planningDirections payload.",
+  "artifacts": "design.md",
+  "designPreview": {
+    "title": "Последовательность запроса в Design",
+    "summary": "design.md показывает, когда изменения остаются локальными и когда Generate отправляет нормализованные directions.",
+    "snippet": "sequenceDiagram\n    participant U as Пользователь\n    participant D as Диалог\n    participant P as Предпросмотр\n    participant G as Действие Generate\n\n    U->>D: Сфокусировать направление\n    U->>D: Переключить switch\n    D->>P: Обновить предпросмотр\n    U->>G: Подтвердить генерацию\n    G->>G: Отправить нормализованные planningDirections"
+  }
+}

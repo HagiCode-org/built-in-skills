@@ -1,0 +1,12 @@
+{
+  "label": "Mostrar el alcance de los repositorios editables y de referencia",
+  "description": "Añade a la propuesta una sección que enumera los repositorios confirmados para esta sesión, con sus rutas y permisos de edición.",
+  "outcome": "Quienes revisan pueden verificar qué repositorios son editables y cuáles son solo de referencia, sin tener que deducir el alcance del texto.",
+  "example": "Ejemplo: proposal.md contiene una tabla que usa [editable] para los repositorios con permiso de escritura y - para los repositorios solo de referencia.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Alcance de los repositorios",
+    "summary": "proposal.md registra las rutas y los permisos confirmados en una única tabla fija, o indica explícitamente que no se ha especificado ningún alcance de repositorios.",
+    "snippet": "## Repositorios en el alcance\n| Nombre del repositorio | Ruta | Permiso de edición |\n| --- | --- | --- |\n| `web` | `repos/web` | [editable] |\n| `core` | `repos/hagicode-core` | - |"
+  }
+}

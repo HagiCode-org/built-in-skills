@@ -1,0 +1,17 @@
+{
+  "label": "변경 지도",
+  "description": "어떤 파일과 모듈이 바뀌는지 명확히 적어 구현 전에 범위를 바로 이해할 수 있게 합니다.",
+  "outcome": "파일 영향 표와 더 명확한 책임 경계가 추가되어 리뷰어가 범위를 빠르게 판단할 수 있습니다.",
+  "example": "예시: SessionDetailContent.tsx, PlanningDirectionDialogTrigger.tsx, proposalPlanningDirections.ts의 변경 이유를 함께 나열합니다.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal 코드 변경 표",
+    "summary": "proposal.md는 본문 전에 간단한 파일 영향 표를 추가합니다.",
+    "snippet": "| 파일 경로 | 변경 유형 | 이유 |\n| --- | --- | --- |\n| `PlanningDirectionDialogTrigger.tsx` | 수정 | 대화상자 레이아웃 재구성 |\n| `PlanningDirectionPreviewPane.tsx` | 수정 | 미리보기 문구 다국어화 |"
+  },
+  "designPreview": {
+    "title": "Design 변경 인벤토리",
+    "summary": "design.md는 영향 파일을 책임과 통합 지점까지 확장합니다.",
+    "snippet": "## 상세 코드 변경 목록\n- PlanningDirectionSelector.tsx: 초점 상태와 활성 상태를 동기화한다.\n- PlanningDirectionPreviewPane.tsx: 정적/동적 미리보기 문구를 현지화한다.\n- proposalPlanningDirections.ts: 방향별 미리보기 예시를 제공한다."
+  }
+}

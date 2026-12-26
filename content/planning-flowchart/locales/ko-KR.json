@@ -1,0 +1,17 @@
+{
+  "label": "상호작용 흐름",
+  "description": "사용자, 상태, 데이터가 기능 안에서 어떻게 흐르는지 플로우차트로 보여줍니다.",
+  "outcome": "여러 단계의 동작을 문장만 있을 때보다 더 직관적으로 검토할 수 있습니다.",
+  "example": "예시: 버튼 클릭 -> 대화상자 열기 -> 방향 선택 -> 미리보기 갱신 -> 생성 확정.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Proposal 상호작용 흐름",
+    "summary": "proposal.md는 사용자가 계획 방향을 확인하고 확정하는 흐름을 시각화합니다.",
+    "snippet": "flowchart LR\n    Trigger[계획 대화상자 열기] --> Focus[방향 선택]\n    Focus --> Toggle[스위치 전환]\n    Toggle --> Preview[proposal 과 design 확인]\n    Preview --> Confirm[생성하기]"
+  },
+  "designPreview": {
+    "title": "Design 상태 흐름",
+    "summary": "design.md는 초점, 활성화, 미리보기 새로고침 흐름을 분해합니다.",
+    "snippet": "flowchart TD\n    A[왼쪽 옵션 목록] --> B[현재 초점 방향]\n    B --> C[미리보기 조합기]\n    A --> D[스위치 변경]\n    D --> C\n    C --> E[proposal.md / design.md 미리보기]"
+  }
+}

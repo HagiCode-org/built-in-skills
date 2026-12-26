@@ -1,0 +1,12 @@
+{
+  "label": "Prototype",
+  "description": "Add an ASCII wireframe when layout, hierarchy, or CTA placement matters.",
+  "outcome": "Reviewers can judge the screen structure before any real UI implementation begins.",
+  "example": "Example: a split dialog mockup with the option list on the left and proposal/design previews on the right.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Proposal ASCII prototype",
+    "summary": "proposal.md shows the split dialog layout before implementation starts.",
+    "snippet": "+--------------------------------------------------------------+\n| Planning directions                                           |\n+---------------------------+----------------------------------+\n| Explore mode              | proposal.md preview             |\n| Change map                | design.md preview               |\n| Interaction flow          | live preview area               |\n+---------------------------+----------------------------------+"
+  }
+}

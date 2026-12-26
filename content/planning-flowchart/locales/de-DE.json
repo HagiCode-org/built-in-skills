@@ -1,0 +1,17 @@
+{
+  "label": "Interaktionsfluss",
+  "description": "Verwendet ein Flussdiagramm, um zu zeigen, wie Benutzer, Zustände oder Daten durch das Feature laufen.",
+  "outcome": "Mehrstufiges Verhalten lässt sich dadurch schneller erfassen als nur mit Text.",
+  "example": "Beispiel: Klick auf Schaltfläche -> Dialog öffnet sich -> Richtung gewählt -> Vorschau aktualisiert sich -> Generierung bestätigt.",
+  "artifacts": "proposal.md + design.md",
+  "proposalPreview": {
+    "title": "Interaktionsfluss im Proposal",
+    "summary": "proposal.md visualisiert, wie Nutzer die Planungsrichtungen erreichen und bestätigen.",
+    "snippet": "flowchart LR\n    Trigger[Planungsdialog öffnen] --> Focus[Richtung wählen]\n    Focus --> Toggle[Schalter umlegen]\n    Toggle --> Preview[Proposal und Design prüfen]\n    Preview --> Confirm[Generieren]"
+  },
+  "designPreview": {
+    "title": "Statusfluss im Design",
+    "summary": "design.md zerlegt die Interaktion in Fokus, Aktivierung und Vorschauaktualisierung.",
+    "snippet": "flowchart TD\n    A[Optionen links] --> B[Fokussierte Richtung]\n    B --> C[Vorschau-Komponierer]\n    A --> D[Schalteränderung]\n    D --> C\n    C --> E[proposal.md / design.md-Vorschau]"
+  }
+}
