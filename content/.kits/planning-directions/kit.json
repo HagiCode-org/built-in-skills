@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "planning-directions",
+  "name": "Planning Directions",
+  "icon": "icon.avif",
+  "skills": [
+    "planning-explore",
+    "planning-change-map",
+    "planning-flowchart",
+    "planning-prototype",
+    "planning-architecture",
+    "planning-sequence",
+    "planning-repository-scope",
+    "planning-enhanced-visualization"
+  ]
+}
