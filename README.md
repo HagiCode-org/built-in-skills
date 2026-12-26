@@ -208,6 +208,8 @@ The hash of a skill folder is `sha256:<hex>`, computed as follows:
 
 The lock file and `.gitattributes` at the bundle root belong to no skill and are not hashed. Dot-prefixed bundle-level entries such as `.claude-plugin/plugin.json` are not skills and are checked by their own rules.
 
+Python bytecode caches (`__pycache__/`, `*.pyc`), which appear when a skill script runs in this checkout, are not part of a skill: they are not hashed, captured as patches or shipped. The list is `IGNORED_PATTERNS`, kept equal in `scripts/built_in_skills.py` and `../hagibuild/pybuild/built_in_skills.py`.
+
 Any byte change to a skill file changes its hash, including line endings. A CRLF conversion counts as drift.
 
 ## Updating a skill
