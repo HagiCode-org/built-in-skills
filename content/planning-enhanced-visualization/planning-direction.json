@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "enhanced-visualization",
+  "defaultEnabled": false,
+  "seed": "when-built-in-skills",
+  "accent": "violet",
+  "previews": {
+    "proposal": "markdown",
+    "design": "markdown"
+  },
+  "supersedes": [
+    "prototype"
+  ],
+  "includes": []
+}

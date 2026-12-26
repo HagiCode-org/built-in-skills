@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "explore",
+  "defaultEnabled": true,
+  "seed": "off",
+  "accent": "sky",
+  "previews": {
+    "proposal": "markdown",
+    "design": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

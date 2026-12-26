@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "repository-scope",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "cyan",
+  "previews": {
+    "proposal": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

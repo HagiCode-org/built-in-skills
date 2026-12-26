@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "flowchart",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "emerald",
+  "previews": {
+    "proposal": "mermaid",
+    "design": "mermaid"
+  },
+  "supersedes": [],
+  "includes": [
+    "planning-mermaid-rules"
+  ]
+}

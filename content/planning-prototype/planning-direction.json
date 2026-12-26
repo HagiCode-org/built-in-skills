@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "prototype",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "rose",
+  "previews": {
+    "proposal": "ascii"
+  },
+  "supersedes": [],
+  "includes": []
+}

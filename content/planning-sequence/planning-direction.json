@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "sequence",
+  "defaultEnabled": true,
+  "seed": "off",
+  "accent": "orange",
+  "previews": {
+    "design": "mermaid"
+  },
+  "supersedes": [],
+  "includes": [
+    "planning-mermaid-rules"
+  ]
+}

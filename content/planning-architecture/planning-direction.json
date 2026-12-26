@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "indigo",
+  "previews": {
+    "design": "mermaid"
+  },
+  "supersedes": [],
+  "includes": [
+    "planning-mermaid-rules"
+  ]
+}

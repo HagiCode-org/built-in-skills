@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "change-map",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "amber",
+  "previews": {
+    "proposal": "markdown",
+    "design": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}
