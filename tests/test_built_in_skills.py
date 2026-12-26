@@ -1030,7 +1030,7 @@ class RealContentTests(unittest.TestCase):
     def test_real_kits_are_the_shipped_set(self) -> None:
         content = REPO / "content"
         kit_folders = sorted(path.name for path in (content / bis.KITS_DIR_NAME).iterdir() if path.is_dir())
-        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "frontend", "game-design", "game-modding", "go", "godot", "hagicode-extend", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "video-motion", "writer", "zig"])
+        self.assertEqual(kit_folders, ["agent-builder", "automation", "backend-design", "cpp", "dart", "design-languages", "designer", "devops", "documents", "dotnet", "elixir", "frontend", "game-design", "game-modding", "go", "godot", "hagicode-extend", "java", "kotlin", "localization", "lua", "marketing", "mobile", "php", "planning-directions", "presentation", "product-management", "python", "r", "research", "ruby", "rust", "scala", "security", "shader-gpu", "solidity", "spreadsheet", "sql", "swift", "testing-qa", "typescript", "unity", "video-motion", "writer", "zig"])
         extend = json.loads((content / bis.KITS_DIR_NAME / "hagicode-extend" / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(extend["id"], "hagicode-extend")
         self.assertEqual(extend["name"], "HagiCode Extend")
@@ -1205,6 +1205,110 @@ class RealContentTests(unittest.TestCase):
         for kit_id in ("dotnet", "rust", "typescript", "python", "go", "lua", "java", "cpp", "kotlin", "swift", "php", "ruby", "dart", "sql", "zig", "elixir", "scala", "solidity", "shader-gpu", "r"):
             data = json.loads((REPO / "content" / ".kits" / kit_id / "kit.json").read_text(encoding="utf-8"))
             self.assertIn("programming-language", data.get("tags", []), f"{kit_id} should carry programming-language tag")
+
+
+class PlanningDirectionsKitTests(unittest.TestCase):
+    """The planning-directions kit and its shared Mermaid rules, read from the real content."""
+
+    CONTENT = REPO / "content"
+    KIT_ID = "planning-directions"
+    EXPECTED_ORDER = [
+        "explore",
+        "change-map",
+        "flowchart",
+        "prototype",
+        "architecture",
+        "sequence",
+        "repository-scope",
+        "enhanced-visualization",
+    ]
+    LOCALES = ["de-DE", "en-US", "es-ES", "fr-FR", "ja-JP", "ko-KR", "pt-BR", "ru-RU", "zh-CN", "zh-Hant"]
+    SHARED = "planning-mermaid-rules"
+    MARKER = "<!-- include: planning-mermaid-rules -->"
+
+    def skill_dir(self, did: str) -> Path:
+        return self.CONTENT / f"planning-{did}"
+
+    def metadata(self, did: str) -> dict:
+        return json.loads((self.skill_dir(did) / "planning-direction.json").read_text(encoding="utf-8"))
+
+    def test_kit_lists_the_eight_directions_in_order(self) -> None:
+        kit = json.loads((self.CONTENT / bis.KITS_DIR_NAME / self.KIT_ID / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
+        self.assertEqual(kit["id"], self.KIT_ID)
+        self.assertEqual(kit["skills"], [f"planning-{did}" for did in self.EXPECTED_ORDER])
+        self.assertNotIn("match", kit)
+        self.assertNotIn("directive", kit)
+        self.assertEqual(kit["icon"], bis.KIT_ICON_FILE_NAME)
+        self.assertTrue((self.CONTENT / bis.KITS_DIR_NAME / self.KIT_ID / bis.KIT_ICON_FILE_NAME).is_file())
+        self.assertNotIn(self.SHARED, kit["skills"])
+
+    def test_every_member_has_valid_metadata_and_a_folder(self) -> None:
+        for did in self.EXPECTED_ORDER:
+            meta = self.metadata(did)
+            self.assertEqual(meta["schemaVersion"], 1, did)
+            self.assertEqual(meta["id"], did)
+            self.assertIsInstance(meta["defaultEnabled"], bool, did)
+            self.assertIn(meta["seed"], {"on", "off", "when-built-in-skills"}, did)
+            self.assertIsInstance(meta["accent"], str, did)
+            self.assertLessEqual(set(meta["previews"]), {"proposal", "design"}, did)
+            self.assertIsInstance(meta["supersedes"], list, did)
+            self.assertIsInstance(meta["includes"], list, did)
+            for target in meta["supersedes"]:
+                self.assertIn(target, self.EXPECTED_ORDER, f"{did} supersedes unknown {target}")
+            self.assertTrue((self.skill_dir(did) / "SKILL.md").is_file(), did)
+            self.assertTrue((self.skill_dir(did) / "references" / "zh-CN.md").is_file(), did)
+
+    def test_default_flags_match_the_design(self) -> None:
+        for did in self.EXPECTED_ORDER:
+            meta = self.metadata(did)
+            if did == "enhanced-visualization":
+                self.assertFalse(meta["defaultEnabled"])
+                self.assertEqual(meta["supersedes"], ["prototype"])
+            else:
+                self.assertTrue(meta["defaultEnabled"], did)
+                self.assertEqual(meta["supersedes"], [], did)
+
+    def test_every_member_has_all_ten_locale_files_matching_previews(self) -> None:
+        for did in self.EXPECTED_ORDER:
+            meta = self.metadata(did)
+            declared = {"proposalPreview" if key == "proposal" else "designPreview" for key in meta["previews"]}
+            for locale in self.LOCALES:
+                data = json.loads((self.skill_dir(did) / "locales" / f"{locale}.json").read_text(encoding="utf-8"))
+                for key in ("label", "description", "outcome", "example", "artifacts"):
+                    self.assertIsInstance(data.get(key), str, f"{did} {locale} {key}")
+                present = {key for key in ("proposalPreview", "designPreview") if key in data}
+                self.assertEqual(present, declared, f"{did} {locale} previews")
+                for key in present:
+                    self.assertEqual(set(data[key]), {"title", "summary", "snippet"}, f"{did} {locale} {key}")
+
+    def test_include_markers_match_includes(self) -> None:
+        for did in self.EXPECTED_ORDER:
+            meta = self.metadata(did)
+            for path in (self.skill_dir(did) / "SKILL.md", self.skill_dir(did) / "references" / "zh-CN.md"):
+                count = path.read_text(encoding="utf-8").count(self.MARKER)
+                self.assertEqual(count, len(meta["includes"]), f"{path}")
+                for target in meta["includes"]:
+                    self.assertEqual(target, self.SHARED)
+
+    def test_shared_rules_exist_outside_the_kit(self) -> None:
+        shared = self.CONTENT / self.SHARED
+        self.assertTrue((shared / "SKILL.md").is_file())
+        self.assertTrue((shared / "references" / "zh-CN.md").is_file())
+        self.assertTrue((self.CONTENT / bis.SKILL_ICONS_DIR_NAME / f"{self.SHARED}{bis.SKILL_ICON_EXTENSION}").is_file())
+
+    def test_rule_block_appears_once_per_language_after_expansion(self) -> None:
+        for did in self.EXPECTED_ORDER:
+            if not self.metadata(did)["includes"]:
+                continue
+            for name in ("SKILL.md", "references/zh-CN.md"):
+                body = (self.skill_dir(did) / name).read_text(encoding="utf-8")
+                shared = (self.CONTENT / self.SHARED / name).read_text(encoding="utf-8")
+                if shared.startswith("---\n"):
+                    shared = shared.split("\n---\n\n", 1)[1]
+                heading = next(line for line in shared.splitlines() if line.startswith("**Mermaid"))
+                expanded = body.replace(self.MARKER + "\n", shared)
+                self.assertEqual(expanded.count(heading), 1, f"{did} {name}")
+                self.assertNotIn(self.MARKER, expanded, f"{did} {name}")
 
 
 class ChineseAiToneTests(unittest.TestCase):
