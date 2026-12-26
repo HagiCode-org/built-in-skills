@@ -1253,6 +1253,42 @@
     "zig-debugging": {
       "subject": "a lightning bolt with a bug under a magnifier, for debugging Zig",
       "accent": "#fbbf24"
+    },
+    "planning-explore": {
+      "subject": "a compass rose with orbit rings, for exploring the repository before planning",
+      "accent": "#38bdf8"
+    },
+    "planning-change-map": {
+      "subject": "a stacked change map of file blocks linked to one another, for listing the files a change touches",
+      "accent": "#fbbf24"
+    },
+    "planning-flowchart": {
+      "subject": "a diamond with directional arrows, for step and data-flow diagrams",
+      "accent": "#34d399"
+    },
+    "planning-prototype": {
+      "subject": "a browser window wireframe with a pointer, for an ASCII layout sketch",
+      "accent": "#fb7185"
+    },
+    "planning-architecture": {
+      "subject": "three layered blocks joined by connectors, for component ownership",
+      "accent": "#818cf8"
+    },
+    "planning-sequence": {
+      "subject": "two opposing arrows between a pair of lanes, for ordered calls",
+      "accent": "#fb923c"
+    },
+    "planning-repository-scope": {
+      "subject": "a folder with a scope outline around one repository box, for repository scope",
+      "accent": "#22d3ee"
+    },
+    "planning-enhanced-visualization": {
+      "subject": "a rounded visual frame with a pen drawing a curve, for rendered UI mockups",
+      "accent": "#a78bfa"
+    },
+    "planning-mermaid-rules": {
+      "subject": "three small connected boxes joined by arrows, for shared diagram-authoring rules",
+      "accent": "#facc15"
     }
   }
 }
