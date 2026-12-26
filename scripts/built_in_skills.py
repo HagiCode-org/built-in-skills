@@ -20,7 +20,8 @@ Content hash (``sha256:<hex>``): list every regular file under the skill folder,
 to that folder in POSIX form, sorted by that path. Take the SHA-256 of each file's bytes as stored (no
 line-ending normalisation). The hash is the SHA-256 of the UTF-8 text formed by writing, for each file in
 that order, ``<relative path> TAB <file sha256 hex> LF``. The lock file and ``.gitattributes`` at the
-bundle root belong to no skill and are not hashed.
+bundle root belong to no skill and are not hashed. Entries that match ``IGNORED_PATTERNS`` (Python bytecode caches,
+written when a skill script runs in this checkout) are left out of the hash, of patches and of every copy.
 
 Front matter rule (checked on every ``SKILL.md``, separate from the hash): the first line is ``---``, a later
 line that is exactly ``---`` closes the block, and top-level ``name:`` and ``description:`` keys each have a
@@ -47,6 +48,7 @@ matter texts, so the two cannot drift apart silently.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import io
 import json
@@ -65,6 +67,9 @@ HAGIBUILD_ENV = "HAGIBUILD_DIR"
 DEFAULT_HAGIBUILD_DIR = Path(__file__).resolve().parent.parent.parent / "hagibuild"
 LOCK_FILE_NAME = "built-in-skills.lock.json"
 SKILL_FILE_NAME = "SKILL.md"
+# Local run leftovers inside a skill folder: a file or folder whose name matches is never part of the skill. The same
+# list is in ``repos/hagibuild/pybuild/built_in_skills.py``; keep the two equal.
+IGNORED_PATTERNS = ("__pycache__", "*.pyc")
 # Dot-prefixed bundle-level entries that hold per-CLI files. They are not skills, so they are checked by
 # their own rules and never against the lock file.
 CLAUDE_PLUGIN_MANIFEST = ".claude-plugin/plugin.json"
@@ -134,8 +139,7 @@ def _folder_slugs(root: Path) -> list[str]:
 def content_hash(skill_dir: Path) -> str:
     """Hash one skill folder with the encoding described in the module docstring."""
     outer = hashlib.sha256()
-    entries = sorted((path.relative_to(skill_dir).as_posix(), path) for path in skill_dir.rglob("*") if path.is_file())
-    for relative, path in entries:
+    for relative, path in sorted(_files_of(skill_dir).items()):
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         outer.update(f"{relative}\t{digest}\n".encode("utf-8"))
     return f"sha256:{outer.hexdigest()}"
@@ -759,7 +763,7 @@ def sync_hagi(cli_repo: Path, ref: str = "HEAD", root: Path = CONTENT_DIR, hagib
         target = root / HAGI_SLUG
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(fresh, target)
+        shutil.copytree(fresh, target, ignore=shutil.ignore_patterns(*IGNORED_PATTERNS))
 
     entry["source"] = {
         "type": "github",
@@ -915,8 +919,17 @@ def _stage_upstream(entry: dict, commit: str, work: Path) -> Path:
     return stage
 
 
+def _is_ignored(relative: Path) -> bool:
+    return any(fnmatch.fnmatch(part, pattern) for part in relative.parts for pattern in IGNORED_PATTERNS)
+
+
 def _files_of(folder: Path) -> dict[str, Path]:
-    return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
+    """Every file of a skill folder by relative POSIX path, without the entries that match ``IGNORED_PATTERNS``."""
+    return {
+        path.relative_to(folder).as_posix(): path
+        for path in sorted(folder.rglob("*"))
+        if path.is_file() and not _is_ignored(path.relative_to(folder))
+    }
 
 
 def _safe_relative(root: Path, relative: str) -> Path:
@@ -1127,7 +1140,7 @@ def update_skill(
         target = root / slug
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(stage, target)
+        shutil.copytree(stage, target, ignore=shutil.ignore_patterns(*IGNORED_PATTERNS))
     entry["source"] = {**source, "ref": commit}
     entry["contentHash"] = new_hash
     if version is not None:

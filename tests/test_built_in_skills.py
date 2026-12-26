@@ -495,6 +495,19 @@ class SkillIconVerifyTests(unittest.TestCase):
         self.assertIn((".icons/ghost.avif", bis.KIND_SKILL_ICON_ORPHAN), kinds(bis.verify(self.root)))
 
 
+class IgnoredEntriesTests(unittest.TestCase):
+    def test_python_caches_are_not_part_of_a_skill(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "sample"
+            (skill / "scripts" / "__pycache__").mkdir(parents=True)
+            (skill / bis.SKILL_FILE_NAME).write_bytes(PINNED_SKILL_MD)
+            before = bis.content_hash(skill)
+            (skill / "scripts" / "__pycache__" / "tool.cpython-312.pyc").write_bytes(b"cache")
+            (skill / "scripts" / "old.pyc").write_bytes(b"cache")
+            self.assertEqual(bis.content_hash(skill), before)
+            self.assertEqual(list(bis._files_of(skill)), [bis.SKILL_FILE_NAME])
+
+
 class HashTests(unittest.TestCase):
     def test_fixture_hash_is_pinned(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
