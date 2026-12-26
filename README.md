@@ -89,6 +89,28 @@ Every built-in skill carries a picture, so it is easy to recognise in the client
 
 Pictures for skills a user adds are not built in. A user skill shows an `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` (at most 128 KiB) that the user puts in the skill folder; the server reads it, nothing is packaged.
 
+### Planning directions
+
+The `planning-directions` kit holds the proposal planning directions. The server reads the kit at proposal generation and inlines each enabled direction's instructions into the `openspec-v1` new, explore and ff prompts; the direction's instructions are in `references/zh-CN.md` for Chinese runs and in `SKILL.md` otherwise. Hero bindings and the skill availability switch do not affect these skills.
+
+Each direction folder `content/planning-<id>/` holds:
+
+- `SKILL.md`: frontmatter and the English instructions.
+- `references/zh-CN.md`: the Chinese instructions, no frontmatter.
+- `planning-direction.json`: `schemaVersion` 1, `id` (equal to the folder suffix), `defaultEnabled` (boolean), `seed` (`on`, `off` or `when-built-in-skills`: the default value of a new defaults store), `accent` (a colour name the Web maps to fixed classes), `previews` (object with `proposal` and/or `design`, each `markdown`, `mermaid` or `ascii`; a side that is missing has no preview), `supersedes` (direction ids this one replaces while it is enabled), `includes` (shared skill slugs whose rule block this direction contains).
+- `locales/<locale>.json`: one file per each of the 10 locales (`de-DE`, `en-US`, `es-ES`, `fr-FR`, `ja-JP`, `ko-KR`, `pt-BR`, `ru-RU`, `zh-CN`, `zh-Hant`): `label`, `description`, `outcome`, `example`, `artifacts`, and `proposalPreview` / `designPreview` (`title`, `summary`, `snippet`) only where the metadata declares that preview.
+
+The order of the `skills` list in `kit.json` is the order in the interface. A shared rule block is written once in `planning-mermaid-rules` and placed in a direction with a marker line `<!-- include: planning-mermaid-rules -->` where the block was; the server replaces the marker with the rule block, and a second marker for the same rule in one render is removed with the blank line after it. A marker must correspond one to one with `includes`.
+
+To add a direction:
+
+1. Create `content/planning-<id>/` with `SKILL.md`, `references/zh-CN.md`, `planning-direction.json` and the 10 locale files. Set `defaultEnabled` to `false`: a new direction that is on by default would add its block to every proposal prompt of users who have not chosen it. The Web and the defaults store take the new direction from the catalog, so a new id does not need a code change.
+2. Add the slug to the `skills` list of `content/.kits/planning-directions/kit.json`, add a picture `content/.icons/planning-<id>.avif` (256x256 AVIF, at most 30 KiB) and its entry in `art/skill-icons.json`.
+3. Add the lock entry with `python3 scripts/built_in_skills.py hash planning-<id>`, then run `verify` and the tests.
+4. Restart the server. The kit's member list is read once per process, so a new or removed direction takes effect after a restart; edits to an existing direction's files take effect on the next proposal.
+
+Saved defaults and Hero selections of existing users do not gain a new direction, whatever its `seed` is; that matches how the other directions behave.
+
 ### Creating your own Skill Kit
 
 Agents are guided by `references/skills-and-kits.md` of the built-in `hagi` skill (source: `repos/cli/skills/hagi/references/skills-and-kits.md`; `hagi` is in the Core Skill Kit and so loads for every Hero). It covers writing a skill, registering a skill base, custom and scan kits, binding kits and pictures; this section is the maintainer reference it follows.
