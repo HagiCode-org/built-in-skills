@@ -66,4 +66,4 @@ When a notice asks for a decision, include one block in your reply, with the not
 
 ## Sprints and child sessions
 
-A sprint command may state a maximum number of parallel child sessions and a quota floor, together with a `quota-sprint` value. Put that value in the user metadata of every child you create for the sprint. HagiCode refuses a marked child when the sprint has ended, the floor is reached or the maximum is in use. When a child is refused, do not create it without the mark; carry on in this session.
+A sprint command may state a maximum number of parallel child sessions and a quota floor, together with a `quota-sprint` value. Put that value in the user metadata of every child you create for the sprint, at creation time: `--metadata quota-sprint=<value>` on `hagi chat create` or `hagi proposal create`. Do not create sprint children with `hagi hagitask create`, which adds metadata only after the session exists. HagiCode refuses a marked child when the sprint has ended, the floor is reached or the maximum is in use. When a child is refused, do not create it without the mark; carry on in this session.
