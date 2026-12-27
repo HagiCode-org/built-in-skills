@@ -1220,10 +1220,10 @@
       "source": {
         "type": "github",
         "repository": "HagiCode-org/cli",
-        "ref": "57f6a759e63997a9baf04325dd32887cc112ee78",
+        "ref": "62f3766ebeda2084660cd9db6cbf6506461ae1a6",
         "path": "skills/hagi"
       },
-      "contentHash": "sha256:05843cf50072d292eeb05bad9c05545f54a297b730ab95a4e74994b9183a7396"
+      "contentHash": "sha256:38aa8707516e8c82292151db0126548f5674b7bbc51c00b2e92dc0dd0f5ed59c"
     },
     {
       "slug": "hagi18n",
@@ -2151,6 +2151,15 @@
         "path": "plugins/python-development/skills/python-type-safety"
       },
       "contentHash": "sha256:ac2162894de641e3641a27d653bb0d825d9b6483de35b9615b40a02f94114895"
+    },
+    {
+      "slug": "quota-dispatch",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/quota-dispatch"
+      },
+      "contentHash": "sha256:118f85ce2c21a0326c7a82e6c4a5aad7204a7b49c44e07af641d1fbe85b6f43d"
     },
     {
       "slug": "r-cli",
