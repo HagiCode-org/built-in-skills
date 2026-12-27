@@ -1289,6 +1289,10 @@
     "planning-mermaid-rules": {
       "subject": "three small connected boxes joined by arrows, for shared diagram-authoring rules",
       "accent": "#facc15"
+    },
+    "quota-dispatch": {
+      "subject": "a fuel gauge dial with its needle near low beside a small pause and play pair, for reading quota notices and deciding how to go on",
+      "accent": "#38bdf8"
     }
   }
 }
