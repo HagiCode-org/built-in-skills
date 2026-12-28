@@ -1,7 +1,7 @@
 - 交互流程：当需要说明用户路径、数据流向或系统状态变化时，加入 Mermaid 流程图。典型输出包括 proposal 里的交互流程图和 design 里的数据流图。
 
 ### `flowchart` 方向
-如果启用，当流程或数据流有助于理解时，加入 Mermaid 流程图。按内容选择合适的图类型：步骤与数据流用流程图，状态生命周期用状态图，数据模型变化用 ER 图，需求到决策再到任务的追溯用带 subgraph 的流程图，写在 `design.md` 中。
+如果启用，当流程或数据流有助于理解时，加入 Mermaid 流程图。按内容选择合适的图类型：步骤与数据流用流程图，状态生命周期用状态图，数据模型变化用 ER 图。
 
 <!-- include: planning-mermaid-rules -->
 
@@ -50,17 +50,6 @@ erDiagram
     }
 ```
 *说明：片段由方向和语言共同定位，每个方向选择其片段。支撑数据模型章节。*
-
-**需求到任务的追溯示例**（带 subgraph 的流程图）：
-```mermaid
-flowchart LR
-    subgraph SPEC["需求"]; R1["预览显示图表"]; R2["源码可以访问"]; end
-    subgraph DEC["决策"]; D1["D1 按语法渲染"]; end
-    subgraph TASK["任务"]; T1["2.3 PreviewSnippet"]; T2["2.4 替换 pre 块"]; end
-    R1 --> D1 --> T1
-    R2 --> D1 --> T2
-```
-*说明：每个需求都能追溯到决策和任务；没有指向任务的需求就是缺口。支撑追溯章节。*
 
 **跨仓库数据流示例**（flowchart LR，每个仓库一个 subgraph）：
 ```mermaid

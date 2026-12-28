@@ -6,7 +6,7 @@ description: Planning direction for HagiCode proposals (flowchart). Injected by 
 - Interaction flow: include Mermaid flowcharts when they clarify how users, data, or system states move through the proposal. Typical outputs: proposal interaction flows and design data-flow diagrams.
 
 ### `flowchart` direction
-If enabled, include Mermaid flowcharts when they help explain interaction steps or design data flow. Choose the diagram type that fits the content: a flowchart for steps and data flow, a state diagram for status lifecycles, an ER diagram for data-model changes, and a flowchart with subgraphs for traceability from requirement to decision to task in `design.md`.
+If enabled, include Mermaid flowcharts when they help explain interaction steps or design data flow. Choose the diagram type that fits the content: a flowchart for steps and data flow, a state diagram for status lifecycles, and an ER diagram for data-model changes.
 
 <!-- include: planning-mermaid-rules -->
 
@@ -55,17 +55,6 @@ erDiagram
     }
 ```
 *Caption: a fragment is keyed by its direction and locale, and each direction selects its fragments. Supports the Data Model section.*
-
-**Example Requirement-to-Task Traceability** (flowchart with subgraphs):
-```mermaid
-flowchart LR
-    subgraph SPEC["Requirements"]; R1["Preview shows diagram"]; R2["Source stays reachable"]; end
-    subgraph DEC["Decisions"]; D1["D1 render by syntax"]; end
-    subgraph TASK["Tasks"]; T1["2.3 PreviewSnippet"]; T2["2.4 replace pre blocks"]; end
-    R1 --> D1 --> T1
-    R2 --> D1 --> T2
-```
-*Caption: every requirement reaches a decision and a task; a requirement without an arrow to a task is a gap. Supports the Traceability section.*
 
 **Example Cross-Repository Data Flow** (flowchart LR, one subgraph per repository):
 ```mermaid
