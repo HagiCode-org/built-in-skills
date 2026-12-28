@@ -1,0 +1,12 @@
+{
+  "label": "平易な説明",
+  "description": "新しい用語や社内用語は初出で説明します。",
+  "outcome": "短い用語表を追加し、言葉の意味を聞き返さずに提案を読めるようにします。",
+  "example": "例：lease seconds を、1 回の実行がリソースを占有する時間と説明する。",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "提案の用語表",
+    "summary": "proposal.md で使う用語を定義します。",
+    "snippet": "| 用語 | ここでの意味 | 例 |\n| --- | --- | --- |\n| リース | 期限つきの占有 | ビルド 1 回 |"
+  }
+}

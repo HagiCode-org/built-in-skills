@@ -1,0 +1,12 @@
+{
+  "label": "Rollout",
+  "description": "Planen, wie die Änderung installiert, neu gestartet oder veröffentlicht und bestätigt wird.",
+  "outcome": "Ergänzt geordnete Rollout-Schritte mit Zuständigkeit, damit wirklich die neue Version läuft.",
+  "example": "Beispiel: Paket veröffentlichen, Dienst neu starten und dann die Versionsnummer vergleichen.",
+  "artifacts": "design.md + tasks.md",
+  "designPreview": {
+    "title": "Rollout-Schritte im Design",
+    "summary": "design.md nennt je Schritt Zuständigkeit und Bestätigung.",
+    "snippet": "| Schritt | Zuständig | Bestätigung |\n| --- | --- | --- |\n| Server neu starten | Verantwortliche Person | Versionsnummer |"
+  }
+}

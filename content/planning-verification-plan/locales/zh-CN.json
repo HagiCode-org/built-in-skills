@@ -1,0 +1,12 @@
+{
+  "label": "验收与授权",
+  "description": "写明在哪里验收，以及开工前需要给齐哪些授权。",
+  "outcome": "增加验收表和授权清单，实现途中不必停下来要权限。",
+  "example": "示例：在本地实例检查对话框，不测移动端，开工前申请 repos/web 的写权限。",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "提案中的验收与授权",
+    "summary": "proposal.md 列出每个检查项的环境和证据。",
+    "snippet": "| 检查内容 | 环境 | 证据 |\n| --- | --- | --- |\n| 方向对话框 | 本地实例 | 截图 |"
+  }
+}

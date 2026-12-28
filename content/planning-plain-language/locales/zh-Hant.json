@@ -1,0 +1,12 @@
+{
+  "label": "術語白話",
+  "description": "第一次出現新術語或內部名稱時就解釋清楚。",
+  "outcome": "增加簡短術語表，讀提案時不用再追問某個詞是什麼意思。",
+  "example": "範例：把 lease seconds 解釋為一次執行占用資源的時長。",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "提案中的術語表",
+    "summary": "proposal.md 解釋它用到的術語。",
+    "snippet": "| 術語 | 在這裡的意思 | 例子 |\n| --- | --- | --- |\n| 租約 | 有時限的占用 | 一次建置 |"
+  }
+}

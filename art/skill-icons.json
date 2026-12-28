@@ -1314,6 +1314,26 @@
       "subject": "a rounded visual frame with a pen drawing a curve, for rendered UI mockups",
       "accent": "#a78bfa"
     },
+    "planning-verification-plan": {
+      "subject": "a clipboard with a large check mark and a small key, for acceptance checks and the permissions needed up front",
+      "accent": "#34d399"
+    },
+    "planning-open-decisions": {
+      "subject": "a forked signpost with one branch highlighted, for choices waiting on the owner",
+      "accent": "#fbbf24"
+    },
+    "planning-rollout": {
+      "subject": "a box lifting off along an upward arc toward a small flag, for install, restart and release steps",
+      "accent": "#fb923c"
+    },
+    "planning-compatibility": {
+      "subject": "two interlocking puzzle pieces beside a small broom, for keeping or dropping old behaviour",
+      "accent": "#818cf8"
+    },
+    "planning-plain-language": {
+      "subject": "a speech bubble holding a simple open book, for plain explanations of new terms",
+      "accent": "#38bdf8"
+    },
     "planning-mermaid-rules": {
       "subject": "three small connected boxes joined by arrows, for shared diagram-authoring rules",
       "accent": "#facc15"

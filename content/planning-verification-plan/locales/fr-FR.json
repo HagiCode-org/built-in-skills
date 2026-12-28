@@ -1,0 +1,12 @@
+{
+  "label": "Recette et accès",
+  "description": "Indiquer où le changement est validé et quels accès sont nécessaires avant de commencer.",
+  "outcome": "Ajoute un tableau de recette et une liste d’accès pour éviter un arrêt en cours d’implémentation.",
+  "example": "Exemple : vérifier la boîte de dialogue sur une instance locale, ignorer le mobile et demander d’emblée l’écriture sur repos/web.",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "Recette et accès dans Proposal",
+    "summary": "proposal.md précise l’environnement et la preuve de chaque vérification.",
+    "snippet": "| À vérifier | Environnement | Preuve |\n| --- | --- | --- |\n| Dialogue des orientations | Instance locale | Capture |"
+  }
+}

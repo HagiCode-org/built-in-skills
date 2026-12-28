@@ -1,0 +1,12 @@
+{
+  "label": "Decisões pendentes",
+  "description": "Reúna as escolhas que só você pode fazer, cada uma com uma recomendação.",
+  "outcome": "Adiciona uma tabela de decisões para aprovar ou mudar os padrões em uma única resposta.",
+  "example": "Exemplo: manter ou descartar snapshots locais antigos; recomenda-se descartar, e é o que ocorre sem resposta.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Decisões pendentes na Proposal",
+    "summary": "proposal.md lista cada pergunta com as opções e o padrão.",
+    "snippet": "| Pergunta | Recomendado | Sem resposta |\n| --- | --- | --- |\n| Manter snapshots antigos? | Descartar | Descartar |"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Abnahme und Zugriffe",
+  "description": "Festlegen, wo die Änderung abgenommen wird und welche Freigaben vor Beginn nötig sind.",
+  "outcome": "Ergänzt eine Abnahmetabelle und eine Zugriffsliste, damit die Umsetzung nicht mittendrin auf Rechte wartet.",
+  "example": "Beispiel: Dialog auf einer lokalen Instanz prüfen, Mobile auslassen und Schreibzugriff auf repos/web vorab anfragen.",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "Abnahme und Zugriffe im Proposal",
+    "summary": "proposal.md nennt je Prüfung Umgebung und Nachweis.",
+    "snippet": "| Prüfpunkt | Umgebung | Nachweis |\n| --- | --- | --- |\n| Richtungsdialog | Lokale Instanz | Screenshot |"
+  }
+}

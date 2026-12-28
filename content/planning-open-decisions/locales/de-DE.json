@@ -1,0 +1,12 @@
+{
+  "label": "Offene Entscheidungen",
+  "description": "Die Entscheidungen sammeln, die nur du treffen kannst, jeweils mit Empfehlung.",
+  "outcome": "Ergänzt eine Entscheidungstabelle, sodass du Vorgaben mit einer Antwort bestätigen oder ändern kannst.",
+  "example": "Beispiel: Alte lokale Stände behalten oder verwerfen, empfohlen verwerfen, ohne Antwort wird verworfen.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Offene Entscheidungen im Proposal",
+    "summary": "proposal.md nennt je Frage Optionen und Vorgabe.",
+    "snippet": "| Frage | Empfehlung | Ohne Antwort |\n| --- | --- | --- |\n| Alte Stände behalten? | Verwerfen | Verwerfen |"
+  }
+}

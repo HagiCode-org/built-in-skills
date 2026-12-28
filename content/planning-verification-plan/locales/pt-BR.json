@@ -1,0 +1,12 @@
+{
+  "label": "Verificação e acessos",
+  "description": "Diga onde a mudança será aceita e quais permissões são necessárias antes de começar.",
+  "outcome": "Adiciona uma tabela de aceitação e uma lista de acessos para a implementação não parar no meio.",
+  "example": "Exemplo: conferir o diálogo em uma instância local, deixar o mobile de fora e pedir antes a escrita em repos/web.",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "Verificação e acessos na Proposal",
+    "summary": "proposal.md informa o ambiente e a evidência de cada verificação.",
+    "snippet": "| O que conferir | Ambiente | Evidência |\n| --- | --- | --- |\n| Diálogo de direções | Instância local | Captura |"
+  }
+}

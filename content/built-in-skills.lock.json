@@ -1902,6 +1902,15 @@
       "contentHash": "sha256:d3c882e5dc0203ff84b534292481543f7dbbfddf9b69d2f817f256ea7ba35b5e"
     },
     {
+      "slug": "planning-compatibility",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/planning-compatibility"
+      },
+      "contentHash": "sha256:135a049f499e682bd6757e2079843457b72f4ab97069fb6b8904707db32d7215"
+    },
+    {
       "slug": "planning-enhanced-visualization",
       "version": "0.1.0",
       "source": {
@@ -1938,6 +1947,24 @@
       "contentHash": "sha256:b5e99992f2d6d483eb4a947f1c33438d9bd0cb269e8a26569d3704492758b292"
     },
     {
+      "slug": "planning-open-decisions",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/planning-open-decisions"
+      },
+      "contentHash": "sha256:d6de48e21d363bc069cc559ea18694af55fdbb9e01c0f3a8315a2841cd61a96f"
+    },
+    {
+      "slug": "planning-plain-language",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/planning-plain-language"
+      },
+      "contentHash": "sha256:dc64e8b8c2540f798d581011ce3efd38b8376f964c39f8089b413b9ff7a93206"
+    },
+    {
       "slug": "planning-prototype",
       "version": "0.1.0",
       "source": {
@@ -1956,6 +1983,15 @@
       "contentHash": "sha256:17d532659a3c324577e22a8c049056cc38fb7896bc0ca7c2b6aac2b994def8b6"
     },
     {
+      "slug": "planning-rollout",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/planning-rollout"
+      },
+      "contentHash": "sha256:b057acffa895aa8f08fc3bf3a572ff212ff0e70ee988016d7bd5445d7dd77b4c"
+    },
+    {
       "slug": "planning-sequence",
       "version": "0.1.0",
       "source": {
@@ -1963,6 +1999,15 @@
         "path": "content/planning-sequence"
       },
       "contentHash": "sha256:d5eafa01cb75112536b03ee319c590073664c9a3ce253f79ab8e964f7ac55c80"
+    },
+    {
+      "slug": "planning-verification-plan",
+      "version": "0.1.0",
+      "source": {
+        "type": "local",
+        "path": "content/planning-verification-plan"
+      },
+      "contentHash": "sha256:0eee7e696efcdfca6b0d6116789e2a7d62e2094db41dae39cd71533f704c9ecb"
     },
     {
       "slug": "playtest-feedback",

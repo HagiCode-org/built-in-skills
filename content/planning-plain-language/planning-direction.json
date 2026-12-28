@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "plain-language",
+  "defaultEnabled": false,
+  "seed": "off",
+  "accent": "sky",
+  "previews": {
+    "proposal": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

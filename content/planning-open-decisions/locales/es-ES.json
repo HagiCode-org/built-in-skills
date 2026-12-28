@@ -1,0 +1,12 @@
+{
+  "label": "Decisiones pendientes",
+  "description": "Reúne las elecciones que solo tú puedes tomar, cada una con una recomendación.",
+  "outcome": "Añade una tabla de decisiones para aprobar o cambiar los valores por defecto en una sola respuesta.",
+  "example": "Ejemplo: conservar o descartar las instantáneas antiguas; se recomienda descartarlas y es lo que se hará sin respuesta.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Decisiones pendientes en Proposal",
+    "summary": "proposal.md enumera cada pregunta con sus opciones y la opción por defecto.",
+    "snippet": "| Pregunta | Recomendado | Sin respuesta |\n| --- | --- | --- |\n| ¿Conservar instantáneas antiguas? | Descartar | Descartar |"
+  }
+}

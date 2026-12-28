@@ -1,0 +1,12 @@
+{
+  "label": "Implantação",
+  "description": "Planeje como a mudança será instalada, reiniciada ou publicada e como confirmar.",
+  "outcome": "Adiciona etapas ordenadas com responsável, para que a versão nova esteja de fato em execução.",
+  "example": "Exemplo: publicar o pacote, reiniciar o serviço e comparar o número da versão.",
+  "artifacts": "design.md + tasks.md",
+  "designPreview": {
+    "title": "Etapas de implantação no Design",
+    "summary": "design.md lista cada etapa, quem faz e como confirmar.",
+    "snippet": "| Etapa | Responsável | Confirmação |\n| --- | --- | --- |\n| Reiniciar o servidor | Dono | Número da versão |"
+  }
+}

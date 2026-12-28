@@ -1,0 +1,12 @@
+{
+  "label": "Plain language",
+  "description": "Explain new and internal terms where you first meet them.",
+  "outcome": "Adds a short glossary so the proposal can be read without asking what a word means.",
+  "example": "Example: explain lease seconds as how long a resource is held for one run.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Terms table in the proposal",
+    "summary": "proposal.md defines the terms it relies on.",
+    "snippet": "| Term | Meaning here | Example |\n| --- | --- | --- |\n| Lease | A time-limited hold | One build run |"
+  }
+}

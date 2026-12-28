@@ -1,0 +1,12 @@
+{
+  "label": "Verificación y permisos",
+  "description": "Indica dónde se acepta el cambio y qué permisos hacen falta antes de empezar.",
+  "outcome": "Añade una tabla de aceptación y una lista de permisos para que la implementación no se detenga a medias.",
+  "example": "Ejemplo: comprobar el diálogo en una instancia local, omitir móvil y pedir antes permiso de escritura en repos/web.",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "Verificación y permisos en Proposal",
+    "summary": "proposal.md indica el entorno y la evidencia de cada comprobación.",
+    "snippet": "| Qué comprobar | Entorno | Evidencia |\n| --- | --- | --- |\n| Diálogo de direcciones | Instancia local | Captura |"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Klare Sprache",
+  "description": "Neue und interne Begriffe dort erklären, wo sie zuerst vorkommen.",
+  "outcome": "Ergänzt ein kurzes Glossar, damit das Proposal ohne Rückfragen zu Begriffen lesbar ist.",
+  "example": "Beispiel: „lease seconds“ als Dauer erklären, die ein Lauf eine Ressource belegt.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Begriffstabelle im Proposal",
+    "summary": "proposal.md erklärt die verwendeten Begriffe.",
+    "snippet": "| Begriff | Bedeutung hier | Beispiel |\n| --- | --- | --- |\n| Lease | Befristete Belegung | Ein Build-Lauf |"
+  }
+}

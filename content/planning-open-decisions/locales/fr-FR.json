@@ -1,0 +1,12 @@
+{
+  "label": "Décisions en attente",
+  "description": "Rassembler les choix que vous seul pouvez faire, avec une recommandation pour chacun.",
+  "outcome": "Ajoute un tableau de décisions pour valider ou modifier les choix par défaut en une réponse.",
+  "example": "Exemple : garder ou supprimer les anciens instantanés locaux ; suppression recommandée et appliquée sans réponse.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Décisions en attente dans Proposal",
+    "summary": "proposal.md liste chaque question avec ses options et son choix par défaut.",
+    "snippet": "| Question | Recommandé | Sans réponse |\n| --- | --- | --- |\n| Garder les anciens instantanés ? | Supprimer | Supprimer |"
+  }
+}

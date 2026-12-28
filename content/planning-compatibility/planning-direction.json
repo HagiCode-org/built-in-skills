@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "compatibility",
+  "defaultEnabled": false,
+  "seed": "off",
+  "accent": "indigo",
+  "previews": {
+    "proposal": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

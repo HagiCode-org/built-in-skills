@@ -1,0 +1,12 @@
+{
+  "label": "Linguagem simples",
+  "description": "Explique termos novos ou internos quando aparecerem pela primeira vez.",
+  "outcome": "Adiciona um glossário curto para ler a proposta sem perguntar o que cada palavra significa.",
+  "example": "Exemplo: explicar lease seconds como o tempo que uma execução segura um recurso.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Tabela de termos na Proposal",
+    "summary": "proposal.md define os termos que usa.",
+    "snippet": "| Termo | Significado aqui | Exemplo |\n| --- | --- | --- |\n| Lease | Reserva com prazo | Uma compilação |"
+  }
+}

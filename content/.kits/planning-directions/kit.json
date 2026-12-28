@@ -11,6 +11,11 @@
     "planning-architecture",
     "planning-sequence",
     "planning-repository-scope",
-    "planning-enhanced-visualization"
+    "planning-enhanced-visualization",
+    "planning-verification-plan",
+    "planning-open-decisions",
+    "planning-rollout",
+    "planning-compatibility",
+    "planning-plain-language"
   ]
 }

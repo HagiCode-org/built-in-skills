@@ -1,0 +1,12 @@
+{
+  "label": "Compatibility and cleanup",
+  "description": "State what old behaviour is kept, what is dropped and what gets deleted.",
+  "outcome": "Adds a compatibility table so removal is deliberate and leftovers have tasks.",
+  "example": "Example: drop the old client path and delete its frozen list and tests.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Compatibility table in the proposal",
+    "summary": "proposal.md marks each old item as kept, migrated or dropped.",
+    "snippet": "| Old item | Decision | To delete |\n| --- | --- | --- |\n| Old client path | Drop | Frozen id list |"
+  }
+}

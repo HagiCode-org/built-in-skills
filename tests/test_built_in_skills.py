@@ -1221,7 +1221,13 @@ class PlanningDirectionsKitTests(unittest.TestCase):
         "sequence",
         "repository-scope",
         "enhanced-visualization",
+        "verification-plan",
+        "open-decisions",
+        "rollout",
+        "compatibility",
+        "plain-language",
     ]
+    DEFAULT_OFF = {"enhanced-visualization", "rollout", "compatibility", "plain-language"}
     LOCALES = ["de-DE", "en-US", "es-ES", "fr-FR", "ja-JP", "ko-KR", "pt-BR", "ru-RU", "zh-CN", "zh-Hant"]
     SHARED = "planning-mermaid-rules"
     MARKER = "<!-- include: planning-mermaid-rules -->"
@@ -1232,7 +1238,7 @@ class PlanningDirectionsKitTests(unittest.TestCase):
     def metadata(self, did: str) -> dict:
         return json.loads((self.skill_dir(did) / "planning-direction.json").read_text(encoding="utf-8"))
 
-    def test_kit_lists_the_eight_directions_in_order(self) -> None:
+    def test_kit_lists_the_directions_in_order(self) -> None:
         kit = json.loads((self.CONTENT / bis.KITS_DIR_NAME / self.KIT_ID / bis.KIT_FILE_NAME).read_text(encoding="utf-8"))
         self.assertEqual(kit["id"], self.KIT_ID)
         self.assertEqual(kit["skills"], [f"planning-{did}" for did in self.EXPECTED_ORDER])
@@ -1261,12 +1267,8 @@ class PlanningDirectionsKitTests(unittest.TestCase):
     def test_default_flags_match_the_design(self) -> None:
         for did in self.EXPECTED_ORDER:
             meta = self.metadata(did)
-            if did == "enhanced-visualization":
-                self.assertFalse(meta["defaultEnabled"])
-                self.assertEqual(meta["supersedes"], ["prototype"])
-            else:
-                self.assertTrue(meta["defaultEnabled"], did)
-                self.assertEqual(meta["supersedes"], [], did)
+            self.assertEqual(meta["defaultEnabled"], did not in self.DEFAULT_OFF, did)
+            self.assertEqual(meta["supersedes"], ["prototype"] if did == "enhanced-visualization" else [], did)
 
     def test_every_member_has_all_ten_locale_files_matching_previews(self) -> None:
         for did in self.EXPECTED_ORDER:

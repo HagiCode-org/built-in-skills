@@ -1,0 +1,12 @@
+{
+  "label": "Compatibilité et nettoyage",
+  "description": "Préciser les anciens comportements conservés, abandonnés et les éléments à supprimer.",
+  "outcome": "Ajoute un tableau de compatibilité pour supprimer en connaissance de cause et suivre les restes par des tâches.",
+  "example": "Exemple : abandonner la voie de l’ancien client et supprimer sa liste figée et ses tests.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Tableau de compatibilité dans Proposal",
+    "summary": "proposal.md indique pour chaque élément s’il est conservé, migré ou abandonné.",
+    "snippet": "| Ancien élément | Décision | À supprimer |\n| --- | --- | --- |\n| Voie de l’ancien client | Abandon | Liste d’id figée |"
+  }
+}

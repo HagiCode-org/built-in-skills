@@ -1,0 +1,12 @@
+{
+  "label": "驗收與授權",
+  "description": "寫明在哪裡驗收，以及開工前需要給齊哪些授權。",
+  "outcome": "增加驗收表和授權清單，實作途中不必停下來要權限。",
+  "example": "範例：在本地實例檢查對話框，不測行動端，開工前申請 repos/web 的寫入權限。",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "提案中的驗收與授權",
+    "summary": "proposal.md 列出每個檢查項的環境和證據。",
+    "snippet": "| 檢查內容 | 環境 | 證據 |\n| --- | --- | --- |\n| 方向對話框 | 本地實例 | 截圖 |"
+  }
+}

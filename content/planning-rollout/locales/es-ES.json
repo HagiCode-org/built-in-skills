@@ -1,0 +1,12 @@
+{
+  "label": "Puesta en marcha",
+  "description": "Planifica cómo se instala, reinicia o publica el cambio y cómo se confirma.",
+  "outcome": "Añade pasos de despliegue ordenados y con responsable para que se ejecute realmente la versión nueva.",
+  "example": "Ejemplo: publicar el paquete, reiniciar el servicio y comparar el número de versión.",
+  "artifacts": "design.md + tasks.md",
+  "designPreview": {
+    "title": "Pasos de puesta en marcha en Design",
+    "summary": "design.md indica cada paso, quién lo hace y cómo confirmarlo.",
+    "snippet": "| Paso | Responsable | Confirmación |\n| --- | --- | --- |\n| Reiniciar el servidor | Propietario | Número de versión |"
+  }
+}

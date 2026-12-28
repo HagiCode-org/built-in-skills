@@ -1,0 +1,12 @@
+{
+  "label": "Verification and access",
+  "description": "Say where the change is accepted and what must be granted before work starts.",
+  "outcome": "Adds an acceptance table and an access checklist so implementation does not stop halfway for permissions.",
+  "example": "Example: check the dialog on a local instance, skip mobile, and ask for write access to repos/web up front.",
+  "artifacts": "proposal.md + tasks.md",
+  "proposalPreview": {
+    "title": "Verification and access in the proposal",
+    "summary": "proposal.md lists each check with its environment and evidence.",
+    "snippet": "| What to check | Environment | Evidence |\n| --- | --- | --- |\n| Direction dialog | Local instance | Screenshot |"
+  }
+}

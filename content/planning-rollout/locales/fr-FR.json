@@ -1,0 +1,12 @@
+{
+  "label": "Mise en service",
+  "description": "Prévoir l’installation, le redémarrage ou la publication du changement et sa confirmation.",
+  "outcome": "Ajoute des étapes ordonnées avec un responsable pour que la nouvelle version tourne réellement.",
+  "example": "Exemple : publier le paquet, redémarrer le service puis comparer le numéro de version.",
+  "artifacts": "design.md + tasks.md",
+  "designPreview": {
+    "title": "Étapes de mise en service dans Design",
+    "summary": "design.md précise chaque étape, son responsable et sa confirmation.",
+    "snippet": "| Étape | Responsable | Confirmation |\n| --- | --- | --- |\n| Redémarrer le serveur | Propriétaire | Numéro de version |"
+  }
+}

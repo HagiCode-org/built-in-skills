@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "verification-plan",
+  "defaultEnabled": true,
+  "seed": "on",
+  "accent": "emerald",
+  "previews": {
+    "proposal": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

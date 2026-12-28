@@ -1,0 +1,12 @@
+{
+  "label": "Compatibilidad y limpieza",
+  "description": "Indica qué comportamiento antiguo se mantiene, cuál se abandona y qué se borra.",
+  "outcome": "Añade una tabla de compatibilidad para eliminar a propósito y con tareas para los restos.",
+  "example": "Ejemplo: abandonar la ruta del cliente antiguo y borrar su lista fija y sus pruebas.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Tabla de compatibilidad en Proposal",
+    "summary": "proposal.md marca cada elemento antiguo como mantenido, migrado o abandonado.",
+    "snippet": "| Elemento antiguo | Decisión | A borrar |\n| --- | --- | --- |\n| Ruta del cliente antiguo | Abandonar | Lista fija de id |"
+  }
+}

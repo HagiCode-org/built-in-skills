@@ -1,0 +1,12 @@
+{
+  "label": "Kompatibilität und Aufräumen",
+  "description": "Angeben, welches alte Verhalten bleibt, was entfällt und was gelöscht wird.",
+  "outcome": "Ergänzt eine Kompatibilitätstabelle, damit bewusst entfernt wird und Reste eigene Aufgaben haben.",
+  "example": "Beispiel: Alten Client-Pfad aufgeben und seine feste Liste samt Tests löschen.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Kompatibilitätstabelle im Proposal",
+    "summary": "proposal.md markiert jeden Altbestand als behalten, migriert oder entfallen.",
+    "snippet": "| Altbestand | Entscheidung | Zu löschen |\n| --- | --- | --- |\n| Alter Client-Pfad | Entfällt | Feste ID-Liste |"
+  }
+}

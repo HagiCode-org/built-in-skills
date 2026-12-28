@@ -1,0 +1,12 @@
+{
+  "label": "Compatibilidade e limpeza",
+  "description": "Diga qual comportamento antigo fica, o que sai e o que será apagado.",
+  "outcome": "Adiciona uma tabela de compatibilidade para remover de propósito e criar tarefas para as sobras.",
+  "example": "Exemplo: abandonar o caminho do cliente antigo e apagar a lista fixa e os testes.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Tabela de compatibilidade na Proposal",
+    "summary": "proposal.md marca cada item antigo como mantido, migrado ou abandonado.",
+    "snippet": "| Item antigo | Decisão | A apagar |\n| --- | --- | --- |\n| Caminho do cliente antigo | Abandonar | Lista fixa de ids |"
+  }
+}

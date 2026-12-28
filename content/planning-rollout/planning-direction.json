@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "rollout",
+  "defaultEnabled": false,
+  "seed": "off",
+  "accent": "orange",
+  "previews": {
+    "design": "markdown"
+  },
+  "supersedes": [],
+  "includes": []
+}

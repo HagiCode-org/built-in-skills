@@ -1,0 +1,12 @@
+{
+  "label": "Rollout",
+  "description": "Plan how the change gets installed, restarted or released, and how to confirm it.",
+  "outcome": "Adds ordered rollout steps with an owner for each, so the new version is actually running.",
+  "example": "Example: publish the package, restart the service, then compare the version number.",
+  "artifacts": "design.md + tasks.md",
+  "designPreview": {
+    "title": "Rollout steps in the design",
+    "summary": "design.md lists each step, who does it and how to confirm.",
+    "snippet": "| Step | Done by | How to confirm |\n| --- | --- | --- |\n| Restart server | Owner | Version number |"
+  }
+}

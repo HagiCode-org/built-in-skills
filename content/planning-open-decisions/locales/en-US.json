@@ -1,0 +1,12 @@
+{
+  "label": "Open decisions",
+  "description": "Collect the choices only you can make, each with a recommendation.",
+  "outcome": "Adds a decision table so you can approve or change the defaults in one reply.",
+  "example": "Example: keep or drop old local snapshots, recommended drop, and drop if there is no reply.",
+  "artifacts": "proposal.md",
+  "proposalPreview": {
+    "title": "Open decisions in the proposal",
+    "summary": "proposal.md lists each question with options and a default.",
+    "snippet": "| Question | Recommended | Without a reply |\n| --- | --- | --- |\n| Keep old snapshots? | Drop | Drop |"
+  }
+}
