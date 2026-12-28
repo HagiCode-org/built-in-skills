@@ -3,3 +3,8 @@ __pycache__/
 
 # Local deja session-rule export (auto-extracted from agent sessions; not committed)
 .deja/
+
+# Stray check frames from cinetic-studio runs. verify still hashes them.
+content/cinetic-studio/scripts/*.jpg
+content/cinetic-studio/scripts/*.jpeg
+content/cinetic-studio/scripts/*.png
