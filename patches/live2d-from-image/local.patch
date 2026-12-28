@@ -1,0 +1,29 @@
+diff --git a/scripts/live2d_pipeline.py b/scripts/live2d_pipeline.py
+index ebd75aa..45586bb 100644
+--- a/scripts/live2d_pipeline.py
++++ b/scripts/live2d_pipeline.py
+@@ -1413,6 +1413,24 @@ def build_p2l_mcp_cmd(
+         p2l_dir / "runtime" / "Contents" / "Home" / "bin" / "java",
+     )
+     java_exe = next((str(p) for p in java_candidates if p.exists()), "java")
++    headless_jar = app_dir / "psd2live-headless.jar"
++    if headless_jar.is_file():
++        # The headless release ships one jar with its own entry point and the same `mcp` options.
++        return [
++            java_exe,
++            "-Djava.awt.headless=true",
++            "--enable-native-access=ALL-UNNAMED",
++            "-Dfile.encoding=UTF-8",
++            "-jar",
++            str(headless_jar),
++            "mcp",
++            "--port",
++            str(port),
++            "--token",
++            token,
++            "--store",
++            str(store_dir),
++        ]
+     return [
+         java_exe,
+         f"-Djpackage.app-version={app_version}",

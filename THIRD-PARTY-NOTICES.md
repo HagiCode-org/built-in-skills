@@ -50,6 +50,9 @@ Sources and revisions are in `content/built-in-skills.lock.json`. This file reco
 | `solidity-auditor` | `pashov/skills`, path `solidity-auditor` | MIT | Copyright (c) 2024 AI Skills Contributors | `LICENSE` |
 | `cmake`, `conan-vcpkg`, `static-analysis`, `cpp-templates`, `cpp-modules`, `modern-c-cpp-standards`, `sanitizers`, `fuzzing`, `memory-safe-c-cpp`, `rust-unsafe`, `rust-ffi`, `zig-build-system`, `zig-cinterop`, `zig-compiler`, `zig-comptime`, `zig-cross`, `zig-debugging`, `zig-testing` | `mohitmishra786/low-level-dev-skills`, paths `skills/build-systems/<slug>`, `skills/compilers/<slug>`, `skills/runtimes/<slug>`, `skills/security/<slug>`, `skills/rust/<slug>` and `skills/zig/<slug>` | MIT | Copyright (c) 2026 chessMan | `LICENSE` in each folder |
 | `elixir`, `otp`, `phoenix`, `ecto`, `oban` | `georgeguimaraes/elixir-agent-tools`, paths `plugins/elixir-dev/skills/<slug>` | Apache-2.0 | Not stated in the license text | `LICENSE` in each folder |
+| `live2d-from-image` | `shino369/live2d-from-image`, repository root | MIT | Copyright (c) 2026 shino369 | `LICENSE` |
+| `ovm-live2d` | `Somiona/OpenVibeModel`, path `skills/ovm-live2d` | MIT | Copyright (c) 2026 OpenVibeModel Contributors | `LICENSE` |
+| `build-live2d` | `stvlynn/build-live2d`, repository root | MIT | Copyright (c) 2026 stvlynn | `LICENSE` |
 
 The license files in the table are the upstream files at the revision recorded in the lock file, copied unchanged. They were added to the skill folders by HagiCode and are not part of the upstream folders; the lock hash covers them.
 

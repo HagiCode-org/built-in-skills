@@ -1,0 +1,11 @@
+.gitattributes
+.github/
+.gitignore
+.prettierignore
+.prettierrc
+README.ja.md
+README.md
+README.zh-TW.md
+assets/
+scripts/__tests__/
+vitest.config.js

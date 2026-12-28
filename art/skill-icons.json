@@ -1321,6 +1321,18 @@
     "quota-dispatch": {
       "subject": "a fuel gauge dial with its needle near low beside a small pause and play pair, for reading quota notices and deciding how to go on",
       "accent": "#38bdf8"
+    },
+    "live2d-from-image": {
+      "subject": "a picture card with an arrow leading to a stack of three separated layers shaped like a face, for turning one illustration into a rigged Live2D model",
+      "accent": "#fb7185"
+    },
+    "ovm-live2d": {
+      "subject": "a signpost with two arrows beside a magnifying glass with a check mark, for choosing a Live2D route and checking the exported package",
+      "accent": "#fb7185"
+    },
+    "build-live2d": {
+      "subject": "a small wrench adjusting a warp grid with round control points, for rigging and repairing a Live2D model",
+      "accent": "#fb7185"
     }
   }
 }

@@ -104,6 +104,17 @@
       "contentHash": "sha256:13262fb4dd242d8680e9618d95b76ea126b354e2b9039765ec206867a0de895b"
     },
     {
+      "slug": "build-live2d",
+      "version": "11c6a90",
+      "source": {
+        "type": "github",
+        "repository": "stvlynn/build-live2d",
+        "ref": "11c6a9009bc5748d07b95c512829142704552ee1",
+        "path": "."
+      },
+      "contentHash": "sha256:27df1de5b1702e4b1bcecdc696d6827cabafb986ad6bf8507de4d2ad56622fab"
+    },
+    {
       "slug": "cargo-workspaces",
       "version": "0.1.0",
       "source": {
@@ -1477,6 +1488,17 @@
       "contentHash": "sha256:2f4302fdb8eff8fa3ba760d91b7db3f78fe95140f27911fd3dcac95cf0f67463"
     },
     {
+      "slug": "live2d-from-image",
+      "version": "257ec42",
+      "source": {
+        "type": "github",
+        "repository": "shino369/live2d-from-image",
+        "ref": "257ec422a364940b49818238b90725b924375ba3",
+        "path": "."
+      },
+      "contentHash": "sha256:bf90c43ac25ccfda0ba6f2e4b6a5ee8b9e4a95b66c8fdfa06a8f16334332004e"
+    },
+    {
       "slug": "locus-unity-bridge",
       "version": "711abaf",
       "source": {
@@ -1771,6 +1793,17 @@
         "path": "plugins/elixir-dev/skills/otp"
       },
       "contentHash": "sha256:0bb01348b7d31c3bd475ecdcd973b690e53dd16fd1da7cd48ffb11ec71585f25"
+    },
+    {
+      "slug": "ovm-live2d",
+      "version": "401b4e6",
+      "source": {
+        "type": "github",
+        "repository": "Somiona/OpenVibeModel",
+        "ref": "401b4e6e905898565145cc15b2992b39800ac273",
+        "path": "skills/ovm-live2d"
+      },
+      "contentHash": "sha256:ac5c74be2065247ffa20011c391691906a168572c9e2718172f83d2a2aaaae1e"
     },
     {
       "slug": "pdf",
