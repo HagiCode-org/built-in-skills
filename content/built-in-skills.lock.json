@@ -763,14 +763,14 @@
     },
     {
       "slug": "emil-design-eng",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": {
         "type": "github",
         "repository": "emilkowalski/skills",
-        "ref": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+        "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
         "path": "skills/emil-design-eng"
       },
-      "contentHash": "sha256:33abfdbd1dfd43f42ad8634c4e1847a8dc8725bb9b822ae29d945c51250224ac"
+      "contentHash": "sha256:1e468411cfe3bd19c4aa50f17e741b67dc3690dab24916719d16bcbf1f413d1b"
     },
     {
       "slug": "epic-infographics",
