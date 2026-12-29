@@ -1320,14 +1320,14 @@
     },
     {
       "slug": "instruction-surface-security",
-      "version": "9f062ca",
+      "version": "0129d83",
       "source": {
         "type": "github",
         "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "ref": "0129d834c3f03effb7567ab54560ab67c5aa4048",
         "path": "skills/instruction-surface-security"
       },
-      "contentHash": "sha256:1f09dfa148b6be638974781616e1581ff1bdd0a5d55844f4f7f47a074907290f"
+      "contentHash": "sha256:b79024e494b4f99744036e2e3999d83b7008ad23e503ebf8796af8890d1eebcc"
     },
     {
       "slug": "internal-comms",
