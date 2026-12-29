@@ -2990,14 +2990,14 @@
     },
     {
       "slug": "tool-design",
-      "version": "9f062ca",
+      "version": "0129d83",
       "source": {
         "type": "github",
         "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "ref": "0129d834c3f03effb7567ab54560ab67c5aa4048",
         "path": "skills/tool-design"
       },
-      "contentHash": "sha256:a8872fdff75b9618d47b2b76796f4bed591b27be0f327a7346274e4f0fd80c52"
+      "contentHash": "sha256:ba81a7a47f7c9500fde0fcc6d9ced6216ec021a5e0fa6b985d7fb694cd021315"
     },
     {
       "slug": "ts-strict-config",
