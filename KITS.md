@@ -63,7 +63,7 @@ What this means in practice:
 | Kit id | Skills |
 | --- | --- |
 | `designer` | `impeccable`, `frontend-design`, `web-design-guidelines`, `emil-design-eng`, `theme-factory`, `visualise`, `epic-infographics` |
-| `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own), `vue-best-practices`, `vue-debug-guides`, `vue-testing-best-practices` (upstream `vuejs-ai/skills`) |
+| `frontend` | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `vercel-react-native-skills`, `web-design-guidelines`, `webapp-testing`, `accessibility-wcag` (own), `tailwind-shadcn` (own), `vue-best-practices`, `vue-debug-guides`, `vue-testing-best-practices` (upstream `vuejs-ai/skills`), `svelte-core-bestpractices` (upstream `sveltejs/ai-tools`) |
 | `hagicode-extend` | `repo-workflow` (own) |
 | `planning-directions` | `planning-explore`, `planning-change-map`, `planning-flowchart`, `planning-prototype`, `planning-architecture`, `planning-sequence`, `planning-repository-scope`, `planning-enhanced-visualization`, `planning-verification-plan`, `planning-open-decisions`, `planning-rollout`, `planning-compatibility`, `planning-plain-language` (all own). Shared rules `planning-mermaid-rules` (own) are not a member. The server reads this kit to build the proposal planning directions; see `README.md`, section "Planning directions" |
 | `writer` | `humanizer`, `copywriting`, `copy-editing` (upstream `marketingskills`), `internal-comms` (upstream `anthropics/skills`), `chinese-writing-style` (own). Its `directive` makes the AI-tone pass mandatory for every Chinese or English document, not for direct chat output |
@@ -101,10 +101,10 @@ What this means in practice:
 | `unity` | `unity-csharp-patterns`, `unity-architecture`, `unity-editor-tooling`, `unity-performance`, `unity-ui-toolkit-ugui`, `unity-testing`, `unity-assets-inspection` (own), `locus-unity-bridge` (upstream, Windows only) |
 | `godot` | `gdscript-patterns`, `csharp-godot`, `csharp-signals`, `component-system`, `godot-ui`, `export-pipeline`, `godot-testing` (upstream `jame581/GodotPrompter`) |
 | `game-modding` | `mod-research-prior-art`, `harmony-patching`, `bepinex-plugin`, `unity-mod-runtime-rules`, `mod-packaging-and-release`, `steam-workshop-publish`, `mod-compat-and-dependencies`, `mod-debug-hooks` (own), `unity-modding` (upstream `josiahsiegel/claude-plugin-marketplace`) |
-| `testing-qa` | `webapp-testing`, `agent-browser` (upstream `vercel-labs/agent-browser`), `test-driven-development`, `e2e-playwright`, `test-strategy` (own) |
+| `testing-qa` | `webapp-testing`, `agent-browser` (upstream `vercel-labs/agent-browser`), `test-driven-development`, `e2e-playwright`, `test-strategy` (own), `api-testing` (upstream `petrkindlmann/qa-skills`) |
 | `automation` | `agent-browser`, `webapp-testing`, `e2e-playwright`, `shell-scripting`, `powershell-safe-invocation`, `github-actions` |
 | `devops` | `docker`, `github-actions`, `shell-scripting`, `github-release-flow` (own), `powershell-safe-invocation` (upstream `Misaka-Mikoto-Tech/agent-skills`), `nuget-trusted-publishing` (upstream `dotnet/skills`), `terraform-skill` (upstream `antonbabenko/terraform-skill`, one local edit) |
-| `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own) |
+| `security` | `security-review`, `threat-modeling`, `secrets-hygiene`, `dependency-audit` (own), `antfu-repo-security` (upstream `antfu/skills`) |
 | `agent-builder` | `skill-creator`, `mcp-builder` (upstream `anthropics/skills`), `prompt-engineering` (own), `tool-design`, `evaluation`, `multi-agent-patterns`, `harness-engineering`, `instruction-surface-security` (upstream `muratcankoylan/Agent-Skills-for-Context-Engineering`) |
 | `backend-design` | `api-and-interface-design`, `performance-optimization`, `observability-and-instrumentation`, `deprecation-and-migration` (upstream `addyosmani/agent-skills`), `architecture-patterns` (upstream `wshobson/agents`) |
 

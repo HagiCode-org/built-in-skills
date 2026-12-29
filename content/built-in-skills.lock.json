@@ -22,6 +22,17 @@
       "contentHash": "sha256:b744eb9af3f67e748f9bfaf9da481780cd9904dd089ccb80ac660e29fae91872"
     },
     {
+      "slug": "antfu-repo-security",
+      "version": "2026.12.13",
+      "source": {
+        "type": "github",
+        "repository": "antfu/skills",
+        "ref": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+        "path": "skills/antfu-repo-security"
+      },
+      "contentHash": "sha256:4d2539fe206cb7830199d900c2700e6ab0b3690588e66500c6558fad1fe99e71"
+    },
+    {
       "slug": "api-and-interface-design",
       "version": "702dac3",
       "source": {
@@ -31,6 +42,17 @@
         "path": "skills/api-and-interface-design"
       },
       "contentHash": "sha256:1222e5099b5d7e75297a0f00eab979880584f2d8a58d4c3574197eae89f477e1"
+    },
+    {
+      "slug": "api-testing",
+      "version": "2.3",
+      "source": {
+        "type": "github",
+        "repository": "petrkindlmann/qa-skills",
+        "ref": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+        "path": "skills/api-testing"
+      },
+      "contentHash": "sha256:dec9ef9a36c50b900f7e12b7c1df5667d26db5f623a2efae7f754481db60c882"
     },
     {
       "slug": "apple-hig",
@@ -2836,6 +2858,17 @@
         "path": "content/summarize-report"
       },
       "contentHash": "sha256:f9f6cf3197dc5940a2737071968276944077b03130a427044b315e129badf548"
+    },
+    {
+      "slug": "svelte-core-bestpractices",
+      "version": "0b1b4fc",
+      "source": {
+        "type": "github",
+        "repository": "sveltejs/ai-tools",
+        "ref": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
+        "path": "tools/skills/svelte-core-bestpractices"
+      },
+      "contentHash": "sha256:7fe65174c9b64afa7fbd4803fa687970797548475d982067ea6828096ebe4e9e"
     },
     {
       "slug": "swift-concurrency",

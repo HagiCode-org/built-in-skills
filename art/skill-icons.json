@@ -1341,6 +1341,18 @@
     "quota-dispatch": {
       "subject": "a fuel gauge dial with its needle near low beside a small pause and play pair, for reading quota notices and deciding how to go on",
       "accent": "#38bdf8"
+    },
+    "svelte-core-bestpractices": {
+      "subject": "a bold lightning-shaped ribbon flowing between two linked nodes, for reactive Svelte components",
+      "accent": "#22d3ee"
+    },
+    "antfu-repo-security": {
+      "subject": "a shield with a git branch fork inside it, for hardening a source repository",
+      "accent": "#34d399"
+    },
+    "api-testing": {
+      "subject": "two facing plug connectors with a check mark between them, for testing an API",
+      "accent": "#22d3ee"
     }
   }
 }

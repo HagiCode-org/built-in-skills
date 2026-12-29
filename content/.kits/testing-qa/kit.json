@@ -30,6 +30,7 @@
     "agent-browser",
     "e2e-playwright",
     "test-strategy",
-    "test-driven-development"
+    "test-driven-development",
+    "api-testing"
   ]
 }

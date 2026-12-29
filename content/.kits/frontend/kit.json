@@ -14,6 +14,7 @@
     "tailwind-shadcn",
     "vue-best-practices",
     "vue-debug-guides",
-    "vue-testing-best-practices"
+    "vue-testing-best-practices",
+    "svelte-core-bestpractices"
   ]
 }

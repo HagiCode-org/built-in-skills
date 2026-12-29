@@ -1070,6 +1070,7 @@ class RealContentTests(unittest.TestCase):
                 "vue-best-practices",
                 "vue-debug-guides",
                 "vue-testing-best-practices",
+                "svelte-core-bestpractices",
             ],
         )
 
