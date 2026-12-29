@@ -1309,14 +1309,14 @@
     },
     {
       "slug": "impeccable",
-      "version": "4.13.20",
+      "version": "4.13.22",
       "source": {
         "type": "github",
         "repository": "pbakaus/impeccable",
-        "ref": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7",
+        "ref": "11c04008e739c8004761b43d9aa6a3e73937d305",
         "path": ".agents/skills/impeccable"
       },
-      "contentHash": "sha256:2cd50f10ac8e9b5e942b4e97f91a326eb744267c97544cc6e47e1cf650c53ec1"
+      "contentHash": "sha256:2ffeabdd6b30d677bbadec9bcc850e7ebaa99e757518174793924295fe721fe1"
     },
     {
       "slug": "instruction-surface-security",

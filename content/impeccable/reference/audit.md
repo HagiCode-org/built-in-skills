@@ -83,7 +83,7 @@ Run the bundled detector and verify each finding in context. Look for repeated i
 | 5 | Implementation Integrity | ? | |
 | **Total** | | **??/20** | **[Rating band]** |
 
-**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues)
+**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (weak dimensions), 10-13 Acceptable (significant work), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues). A P0 or P1 issue caps the word at Acceptable; the score stays.
 
 **Preview.** Right after the table, show the score preview defined in [data-preview.md](data-preview.md): the five dimension scores out of 4, the total out of 20 with its rating band, and the P0 to P3 counts. Use exactly the same scores and total as the table above, and draw nothing the table does not show. The preview is part of this report and does not gate it.
 
@@ -102,7 +102,7 @@ Tag every issue with **P0-P3 severity**:
 - **P0 Blocking**: Prevents task completion. Fix immediately
 - **P1 Major**: Significant difficulty or WCAG AA violation. Fix before release
 - **P2 Minor**: Annoyance, workaround exists. Fix in next pass
-- **P3 Polish**: Nice-to-fix, no real user impact. Fix if time permits
+- **P3 Polish**: Nice-to-fix, no user impact. Fix if time permits
 
 For each issue, document:
 - **[P?] Issue name**

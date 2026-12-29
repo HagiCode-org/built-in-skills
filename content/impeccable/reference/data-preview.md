@@ -53,7 +53,7 @@ A gate yields one SVG. Draw it once, in a single `visualizer` fence, however man
 | `document` (Scan mode) | A swatch strip of the extracted colors, each labeled with its role and value. A stepped bar ramp for the type scale. Short bars for the spacing steps and the radii steps. | Step 2 auto-extraction (extracted). |
 | `optimize` | One bar per measured metric (LCP, INP, CLS, and bundle size where measured), with a tick at its budget: LCP 2.5 s, INP 200 ms, CLS 0.1. Unmeasured metrics are omitted or labeled `not measured`. | Measured in this run. |
 | `audit` | Five bars for the dimension scores, each scaled 0 to 4. The total out of 20 with its rating band. A P0 to P3 count strip. Values identical to the Audit Health Score table. | Assessed scores; counts from the findings. |
-| `critique` | One bar per scored heuristic, scaled 0 to 4, with the total. Values identical to the Design Health Score table. Heuristics scored `n/a` are left out. | Assessed scores. |
+| `critique` | One bar per scored row, scaled 0 to 4, labelled with the row name, with the total. Values identical to the Design health table. Rows scored `n/a` are left out. | Assessed scores. |
 
 ### Interface-changing commands
 

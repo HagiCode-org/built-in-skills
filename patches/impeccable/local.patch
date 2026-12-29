@@ -12,12 +12,12 @@ index b5dac35..6aba492 100644
  
  Transform and opacity are reliable foundations, not the entire palette. Choose properties for what the transition communicates:
 diff --git a/reference/audit.md b/reference/audit.md
-index 3fd9693..81a3e9e 100644
+index 4dceb31..9108143 100644
 --- a/reference/audit.md
 +++ b/reference/audit.md
 @@ -85,6 +85,8 @@ Run the bundled detector and verify each finding in context. Look for repeated i
  
- **Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues)
+ **Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (weak dimensions), 10-13 Acceptable (significant work), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues). A P0 or P1 issue caps the word at Acceptable; the score stays.
  
 +**Preview.** Right after the table, show the score preview defined in [data-preview.md](data-preview.md): the five dimension scores out of 4, the total out of 20 with its rating band, and the P0 to P3 counts. Use exactly the same scores and total as the table above, and draw nothing the table does not show. The preview is part of this report and does not gate it.
 +
@@ -63,26 +63,26 @@ index 02fa661..eaa83e4 100644
  
  - Let the strongest color own a deliberate region or role instead of scattering tiny accents.
 diff --git a/reference/critique.md b/reference/critique.md
-index 61b9d40..bb708bc 100644
+index d044737..cf6bf29 100644
 --- a/reference/critique.md
 +++ b/reference/critique.md
-@@ -116,6 +116,8 @@ Declare the method on the first line:
+@@ -142,6 +142,8 @@ A group with no findings gets no heading. Every problem named anywhere is an ite
  
- The applicable maximum is 4 times the number of scored heuristics (never print `/40` over a partial set). Score honestly: a 4 means genuinely excellent, and most real interfaces land between 20 and 32 out of 40. On Persuade and Experience surfaces, heuristics 7, 10, or any genuinely inapplicable heuristic may be marked `n/a` with a one-line reason, renormalizing the total and rating band (for example **24/32**) and recording both `max_score` and `na_heuristics` in the snapshot.
+ The applicable maximum is 4 per scored heuristic (never `of 40` over a partial set). Score honestly: 4 is excellent; most interfaces land at 20 to 32 of 40. On Persuade and Experience surfaces, heuristics 7, 10 or any genuinely inapplicable one may be `n/a` with a one-line reason, renormalizing total and band (**24 of 32**) and recording `max_score` and `na_heuristics`. The rating is the band word from [Scoring the report](#scoring-the-report), lowercase.
  
-+**Preview.** After the Design Health Score, show the heuristic preview defined in [data-preview.md](data-preview.md): one bar per scored heuristic, scaled 0 to 4, with the total. Use exactly the same scores and total as the table above, and leave out `n/a` heuristics. The preview is part of this report, not a gate before it.
++**Preview.** After the Design health table, show the preview defined in [data-preview.md](data-preview.md): one bar per scored row, scaled 0 to 4, labelled with the row name, with the total. Use exactly the same scores and total as the table, and leave out `n/a` rows. The preview is part of this report, not a gate before it.
 +
- #### Design Specificity Verdict
+ Be direct and specific: exact elements, user impact, concrete fixes (never "consider exploring"), no softened criticism.
  
- **Start here.** State whether the work feels authored for this product or category-interchangeable.
-@@ -188,7 +190,7 @@ Save the report to `.impeccable/critique/` so `$impeccable polish` can inherit i
+ #### Reference block
+@@ -193,7 +195,7 @@ Save the report to `.impeccable/critique/` so `$impeccable polish` can inherit i
  
- ### Ask the User
+ ### Close with one offer
  
--In the same message after the delivered report and trend line, ask 2 to 4 concrete, finding-grounded questions with 2 to 3 options each. Ask with Codex's structured user-input/question tool when available, or directly in chat if it is not, and wait for the answer before continuing. Cover priority direction (top issue categories), design intent (if a tonal mismatch appeared), scope (top 3, critical only, or all issues), and optional off-limits constraints if many areas are affected. Never ask generic audience questions or end with only open-ended prompts.
-+In the same message after the delivered report and trend line, ask 2 to 4 concrete, finding-grounded questions with 2 to 3 options each. Ask with Ask User Question when it is available, or directly in chat when it is not or it returns an error, and wait for the answer before continuing. Cover priority direction (top issue categories), design intent (if a tonal mismatch appeared), scope (top 3, critical only, or all issues), and optional off-limits constraints if many areas are affected. Never ask generic audience questions or end with only open-ended prompts.
+-In the same message after the report and trend line, ask one question built from the findings, with 2 to 3 options. Ask with Codex's structured user-input/question tool when available, or directly in chat if it is not, and wait for the answer before continuing. Name the work: "Want me to fix the four Fix first problems now?" with options such as those now, everything listed, or choosing which. Never ask generic audience questions, stack questions, or end on an open-ended prompt.
++In the same message after the report and trend line, ask one question built from the findings, with 2 to 3 options. Ask with Ask User Question when it is available, or directly in chat when it is not or it returns an error, and wait for the answer before continuing. Name the work: "Want me to fix the four Fix first problems now?" with options such as those now, everything listed, or choosing which. Never ask generic audience questions, stack questions, or end on an open-ended prompt.
  
- Skipping is permitted only when the report has **fewer than 3 Priority Issues** or on a read-only or delegated run. Emit either the targeted questions or the literal line `Questions skipped: <reason>` naming the count or delegated run.
+ Skip only when the report has **fewer than 3 findings** or on a read-only or delegated run. Emit the offer or the literal line `Questions skipped: <reason>` naming the count or delegated run. A delegated run has no archive, so it prints the reference block, `#### All Findings` first, directly before its skip line.
  
 diff --git a/reference/delight.md b/reference/delight.md
 index 60a8e83..b5f822b 100644
@@ -111,7 +111,7 @@ index c667ade..eecf51e 100644
  
  Systematically remove complexity across these dimensions:
 diff --git a/reference/document.md b/reference/document.md
-index 2bd09b6..7e14056 100644
+index 334e57d..d01fa30 100644
 --- a/reference/document.md
 +++ b/reference/document.md
 @@ -73,6 +73,8 @@ Draft the YAML frontmatter and section facts from discovered tokens:

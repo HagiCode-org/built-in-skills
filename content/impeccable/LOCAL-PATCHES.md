@@ -10,7 +10,7 @@ Each patched file gets a short gate paragraph that points to `reference/data-pre
 - `reference/document.md`: gate before Step 3 of Scan mode. Seed mode has no preview.
 - `reference/optimize.md`: gate before Optimization Strategy.
 - `reference/audit.md`: preview after the Audit Health Score table. The closing follow-up prose is replaced with an Ask User Question choice.
-- `reference/critique.md`: preview after the Design Health Score. "Ask the User" uses Ask User Question. Its existing rules are kept.
+- `reference/critique.md`: preview after the Design health table. "Ask the User" uses Ask User Question. Its existing rules are kept.
 - `reference/overdrive.md`: direction-comparison preview before the pick, drawn as one in-context SVG of the surface with a labelled panel per direction. Stop is added as an option.
 - `reference/bolder.md`: gate before The amplification. The gate paragraph draws the one planned move in place on the surface.
 - `reference/quieter.md`: gate before Refine the Design. The gate paragraph places current and planned intensity as labelled marks on the in-context drawing of the surface.
