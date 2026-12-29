@@ -27,7 +27,7 @@ THIRD-PARTY-NOTICES.md            sources and licenses of copied skills
 
 Everything outside `content/` stays out of release packages. Only `content/` is the publishable unit.
 
-Current skills: the 323 folders under `content/`, one per entry in `content/built-in-skills.lock.json` (`verify` checks that the two match). The kits and their members are listed in `KITS.md`.
+Current skills: the 338 folders under `content/`, one per entry in `content/built-in-skills.lock.json` (`verify` checks that the two match). The kits and their members are listed in `KITS.md`.
 
 ## Skill Kits
 
