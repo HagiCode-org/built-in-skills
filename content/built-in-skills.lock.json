@@ -2155,14 +2155,14 @@
     },
     {
       "slug": "python-design-patterns",
-      "version": "40d8d5d",
+      "version": "6bd8827",
       "source": {
         "type": "github",
         "repository": "wshobson/agents",
-        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "ref": "6bd882757248cbe78282d8625b61fec169bf3045",
         "path": "plugins/python-development/skills/python-design-patterns"
       },
-      "contentHash": "sha256:fb2fc5468ffaad798e61dd83e76bda1424218fd4010c09d466dbc46ece3c8b9c"
+      "contentHash": "sha256:66a6ace9406bd9ba3cdf21f5ab4107e6277362288cfb246acea1653778a60ee3"
     },
     {
       "slug": "python-error-handling",
