@@ -743,14 +743,14 @@
     },
     {
       "slug": "elixir",
-      "version": "ac3a5a1",
+      "version": "e944fed",
       "source": {
         "type": "github",
         "repository": "georgeguimaraes/elixir-agent-tools",
-        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "ref": "e944fed864979db53f119ebb2e7ea63080fa7635",
         "path": "plugins/elixir-dev/skills/elixir"
       },
-      "contentHash": "sha256:98635537e46f2f61aef3ce3412a2a4c75653dab2f93462aca967ef2c8dcf5b67"
+      "contentHash": "sha256:3a116528f158d5a27c847328f45e3d1eff47f1bbe406d2891570b1b51382a8a6"
     },
     {
       "slug": "elixir-testing",
