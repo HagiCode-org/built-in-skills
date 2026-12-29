@@ -2367,14 +2367,14 @@
     },
     {
       "slug": "remotion-to-hyperframes",
-      "version": "78f4432",
+      "version": "805304e",
       "source": {
         "type": "github",
         "repository": "heygen-com/hyperframes",
-        "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
+        "ref": "805304e79d619f880949bf9d41e0eb5991dd93bf",
         "path": "skills/remotion-to-hyperframes"
       },
-      "contentHash": "sha256:c31ab59b6b69e8993e7d4f71176589c8beccbbcb45adfb541db28430e9fb6605"
+      "contentHash": "sha256:a5149d6a6e7972d58ed89af0ef88f6cfb7dc31d20aa56fe6f92d0b567b5a9352"
     },
     {
       "slug": "repo-kit-binding",
