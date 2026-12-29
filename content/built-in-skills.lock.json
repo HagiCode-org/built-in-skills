@@ -2199,14 +2199,14 @@
     },
     {
       "slug": "python-project-structure",
-      "version": "40d8d5d",
+      "version": "6bd8827",
       "source": {
         "type": "github",
         "repository": "wshobson/agents",
-        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "ref": "6bd882757248cbe78282d8625b61fec169bf3045",
         "path": "plugins/python-development/skills/python-project-structure"
       },
-      "contentHash": "sha256:db775babba1240109b43bfb1410abde531889bc3da3fb47999cf58fa55448eb3"
+      "contentHash": "sha256:5889d75ecfcb15904dda0031d17683fc9c01acbfa3f7b14cdb5cbd54de076ec8"
     },
     {
       "slug": "python-testing-patterns",
