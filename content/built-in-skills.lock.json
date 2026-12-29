@@ -63,14 +63,14 @@
     },
     {
       "slug": "async-python-patterns",
-      "version": "40d8d5d",
+      "version": "6bd8827",
       "source": {
         "type": "github",
         "repository": "wshobson/agents",
-        "ref": "40d8d5db4f9652b26b06c1e95d74098e167f3193",
+        "ref": "6bd882757248cbe78282d8625b61fec169bf3045",
         "path": "plugins/python-development/skills/async-python-patterns"
       },
-      "contentHash": "sha256:f500a4080bf065a191d481582da6fde05f0564f82c9624c18edb431fb0379ac5"
+      "contentHash": "sha256:8a3e1c2258e5d635cf5d5edaa093a8fc4faa875331d4396b030500252e5d80f3"
     },
     {
       "slug": "bepinex-plugin",
