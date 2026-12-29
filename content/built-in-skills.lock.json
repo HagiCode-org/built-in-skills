@@ -723,14 +723,14 @@
     },
     {
       "slug": "ecto",
-      "version": "ac3a5a1",
+      "version": "e944fed",
       "source": {
         "type": "github",
         "repository": "georgeguimaraes/elixir-agent-tools",
-        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "ref": "e944fed864979db53f119ebb2e7ea63080fa7635",
         "path": "plugins/elixir-dev/skills/ecto"
       },
-      "contentHash": "sha256:02468a23f5386be5f332e1514aea9986e22ec71b10de6d29e8e0f7597943cad2"
+      "contentHash": "sha256:15624c3c83fa504369ec3661e13df8848943575b15e6fe935a545c41a019895f"
     },
     {
       "slug": "ef-core",
