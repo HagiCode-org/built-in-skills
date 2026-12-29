@@ -1794,14 +1794,14 @@
     },
     {
       "slug": "phoenix",
-      "version": "ac3a5a1",
+      "version": "e944fed",
       "source": {
         "type": "github",
         "repository": "georgeguimaraes/elixir-agent-tools",
-        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "ref": "e944fed864979db53f119ebb2e7ea63080fa7635",
         "path": "plugins/elixir-dev/skills/phoenix"
       },
-      "contentHash": "sha256:d089ff979dbb8f0cce16bc6d586cc7526848a508a2f066a17035682b4c1e1db6"
+      "contentHash": "sha256:7ff35297d958418facbab256145d7c3900ea909fdc57ca2ac97caa45c193957c"
     },
     {
       "slug": "php-composer-packaging",
