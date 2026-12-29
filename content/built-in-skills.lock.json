@@ -3201,11 +3201,11 @@
     },
     {
       "slug": "visualise",
-      "version": "6ffdc61",
+      "version": "40d73ca",
       "source": {
         "type": "github",
         "repository": "HagiCode-org/skills-visualise",
-        "ref": "6ffdc613582f0c2829594c3e56132db14bc92071",
+        "ref": "40d73cac8615bfee2ae301191f6cfdd12446ab99",
         "path": "."
       },
       "contentHash": "sha256:fd28a9d5b748dcc1e112fe31cc96ef668d9aec711dcd043fc44d303dc90cf143"
