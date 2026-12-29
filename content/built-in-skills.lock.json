@@ -1763,14 +1763,14 @@
     },
     {
       "slug": "otp",
-      "version": "ac3a5a1",
+      "version": "e944fed",
       "source": {
         "type": "github",
         "repository": "georgeguimaraes/elixir-agent-tools",
-        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "ref": "e944fed864979db53f119ebb2e7ea63080fa7635",
         "path": "plugins/elixir-dev/skills/otp"
       },
-      "contentHash": "sha256:0bb01348b7d31c3bd475ecdcd973b690e53dd16fd1da7cd48ffb11ec71585f25"
+      "contentHash": "sha256:69931403f5dbec6291b677e5142a3f38327ce668a71a7442afcd4b89d15158aa"
     },
     {
       "slug": "pdf",
