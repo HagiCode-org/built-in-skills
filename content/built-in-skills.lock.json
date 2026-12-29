@@ -1721,14 +1721,14 @@
     },
     {
       "slug": "oban",
-      "version": "ac3a5a1",
+      "version": "e944fed",
       "source": {
         "type": "github",
         "repository": "georgeguimaraes/elixir-agent-tools",
-        "ref": "ac3a5a1661a087158b39d5eb742b3c25fe3c7b44",
+        "ref": "e944fed864979db53f119ebb2e7ea63080fa7635",
         "path": "plugins/elixir-dev/skills/oban"
       },
-      "contentHash": "sha256:a0340f75e6f4d4e0b1b15cbb1186144cb9901d99816d5d6102ffdc724815a6a3"
+      "contentHash": "sha256:05363d695ac54cf1bfc55340a1501b843458a59ac9a66f7a61a6baaf80d787a3"
     },
     {
       "slug": "observability-and-instrumentation",
