@@ -1260,7 +1260,7 @@
       "source": {
         "type": "github",
         "repository": "blader/humanizer",
-        "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+        "ref": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
         "path": "."
       },
       "contentHash": "sha256:38ef0216d6b3b45d48d214edef82a0269f45008b2854b2c3f0b688764b73948e"
