@@ -2630,14 +2630,14 @@
     },
     {
       "slug": "shader-programming",
-      "version": "2edd54a",
+      "version": "07bce98",
       "source": {
         "type": "github",
         "repository": "gamedev-skills/awesome-gamedev-agent-skills",
-        "ref": "2edd54a2af7234030770e862b155057df79988be",
+        "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
         "path": "skills/disciplines/shader-programming"
       },
-      "contentHash": "sha256:54b867142a3ccb77c2c1043f65062a1345674b7dd2190a971e5e7ea4c5e0c516"
+      "contentHash": "sha256:f436a043da2996562473206edd3d3629fbf1c13473de62e04aa77866973955aa"
     },
     {
       "slug": "shell-scripting",
