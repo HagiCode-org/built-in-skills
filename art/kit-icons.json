@@ -185,10 +185,6 @@
     "planning-directions": {
       "subject": "a fanned stack of three cards with a path arrow, for a bundle of planning directions",
       "accent": "#e879f9"
-    },
-    "live2d": {
-      "subject": "a simple anime-style head with a winking eye inside a deformation grid of thick lines and round handles, for Live2D model making",
-      "accent": "#fb7185"
     }
   }
 }
