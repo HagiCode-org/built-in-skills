@@ -77,7 +77,6 @@ What this means in practice:
 | `design-languages` | `design-md-authoring`, `material-design`, `apple-hig`, `fluent-design` (own), `brand-guidelines` (upstream `anthropics/skills`), `impeccable` |
 | `mobile` | `vercel-react-native-skills`, `expo-workflow`, `mobile-ux-review` (own), `design-mobile-apps` (upstream `designed-by-ai/skills`), `react-native-best-practices`, `upgrading-react-native` (upstream `callstackincubator/agent-skills`) |
 | `video-motion` | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`, `style-sampling` (upstream `heygen-com/hyperframes`), `cinetic-studio` (upstream `Leonxlnx/cinetic`) |
-| `live2d` | `live2d-from-image` (upstream `shino369/live2d-from-image`), `ovm-live2d` (upstream `Somiona/OpenVibeModel`), `build-live2d` (upstream `stvlynn/build-live2d`) |
 | `game-design` | `game-design-document`, `gameplay-loops-and-balance`, `level-and-progression-design`, `game-ui-ux`, `playtest-feedback` (own) |
 | `dotnet` | `dotnet-idioms`, `aspnet-core`, `ef-core`, `orleans`, `dotnet-async-concurrency`, `dotnet-testing`, `nuget-publish` (own), `dotnet-webapi`, `optimizing-ef-core-queries` (upstream `dotnet/skills`) |
 | `rust` | `rust-engineer` (upstream `Jeffallan/claude-skills`), `rust-async-patterns` (upstream `wshobson/agents`), `rust-unsafe`, `rust-ffi` (upstream `mohitmishra786/low-level-dev-skills`), `cargo-workspaces`, `rust-testing-benchmarks` (own) |
