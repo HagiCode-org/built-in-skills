@@ -1661,14 +1661,14 @@
     },
     {
       "slug": "multi-agent-patterns",
-      "version": "9f062ca",
+      "version": "0129d83",
       "source": {
         "type": "github",
         "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-        "ref": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
+        "ref": "0129d834c3f03effb7567ab54560ab67c5aa4048",
         "path": "skills/multi-agent-patterns"
       },
-      "contentHash": "sha256:ad9420cbff0de03d0455ac24e4a05ed2b441640bdabc231bc1d61db89ae8582c"
+      "contentHash": "sha256:596cbe68c2cae577934b242f81e0951fe2a4e5be9b261b00b2609a411bf3cb71"
     },
     {
       "slug": "node-tooling",

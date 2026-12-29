@@ -1,0 +1,2 @@
+# Upstream tests are not part of the shipped skill.
+tests/
