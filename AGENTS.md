@@ -29,7 +29,7 @@ python3 scripts/built_in_skills.py capture-patches <slug>      # record hand edi
 python3 -m unittest discover -s tests -v           # tests for the tool and the real content
 ```
 
-The tool is standard library only. `verify` and `audit` also import the release package audit from the Build Tools checkout `../hagibuild` (override with `--hagibuild <dir>` or `HAGIBUILD_DIR`), which needs PyYAML; without that checkout they exit 2 and never report a pass. The other commands need neither.
+The tool is standard library only. `verify` and `audit` also import the release package audit from the Build Tools checkout `../hagibuild` (override with `--hagibuild <dir>` or `HAGIBUILD_DIR`), which needs PyYAML; without that checkout they exit 2 and never report a pass. `update` and `sync-hagi` also need it before they write (see Rules). `hash`, `check-upstream` and `capture-patches` need neither.
 
 ## Rules
 
