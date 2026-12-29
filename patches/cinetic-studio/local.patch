@@ -1,8 +1,8 @@
 diff --git a/references/tools.md b/references/tools.md
-index e9a489a..62e0b06 100644
+index 98c168b..4f90292 100644
 --- a/references/tools.md
 +++ b/references/tools.md
-@@ -271,6 +271,10 @@ st.finish("picture.mp4", "launch.mp4", 40, 60,
+@@ -308,6 +308,10 @@ st.finish("picture.mp4", "launch.mp4", 40, 60,
  
  This small example demonstrates the calls. Author the score and place the rest of the effects around your film. Use unique names for revisions. `st.expose(scene, frame_number, samples=4)` returns one still. `linear=True` averages the exposure in linear light for bright reflections. `check(frame)` can enforce a memory or interruption policy once per second of footage. Budget a real test before committing. For complex lighting, use the same shutter logic in the project’s GPU renderer.
  
@@ -12,7 +12,7 @@ index e9a489a..62e0b06 100644
 +
  **Recover expensive shots.** The second call assumes you run the scene from a Python file. List all scene code, data, fonts, textures and shaders under `inputs`. Change `revision` for changes outside those files, such as a seed or imported package update. Use deterministic functions of time, including the sample count. Each 240-frame part takes four seconds on screen at 60 fps. Run the same command after interruption. Intact parts are reused by SHA-256, new parts are encoded individually and the final assembly copies their packets and checks the presentation and decoding timestamps of every packet. A completed destination is protected. Allow room for the parts and assembled picture. Omit `cache`, `chunk`, `inputs` and `revision` together for one continuous encode. Inspect grain and quality on either side of joins, where the encoder restarts.
  
- A `Cue` uses file, zero-based destination frame, **absolute source hit in milliseconds**, trim start and length in seconds, peak dBFS and descriptive action. Optional pan ranges from −1 to 1. `speed` changes pitch and duration together. `reverse=True` reflects the alignment within the trim. `tail` is the release fade in seconds. A duck is a tuple of action frame, lead seconds, recovery seconds and attenuation in dB. Use the same event frame for the picture and the sound.
+ **Keep approved shots.** When revising a single exchange, render separate silent MP4 ranges on the absolute frame clock. Stop is exclusive. Keep the same encoder settings and frame rate across all shots. Include enough of the approach and landing to cover every shutter sample affected by the new movement.
 diff --git a/scripts/listen.py b/scripts/listen.py
 index ed2a183..0246d0e 100644
 --- a/scripts/listen.py
@@ -40,7 +40,7 @@ index ed2a183..0246d0e 100644
          fps = rate(v)
          check_picture(picture, v, fps, duration)
 diff --git a/scripts/review.py b/scripts/review.py
-index 168cbab..c6b4326 100644
+index 6dce812..20d2ac6 100644
 --- a/scripts/review.py
 +++ b/scripts/review.py
 @@ -81,13 +81,13 @@ def audio_curve(src, n, fps, offset=0, rate=48000):
@@ -94,14 +94,15 @@ index 168cbab..c6b4326 100644
      expected = dict(color_primaries="bt709", color_transfer="bt709", color_space="bt709", color_range="tv")
      checks["stream"] = {k: tracks[0].get(k) for k in expected}
 diff --git a/scripts/stage.py b/scripts/stage.py
-index 97458c1..274605e 100644
+index 5c41e14..2547682 100644
 --- a/scripts/stage.py
 +++ b/scripts/stage.py
-@@ -7,10 +7,12 @@ import hashlib
+@@ -7,11 +7,13 @@ import hashlib
  import itertools
  import json
  import math
 +import os
+ import re
  import shutil
  import subprocess as sp
  import tempfile
@@ -110,7 +111,7 @@ index 97458c1..274605e 100644
  from dataclasses import dataclass, replace
  from fractions import Fraction
  from functools import lru_cache
-@@ -400,6 +402,144 @@ _srgb = np.rint(
+@@ -402,6 +404,144 @@ _srgb = np.rint(
  ).astype("u1")
  
  
@@ -255,7 +256,7 @@ index 97458c1..274605e 100644
  def render(
      scene,
      filename,
-@@ -421,11 +561,16 @@ def render(
+@@ -423,11 +563,16 @@ def render(
      inputs=(),
      revision="",
      chunk=240,
@@ -273,7 +274,7 @@ index 97458c1..274605e 100644
      """
      if (
          min(width, height, fps, seconds, threads) <= 0
-@@ -445,6 +590,7 @@ def render(
+@@ -447,6 +592,7 @@ def render(
      if out.exists():
          raise FileExistsError(out)
      out.parent.mkdir(exist_ok=True, parents=True)
@@ -281,7 +282,7 @@ index 97458c1..274605e 100644
      if cache is not None:
          settings = {
              "seconds": seconds,
-@@ -456,12 +602,19 @@ def render(
+@@ -458,12 +604,19 @@ def render(
              "cuts": sorted(cuts),
              "threads": threads,
              "linear": linear,
@@ -301,7 +302,7 @@ index 97458c1..274605e 100644
          p = sp.Popen(
              [
                  "ffmpeg",
-@@ -469,6 +622,7 @@ def render(
+@@ -471,6 +624,7 @@ def render(
                  "-v",
                  "error",
                  "-n",
@@ -309,7 +310,7 @@ index 97458c1..274605e 100644
                  "-f",
                  "rawvideo",
                  "-pix_fmt",
-@@ -483,7 +637,7 @@ def render(
+@@ -485,7 +639,7 @@ def render(
                  "-filter_threads",
                  "2",
                  "-vf",
@@ -318,7 +319,7 @@ index 97458c1..274605e 100644
                  "-color_range",
                  "tv",
                  "-colorspace",
-@@ -493,13 +647,7 @@ def render(
+@@ -495,13 +649,7 @@ def render(
                  "-color_trc",
                  "bt709",
                  "-c:v",
@@ -333,10 +334,10 @@ index 97458c1..274605e 100644
                  "-movflags",
                  "+faststart",
                  str(tmpfile),
-@@ -1256,3 +1404,22 @@ def finish(
-     if log is not None:
+@@ -1376,3 +1524,22 @@ def finish(
          with Path(log).open("x", encoding="utf8") as fp:
              json.dump([vars(c) for c in cues], fp, default=str, indent=2)
+     return {"true_peak_dbtp": peak, "trim_db": round(trim, 3), "attempts": attempt}
 +
 +
 +if __name__ == "__main__":

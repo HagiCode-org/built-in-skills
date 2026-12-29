@@ -132,14 +132,14 @@
     },
     {
       "slug": "cinetic-studio",
-      "version": "3f7836b",
+      "version": "07e41b2",
       "source": {
         "type": "github",
         "repository": "Leonxlnx/cinetic",
-        "ref": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+        "ref": "07e41b240ad41e3831732b2257e491882b6c4ef3",
         "path": "skills/cinetic-studio"
       },
-      "contentHash": "sha256:79c4bf36a21fdcb3a6cbb9f0441b0a8f6daff670e3117f0486312de67113a38c"
+      "contentHash": "sha256:34237727199c81526f0a9ec01419a42b884eb7c72b207b667f45def7c542db84"
     },
     {
       "slug": "cmake",
