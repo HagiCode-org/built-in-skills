@@ -1783,14 +1783,14 @@
     },
     {
       "slug": "performance-optimization",
-      "version": "57d90c8",
+      "version": "702dac3",
       "source": {
         "type": "github",
         "repository": "addyosmani/agent-skills",
-        "ref": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
         "path": "skills/performance-optimization"
       },
-      "contentHash": "sha256:89d515d44543572e8fd9e78b7ff72ea80e3d8d9026e957370bc690e84487e9c3"
+      "contentHash": "sha256:15d3f8fb8e8d917c000aa421ff742998e94ce0f7030b353bce02b5c9c0959058"
     },
     {
       "slug": "phoenix",
