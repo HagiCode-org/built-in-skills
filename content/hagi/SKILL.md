@@ -118,6 +118,7 @@ The current top-level command families are:
 - `agent`
 - `saga`
 - `hero`
+- `adjutant`
 - `usage`
 - `backlog`
 - `activity`
@@ -126,6 +127,8 @@ The current top-level command families are:
 - `magpie`
 - `config`
 - `system`
+
+`hagi adjutant report` stores the status of one adjutant wake (`--quota <platform>:<percent>:<fast|ok|slow|stale>`, `--needs-user`, `--still-in-effect`, `--note`); only the adjutant's own session may run it, and the server decides whether anything changed. `hagi adjutant reports [--limit n]` lists the stored reports.
 
 `hagi saga` works on host-local Saga files: `saga init`, `saga new`, `saga list`, `saga status`, or `saga items`, and `saga method <name>`, plus `mark`, the ownership, check and write commands (`claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, `archive`), `session create`, `session list`, `log append`, and backend read queries `remote list|summary|file`. With `--path` they need no backend, except `session create` and `remote`. Creating a Worker changes state: run `session create` only when the user or a Saga run explicitly asks for it. Read [`references/saga.md`](references/saga.md) before the first Saga write; it has the full command overview, tokens, offline behavior and read-only query guarantees.
 
@@ -139,7 +142,7 @@ HagiTask sessions (`hagi hagitask`) run a preset task with a structured input. R
 
 `chat get`, `proposal get`, and `hagitask get` read one session by ID; only proposal and HagiTask `get` support `--wait`, and there is no `chat answer`. All three families share `messages`, which pages with `--page`, `--page-size`, `--order` or `--last <n>`. See [`references/cli-usage.md`](references/cli-usage.md#chat-reads-and-message-paging).
 
-`session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries a session's outcome into a new target, with its edit and reference scopes; `session telemetry get|list|export` reads the aggregated statistics of any session (dynamic Skill Kit selection included), without message bodies or file contents. Both are read-only. See [`references/session-data.md`](references/session-data.md#session-continuation-and-telemetry).
+`session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries a session's outcome into a new target, with its edit and reference scopes; `session telemetry get|list|export` reads the aggregated statistics of any session (dynamic Skill Kit selection included), without message bodies or file contents. Both are read-only. `session unread` lists unread sessions; `session read --session-id <id>` (mark read) and `session portrait --session-id <id> --visibility show|hide|auto` change state, so run them only when the user asks. See [`references/session-data.md`](references/session-data.md#session-continuation-and-telemetry).
 
 To recover context in a fresh provider thread, use the explicit HagiCode session ID, read `chat get` and `chat messages` (`proposal` for proposals), and never guess context, credentials or a backend address. Do not create another session, self-send, answer, or trigger a lifecycle action to resume. See [`references/session-data.md`](references/session-data.md#recovering-context-in-a-fresh-provider-thread).
 
