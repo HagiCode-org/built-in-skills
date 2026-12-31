@@ -8,3 +8,14 @@ __pycache__/
 content/cinetic-studio/scripts/*.jpg
 content/cinetic-studio/scripts/*.jpeg
 content/cinetic-studio/scripts/*.png
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
