@@ -26,7 +26,8 @@ Read the design system reference before your first visual in a conversation:
 2. **Then read the relevant module**:
    - Diagrams (structural, illustrative, and Mermaid routing): `references/diagrams.md`
    - Interactive explainers, comparisons, data records: `references/components.md`
-   - Charts (Chart.js, data viz): `references/charts.md`
+   - Bar, line, area, pie and scatter charts: `references/chart-fence.md` (a `chart` fence; no design system read needed)
+   - Other data visuals (Chart.js, D3, inline SVG): `references/charts.md`
 
 Read the design system file once per conversation. Read module files as needed for each visual type.
 
@@ -72,10 +73,13 @@ Route on the verb, not the noun. The same subject gets different treatment depen
 | "what states can X be in" | State diagram | `mermaid` | Mermaid `stateDiagram-v2` |
 | "how are these classes related" | Class diagram | `mermaid` | Mermaid `classDiagram` |
 | "compare X vs Y" | Comparison layout | `visualizer` | Side-by-side cards with metrics |
-| "show me the data" | Chart | `visualizer` | Chart.js or inline data viz |
+| "show me the data" | Bar, line, area, pie or scatter chart | `chart` | JSON data declaration |
+| "show me the data" in another form | Heatmap, Sankey, map, chart with controls | `visualizer` | D3, inline SVG or Chart.js |
 | "explain X" (spatial concept) | Interactive explainer | `visualizer` | Sliders, controls, live state |
 
 **Mermaid types use `mermaid` fences, never `visualizer`.** Flowchart, sequence, entity relationship, state and class diagrams are written in a ```` ```mermaid ```` fence using Mermaid syntax. Do not load Mermaid from a CDN, and do not draw these types inside a `visualizer` fence.
+
+**Bar, line, area, pie and scatter charts use `chart` fences, never `visualizer`.** The body is JSON data, described in `references/chart-fence.md`.
 
 Default to illustrative for "how does X work" — it's the more ambitious choice. Don't retreat to a flowchart because it feels safer.
 
@@ -92,7 +96,7 @@ Never stack visuals back-to-back without text between them.
 
 ## Output wrapper
 
-Wrap visual output in a code fence with the language tag `visualizer` so the client detects and routes it to the iframe renderer. Use one `visualizer` fence per visual:
+Wrap HTML and SVG output in a code fence with the language tag `visualizer` so the client detects and routes it to the iframe renderer. Use one `visualizer` fence per visual:
 
 ````
 ```visualizer

@@ -1,5 +1,7 @@
 # Charts Reference
 
+Bar, line, area, pie and scatter charts are written as a `chart` fence: see `chart-fence.md`. The rest of this file is for data visuals that a `chart` fence cannot express, such as a chart with its own controls, two y-axes, mixed series types or a heatmap, drawn in a `visualizer` fence.
+
 Data visualization using Chart.js or inline SVG. Use HTML mode. Colours come only from the injected variables (see design-system.md).
 
 ## Chart.js setup
