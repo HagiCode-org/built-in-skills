@@ -274,7 +274,7 @@ Kit findings name the kit folder (for example `.kits/designer`), and the message
 
 `visualise` is installed from HagiCode's own repository, `HagiCode-org/skills-visualise`, not from the upstream `bentossell/visualise`. Its folder holds that repository's `SKILL.md` and `references/` only. Its `README.md` and git metadata are not copied.
 
-Status: the lock entry for `visualise` names `HagiCode-org/skills-visualise` at commit `76b8f84` (full hash `76b8f8411b8de7ccf6ecd25f3e4875c3804d99e5`), which is on that repository's `main` branch.
+Status: the lock entry for `visualise` names `HagiCode-org/skills-visualise` at commit `33a8bb5` (full hash `33a8bb5503090d437a8cf05e217e812ad29eef79`), which is on that repository's `main` branch.
 
 To update `visualise`:
 

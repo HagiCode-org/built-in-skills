@@ -1,6 +1,6 @@
 # Charts Reference
 
-Bar, line, area, pie and scatter charts are written as a `chart` fence: see `chart-fence.md`. The rest of this file is for data visuals that a `chart` fence cannot express, such as a chart with its own controls, two y-axes, mixed series types or a heatmap, drawn in a `visualizer` fence.
+Most charts, from bars and lines to heatmaps, two y-axes, treemaps and sankey diagrams, are written as a `chart` fence: see `chart-fence.md`. The rest of this file is for data visuals that a `chart` fence cannot express, such as a chart with its own controls or a custom layout, drawn in a `visualizer` fence.
 
 Data visualization using Chart.js or inline SVG. Use HTML mode. Colours come only from the injected variables (see design-system.md).
 
@@ -70,6 +70,8 @@ Read these with `getPropertyValue`, as in the setup above. For an area fill, Cha
 
 ## Chart type selection
 
+For a chart drawn here because it needs its own controls:
+
 | Data shape | Type | Notes |
 |-----------|------|-------|
 | Categories + values | Bar | Horizontal if labels are long |
@@ -112,7 +114,7 @@ For simple visualizations without a library:
 
 ## D3.js
 
-For complex custom visualizations (force graphs, maps, treemaps):
+For custom layouts that no `chart` type covers:
 ```html
 <div id="viz"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>

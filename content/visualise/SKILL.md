@@ -26,7 +26,7 @@ Read the design system reference before your first visual in a conversation:
 2. **Then read the relevant module**:
    - Diagrams (structural, illustrative, and Mermaid routing): `references/diagrams.md`
    - Interactive explainers, comparisons, data records: `references/components.md`
-   - Bar, line, area, pie and scatter charts: `references/chart-fence.md` (a `chart` fence; no design system read needed)
+   - Charts (bar, horizontal bar, combo, line, area, pie, donut, rose, scatter, bubble, histogram, waterfall, heatmap, calendar heatmap, radar, funnel, box plot, candlestick, parallel coordinates, theme river, gauge, pictorial bar, effect scatter, gantt, treemap, sunburst, tree, sankey, graph, chord or routes chart, or small multiples): `references/chart-fence.md` (a `chart` fence; no design system read needed)
    - Other data visuals (Chart.js, D3, inline SVG): `references/charts.md`
 
 Read the design system file once per conversation. Read module files as needed for each visual type.
@@ -73,13 +73,13 @@ Route on the verb, not the noun. The same subject gets different treatment depen
 | "what states can X be in" | State diagram | `mermaid` | Mermaid `stateDiagram-v2` |
 | "how are these classes related" | Class diagram | `mermaid` | Mermaid `classDiagram` |
 | "compare X vs Y" | Comparison layout | `visualizer` | Side-by-side cards with metrics |
-| "show me the data" | Bar, line, area, pie or scatter chart | `chart` | JSON data declaration |
-| "show me the data" in another form | Heatmap, Sankey, map, chart with controls | `visualizer` | D3, inline SVG or Chart.js |
+| "show me the data" | A chart type listed in `references/chart-fence.md` | `chart` | JSON data declaration |
+| "show me the data" in another form | A chart with its own controls, or a form the `chart` fence lacks | `visualizer` | D3, inline SVG or Chart.js |
 | "explain X" (spatial concept) | Interactive explainer | `visualizer` | Sliders, controls, live state |
 
 **Mermaid types use `mermaid` fences, never `visualizer`.** Flowchart, sequence, entity relationship, state and class diagrams are written in a ```` ```mermaid ```` fence using Mermaid syntax. Do not load Mermaid from a CDN, and do not draw these types inside a `visualizer` fence.
 
-**Bar, line, area, pie and scatter charts use `chart` fences, never `visualizer`.** The body is JSON data, described in `references/chart-fence.md`.
+**Every chart type that `references/chart-fence.md` lists uses a `chart` fence, never `visualizer`.** The body is JSON data, described in `references/chart-fence.md`. A `chart` fence does not support maps or 3D charts.
 
 Default to illustrative for "how does X work" — it's the more ambitious choice. Don't retreat to a flowchart because it feels safer.
 
