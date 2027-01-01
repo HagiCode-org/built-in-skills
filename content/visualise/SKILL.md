@@ -1,6 +1,6 @@
 ---
 name: visualise
-description: "Render inline interactive visuals — SVG diagrams, HTML widgets, charts, and explainers — directly in the conversation. Use this skill whenever the user asks to visualize, diagram, chart, illustrate, or explain something visually, or when an explanation would genuinely benefit from a spatial/interactive diagram rather than text. Also triggers for: flowcharts, architecture diagrams, data visualizations, interactive explainers, comparison layouts, UI mockups, and any request containing 'show me', 'draw', 'map out', 'visualize', or 'diagram'. Even when the user doesn't explicitly ask for a visual, use this skill proactively when the topic has spatial, sequential, or systemic relationships that a diagram would clarify better than prose."
+description: "Load this skill before you draw any chart or diagram in a reply. This chat renders `chart`, `mermaid` and `visualizer` code blocks as real graphics, so never draw with ASCII or Unicode characters and never say that charts cannot be shown. Use it when the user asks to visualize, diagram, chart, plot, draw or illustrate something (画图, 图表, 流程图), when data or a spatial, sequential or systemic relationship would be clearer as a picture, and for flowcharts, architecture diagrams, interactive explainers, comparison layouts and UI mockups."
 ---
 
 # Inline Visualizer

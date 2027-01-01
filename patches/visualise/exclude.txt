@@ -2,3 +2,4 @@ README.md
 .gitea/
 AGENTS.md
 .hagicode/
+.gitignore

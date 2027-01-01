@@ -3234,14 +3234,14 @@
     },
     {
       "slug": "visualise",
-      "version": "33a8bb5",
+      "version": "b3808ea",
       "source": {
         "type": "github",
         "repository": "HagiCode-org/skills-visualise",
-        "ref": "33a8bb5503090d437a8cf05e217e812ad29eef79",
+        "ref": "b3808eaf360355e310e3f1f23531d0a13aa8b3e1",
         "path": "."
       },
-      "contentHash": "sha256:11d458e58102567adec398b3a0b34db0577383c98bff303b9ace240e2a1ac05d"
+      "contentHash": "sha256:f5509096336f99803191ee40783cae30980ee31838abc1417eb4f14a18faa1f7"
     },
     {
       "slug": "vitest-testing",
